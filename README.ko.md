@@ -20,6 +20,12 @@ python3 examples/order_check.py
 
 [예제 코드 한 파일 보기](examples/order_check.py) · [브라우저에서 같은 자료로 실습하기](https://lazyest.com/order-balance)
 
+## 파일 세 개를 보냈는데 하나만 맞았습니다
+
+정산표의 합계도, 검은색으로 가린 PDF의 모습도 같았습니다. 정작 내용까지 같았던 파일은 이름이 바뀐 안내문 하나였습니다. [세 파일의 차이와 확인표 사용법](docs/file-receipt.ko.md)을 살펴보세요.
+
+[브라우저용 HTML](examples/file-receipt.html)을 **Download raw file**로 저장해 열고 **잘못 보낸 파일 찾기 연습**을 누르세요. 내 파일도 전송 없이 비교할 수 있습니다. 서로 다른 기기에서는 파일명과 원문이 빠진 확인표를 [Python 3.9 이상](examples/file_receipt.py)과 주고받을 수 있습니다.
+
 ## Claude Code 설치
 
 Claude Code 안에서 실행합니다.

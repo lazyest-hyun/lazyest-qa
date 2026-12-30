@@ -20,6 +20,12 @@ python3 examples/order_check.py
 
 [Inspect the single file](examples/order_check.py) · [Try the same data in your browser](https://lazyest.com/order-balance) (Korean)
 
+## Same sizes, different delivery
+
+The totals agree and two PDFs look alike. Yet the only file with matching bytes is the one that changed names. [See what happened and how to check a handoff](docs/file-receipt.md).
+
+Save the [standalone HTML](examples/file-receipt.html) with **Download raw file**, open it and select **Try the mix-up**. Compare your own files locally or exchange a receipt with the [Python 3.9+ example](examples/file_receipt.py). The receipt omits file names and contents.
+
 ## Install in Claude Code
 
 Run inside Claude Code:

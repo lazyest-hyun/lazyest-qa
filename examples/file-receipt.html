@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-yL++54YhLs1hZqj/McFPMv3g9QtcYOyXY3iMZU/2fDc='; style-src 'sha256-qVxPIjHLra+dq0lNLAG33jTtUHQXSbgppopMpHtmv/U='; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>File check · 파일 확인표 · Lazyest QA</title>
+<style>:root {
+  color-scheme: light;
+  --ink: #142524;
+  --dim: #4d605e;
+  --paper: #faf9f3;
+  --green: #075744;
+  --sea: #dff0e9;
+  --line: #bccbc6;
+  --rust: #943406;
+  --sand: #fcedda;
+  font: 100%/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  background: var(--paper);
+  overflow-wrap: anywhere;
+  text-size-adjust: 100%;
+}
+:lang(ko){word-break:keep-all}
+* { box-sizing: border-box; min-width: 0 }
+[hidden] { display: none !important }
+body,p,h1,h2,ol { margin:0 }
+main { width:min(56rem,92%); margin:auto; padding-bottom:1.5rem }
+button,input { font:inherit; color:inherit; max-width:100%; overflow-wrap:anywhere }
+button,input::file-selector-button { cursor:pointer; font-weight:640; background:white; border:1px solid var(--line); border-radius:.5rem; padding:.58rem .95rem; line-height:1.32; min-height:2.8rem }
+button:disabled { cursor:default; background:#e5eae6; border-color:#c7d0cb; color:#52635e }
+button:hover:not(:disabled),input::file-selector-button:hover { border-color:var(--green); text-decoration:underline; text-underline-offset:.22em }
+:focus-visible { outline:3px solid #3d43c4; outline-offset:3px }
+.mast,header,footer,.actions { display:flex; align-items:center; justify-content:space-between; gap:.75rem 1rem; flex-wrap:wrap }
+.mast { border-bottom:1px solid var(--line); padding:.85rem 0 }
+.mast b { font-size:1.45rem; letter-spacing:-.052em; margin-right:.72rem }
+.mast button { font-size:.93rem; padding:.42rem .76rem; background:transparent; border-color:transparent; text-decoration:underline; text-underline-offset:.25em }
+.label { font-size:.8rem; font-weight:750; letter-spacing:.055em; color:var(--green) }
+header { margin:clamp(1.2rem,3.8vw,2.5rem) 0 1.4rem }
+header>div { flex:1 1 26rem }
+h1,h2 { line-height:1.19; letter-spacing:-.04em; text-wrap:balance }
+h1 { font-size:clamp(1.8rem,5.6vw,3.2rem); margin-bottom:.38rem }
+h2 { margin:.3rem 0 .45rem; font-size:clamp(1.35rem,4vw,2.05rem) }
+p { text-wrap:pretty }
+#intro { color:var(--dim); font-size:1.045rem }
+#practice { border-color:var(--green); color:var(--green); font-weight:680; background:transparent }
+#modes { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,5.6rem),1fr)); gap:.26rem; padding:.25rem; border-radius:.7rem; background:#e6eae5 }
+#modes button { padding:.62rem .35rem; background:transparent; font-size:.99rem; color:var(--dim); border-color:transparent }
+#modes button[aria-pressed=true], button.primary:not(:disabled) { background:var(--green); color:white; border-color:var(--green) }
+#how { margin:1.08rem 0; max-width:76ch }
+#tray { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr)); gap:.86rem }
+.slot { border-top:.17rem solid var(--green); background:white; padding:1rem 1.1rem .85rem; display:flex; flex-direction:column; align-items:stretch; gap:.6rem }
+.slot label { font-weight:700; font-size:1.09rem }
+input[type=file] { width:100%; font-size:.91rem; min-height:2.9rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+input::file-selector-button { margin:0 .68rem 0 0; background:var(--paper); color:var(--green) }
+.hint,.slot div,footer { color:var(--dim); font-size:.9rem }
+.hint { margin-top:.8rem }
+.actions { justify-content:flex-start; margin-top:1rem; gap:.7rem }
+#run { padding-inline:1.5rem }
+#progress { margin-top:.85rem; color:var(--green); font-weight:660 }
+#progress[data-error] { color:var(--rust) }
+#result { background:white; border:1px solid var(--line); margin-top:1rem }
+#result:focus { outline-offset:4px }
+.stamp { background:var(--sea); padding:1.12rem 1.3rem; border-left:.32rem solid var(--green) }
+[data-review] .stamp { background:var(--sand); border-color:var(--rust) }
+[data-review] .label,.alert strong { color:var(--rust) }
+#items { padding:0 1.24rem; list-style:none }
+li { display:grid; grid-template-columns:minmax(6.9rem,.75fr) minmax(0,1.55fr) minmax(7rem,.85fr); align-items:baseline; gap:.25rem .85rem; padding:.86rem 0; border-bottom:1px solid var(--line) }
+li strong { color:var(--green) }
+li small { color:var(--dim); font-size:.9rem }
+li small:last-child { text-align:right }
+bdi { font-weight:640 }
+#items span { display:block }
+details { margin-top:1.4rem; padding-top:.9rem; border-top:1px solid var(--line) }
+summary { cursor:pointer; font-weight:650; color:var(--green); padding:.24rem 0 }
+details p, #tips p, #export p { margin-top:.65rem; max-width:78ch }
+#tips,#export,#result .actions { margin:1rem 1.2rem }
+#tips:empty { display:none }
+#export { max-width:46rem }
+.consent { display:flex; align-items:baseline; gap:.63rem; font-weight:620; margin:.85rem 0; cursor:pointer }
+#consent { width:1.2rem; height:1.2rem; flex:0 0 auto; accent-color:var(--green); margin:0 }
+code { font: .89rem/1.55 ui-monospace,monospace; word-break:break-all; direction:ltr; unicode-bidi:isolate }
+li details { padding:0; border:0; margin:0; font-size:.9rem }
+#guide { font-size:.94rem; color:var(--dim) }
+footer { margin:1.9rem 0 1.5rem; border-top:1px solid var(--line); padding-top:.82rem }
+@media(max-width:41em) {
+  header { align-items:flex-start; gap:.85rem }
+  li { grid-template-columns:1fr; padding:1rem 0 }
+  li small:last-child { text-align:left }
+  .stamp { padding:1rem .85rem }
+  #items { padding-inline:.91rem }
+  #tips,#export,#result .actions { margin-inline:.91rem }
+}
+@media(max-width:29em) {
+  .mast { padding:.35rem 0 }
+  header { margin:.9rem 0 1rem; gap:.45rem }
+  #practice { padding:.48rem .73rem; font-size:.95rem }
+  #modes button { font-size:.94rem; padding:.54rem .22rem }
+  #intro { font-size:.97rem }
+  #how { margin:.8rem 0; font-size:.96rem }
+  #tray { gap:.62rem }
+  .slot { padding:.68rem .85rem; gap:.33rem }
+  .slot label { font-size:1rem }
+  .hint { margin-top:.6rem }
+  .actions { margin-top:.73rem }
+  #run { padding-inline:.98rem }
+}
+@media(max-width:23em) {
+  main { width:93% }
+}
+@media(max-width:19em) {
+  #modes { grid-template-columns:1fr }
+}
+@media(forced-colors:active){
+  #modes button[aria-pressed=true] { outline:2px solid; text-decoration:underline }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="mast">
+    <div lang="en"><b>lazyest</b><span class="label">QA</span></div>
+    <button id="lang" lang="ko">한국어</button>
+  </div>
+  <p id="fallback">If the tool does not load, open the complete HTML in a recent browser with JavaScript enabled. <span lang="ko">화면이 계속 보이면 최신 브라우저에서 자바스크립트를 사용할 수 있는지, HTML 전체를 받았는지 확인하세요.</span></p>
+  <div id="app" hidden>
+    <header>
+      <div>
+        <h1 id="title"></h1>
+        <p id="intro"></p>
+      </div>
+      <button id="practice"></button>
+    </header>
+    <div id="modes" role="group">
+      <button id="compare" aria-pressed="true"></button>
+      <button id="make" aria-pressed="false"></button>
+      <button id="check" aria-pressed="false"></button>
+    </div>
+    <p id="how"></p>
+    <section id="work" aria-labelledby="how">
+      <div id="tray">
+        <div class="slot">
+          <label for="one" id="flabel"></label>
+          <input id="one" type="file" multiple aria-describedby="limits">
+          <div id="first"></div>
+        </div>
+        <div class="slot" id="secondSlot">
+          <label for="two" id="slabel"></label>
+          <input id="two" type="file" multiple aria-describedby="limits">
+          <div id="second"></div>
+        </div>
+      </div>
+      <p class="hint" id="limits"></p>
+      <div class="actions">
+        <button id="run" class="primary" disabled></button>
+        <button id="clear"></button>
+      </div>
+    </section>
+    <p id="progress" role="status" aria-live="polite" aria-atomic="true"></p>
+    <section id="result" hidden tabindex="-1" aria-labelledby="verdict">
+      <div class="stamp">
+        <span id="badge" class="label"></span>
+        <h2 id="verdict"></h2>
+        <p id="explain"></p>
+      </div>
+      <ol id="items"></ol>
+      <div id="tips"></div>
+      <div class="actions" id="demoActions">
+        <button id="correct" class="primary" hidden></button>
+        <button id="again" hidden></button>
+        <button id="finish" hidden></button>
+      </div>
+      <div id="export" hidden>
+        <p id="warning"></p>
+        <label class="consent"><input type="checkbox" id="consent"><span id="confirm"></span></label>
+        <button class="primary" id="save" disabled></button>
+        <p id="guide"></p>
+      </div>
+    </section>
+    <details id="detail">
+      <summary id="what"></summary>
+      <p id="names"></p>
+      <p id="trust"></p>
+      <p id="privacy"></p>
+    </details>
+    <footer><span id="offline"></span><span lang="en">Lazyest QA　/　V1</span></footer>
+  </div>
+</main>
+<script>(() => {
+'use strict';
+// Neither the file bytes nor the names belong in a receipt.
+const LIMIT = 16 * 1024 * 1024;
+const FORMAT = 'lazyest.files.v1';
+const encoder = new TextEncoder();
+function need(yes, code='bad') {
+  if (!yes) throw new Error(code);
+}
+function limits(sizes) {
+  need(sizes.length >= 1 && sizes.length <= 20, 'count');
+  need(sizes.every(n => Number.isSafeInteger(n) && n > 0 && n <= LIMIT), 'size');
+  need(sizes.reduce((a, b) => a + b, 0) <= 2 * LIMIT, 'total');
+}
+function encode(files) {
+  need(Array.isArray(files) && files.every(pair => Array.isArray(pair) && pair.length === 2));
+  limits(files.map(([n]) => n));
+  need(files.every(([,d]) => typeof d === 'string' && d.length === 64 && /^[a-f0-9]+$/.test(d)));
+  return JSON.stringify({format: FORMAT, files}) + '\n';
+}
+function decode(bytes) {
+  try {
+    need(bytes.length > 0 && bytes.length <= 4096 && bytes.every(b => b < 128));
+    const text = String.fromCharCode(...bytes);
+    const rows = JSON.parse(text).files;
+    // Reject duplicate keys, extra fields, number conversions and alternate encodings.
+    need(encode(rows) === text);
+    return rows;
+  } catch {
+    throw new Error('bad');
+  }
+}
+async function readBytes(f, tick) {
+  tick();
+  let bytes;
+  try {
+    bytes = new Uint8Array(await f.arrayBuffer());
+  } catch {
+    throw new Error('unreadable');
+  }
+  tick();
+  need(bytes.length === f.size, 'unreadable');
+  return bytes;
+}
+async function measure(files, tick) {
+  limits(files.map(f => f.size));
+  need(globalThis.crypto?.subtle, 'crypto');
+  const rows = [];
+  for (const file of files) {
+    const bytes = await readBytes(file, tick);
+    let data;
+    try {
+      data = await crypto.subtle.digest('SHA-256', bytes);
+    } catch {
+      throw new Error('crypto');
+    }
+    tick();
+    const digest = Array.from(new Uint8Array(data), b => b.toString(16).padStart(2, '0')).join('');
+    need(digest.length === 64, 'crypto');
+    rows.push([file.size, digest]);
+  }
+  return rows;
+}
+function receiptPairs(expected, received) {
+  const free = received.map((_, j) => j);
+  const pairs = expected.map(([n,d], i) => {
+    const at = free.findIndex(j => received[j][0] === n && received[j][1] === d);
+    if (at < 0) return {i, kind:'missing'};
+    return {i, j:free.splice(at, 1)[0], kind:'digest'};
+  });
+  return pairs.concat(free.map(j => ({j, kind:'extra'})));
+}
+// Direct comparison reads and compares actual bytes, independent of Web Crypto.
+function firstChange(a, b) {
+  if (a.length !== b.length) return -2;
+  const n = a.length >>> 2;
+  const x = new Uint32Array(a.buffer, a.byteOffset, n);
+  const y = new Uint32Array(b.buffer, b.byteOffset, n);
+  let i = 0;
+  while (i < n && x[i] === y[i]) ++i;
+  for (let p=i*4; p<a.length; ++p) if (a[p] !== b[p]) return p;
+  return -1;
+}
+async function direct(left, right, tick) {
+  limits(left.map(f => f.size));
+  limits(right.map(f => f.size));
+  const a=[], b=[];
+  for (const f of left) a.push(await readBytes(f, tick));
+  for (const f of right) b.push(await readBytes(f, tick));
+  const used = new Set();
+  const rows = left.map((_,i) => ({i, kind:'missing'}));
+  const changes = left.map(() => []);
+  const sameName = (i,j) => left[i].name === right[j].name;
+  // Give exact name+bytes priority across the entire selection, even when
+  // another file with those bytes occurs earlier. Claim each copy only once.
+  for (const pass of ['same','renamed','changed','length']) {
+    for (const row of rows) {
+      if (row.kind !== 'missing') continue;
+      const i = row.i;
+      for (let j=0; j<right.length; ++j) {
+        if (used.has(j) || sameName(i,j) !== (pass !== 'renamed')) continue;
+        const v = changes[i][j] ??= firstChange(a[i], b[j]);
+        if (pass === 'changed' ? v < 0 : pass === 'length' ? v !== -2 : v !== -1) continue;
+        row.j = j;
+        row.kind = pass;
+        if (v >= 0) row.first = v + 1;
+        used.add(j);
+        break;
+      }
+      if (left[i].size >= 1024 * 1024) {
+        await new Promise(done => setTimeout(done, 0));
+        tick();
+      }
+    }
+  }
+  for (let j=0; j<right.length; ++j) if (!used.has(j)) rows.push({j, kind:'extra'});
+  return rows;
+}
+// Two one-page fixtures with different text, identical lengths and identical
+// visible marks. Only a made-up training token goes behind the dark rectangle.
+function ticket(hidden) {
+  const token = hidden ? 'DEMO-ONLY-471' : '             ';
+  const lines = [
+    '0.98 0.98 0.95 rg 0 0 360 188 re f',
+    '0.05 0.26 0.21 rg 0 148 360 40 re f',
+    '1 g BT /B 11 Tf 18 164 Td (LAZYEST   /   HANDOFF  02) Tj 220 0 Td (SAMPLE) Tj ET',
+    '0.05 0.12 0.12 rg BT /B 18 Tf 18 118 Td (Dispatch note) Tj ET',
+    'BT /R 10 Tf 18 94 Td (Training reference) Tj ET',
+    'BT /B 13 Tf 24 68 Td (' + token + ') Tj ET',
+    '0 g 18 60 158 24 re f',
+    '0.05 0.26 0.21 rg BT /B 13 Tf 205 68 Td (95,000 KRW) Tj ET',
+    '0.47 G 0.5 w 18 44 m 342 44 l S',
+    '0.25 g BT /R 10 Tf 18 22 Td (FICTIONAL DATA    /    Practice only) Tj ET'
+  ].join('\n') + '\n';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Kids [3 0 R] /Count 1 >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 360 188] /Resources << /Font << /R 4 0 R /B 5 0 R >> >> /Contents 6 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>',
+    '<< /Length ' + lines.length + ' >>\nstream\n' + lines + 'endstream'
+  ];
+  let pdf = '%PDF-1.4\n', xref = 'xref\n0 7\n0000000000 65535 f \n';
+  objects.forEach((object, i) => {
+    xref += String(pdf.length).padStart(10, '0') + ' 00000 n \n';
+    pdf += (i+1) + ' 0 obj\n' + object + '\nendobj\n';
+  });
+  return encoder.encode(pdf + xref + 'trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n' + pdf.length + '\n%%EOF\n');
+}
+function exercise(wrong) {
+  const csv = '\uFEFForder_id,amount_krw\nB-101,20000\n' + (wrong
+    ? 'B-102,17000\nB-103,23000\nB-999,10000\n'
+    : 'B-102,18000\nB-103,22000\nB-104,10000\n') + 'B-105,25000\n';
+  return [
+    new File([csv], 'statement.csv'),
+    new File([ticket(wrong)], 'note.pdf'),
+    new File(['Practice only\n'], wrong ? 'copy.txt' : 'readme.txt')
+  ];
+}
+
+const $ = id => document.getElementById(id);
+let ko = /^ko(?:-|$)/i.test(navigator.language);
+const t = (k,e) => ko ? k : e;
+const put = (id,text) => { $(id).textContent = text; };
+const show = (id,on) => { $(id).hidden = !on; };
+const position = num => String(num+1).padStart(2,'0');
+const bytes = n => n.toLocaleString(ko ? 'ko-KR':'en-US') + t('바이트',' B');
+const count = n => ko ? n+'개' : n+' file'+(n===1?'':'s');
+let messageCode='';
+let mode='compare', one=[], two=[], version=0, busy=false, result=null, demo=null;
+const links = new Set();
+const regular = () => !!(one.length || two.length);
+const encodeLabel = f => f.name.replace(/[\u0000-\u001F\u007F-\u009F\u200B-\u200F\u2028-\u202E\u2060-\u206F\uFEFF]/gu, '�');
+const messages = {
+  count: () => t('한 번에 한 묶음당 1~20개를 선택하세요.', 'Select 1 to 20 files per set.'),
+  size: () => t('빈 파일과 16 MiB를 넘는 파일은 제외하세요.', 'Remove empty files and files over 16 MiB.'),
+  total: () => t('각 묶음을 32 MiB 이하로 나눠 주세요.', 'Split the files into sets of 32 MiB or less.'),
+  crypto: () => t('이 브라우저는 여기서 SHA-256을 사용할 수 없습니다. 두 묶음 비교는 가능합니다.', 'SHA-256 is unavailable here. You can still compare two sets directly.'),
+  bad: () => t('원본 JSON 확인표 하나가 필요합니다. 형식과 크기, 저장 중 변경 여부를 확인하세요.', 'Select one original receipt. Check its format and size. Do not reformat the JSON.'),
+  unreadable: () => t('파일을 읽지 못했습니다. 기기에 저장된 파일을 다시 선택하세요.', 'Could not read a file. Select files already saved on this device.'),
+  save: () => t('저장 요청을 시작하지 못했습니다. 브라우저의 다운로드 지원을 확인하세요.', 'Could not start the download. Check your browser’s download support.'),
+  other: () => t('확인을 마치지 못했습니다. 파일을 다시 선택하세요.', 'Unable to finish. Select the files again.')
+};
+function notice(message='', error=false) {
+  if (!error) messageCode='';
+  put('progress',message);
+  $('progress').toggleAttribute('data-error',error);
+}
+function errorNotice(e) {
+  const key = Object.hasOwn(messages,e.message) ? e.message : 'other';
+  messageCode=key;
+  notice(messages[key](), true);
+}
+function selection(files) {
+  if (!files.length) return t('선택 전','Nothing selected');
+  return count(files.length)+' · '+bytes(files.reduce((n,f) => n+f.size,0));
+}
+function labels() {
+  document.documentElement.lang=ko?'ko':'en';
+  put('lang',t('English','한국어'));
+  $('lang').lang=t('en','ko');
+  const title=t('파일 확인표','File handoff');
+  document.title=title+' · Lazyest QA';
+  put('title',title);
+  put('intro',t('파일을 올리지 않고 내 기기에서 두 버전을 대조합니다.', 'Compare versions on this device. No upload needed.'));
+  put('practice',t('잘못 보낸 파일 찾기 연습','Try the mix-up'));
+  $('modes').setAttribute('aria-label',t('확인 방법','Check method'));
+  put('compare',t('두 묶음 비교','Compare'));
+  put('make',t('보내기 전','Send'));
+  put('check',t('받은 후','Receive'));
+  for(const k of ['compare','make','check']) $(k).setAttribute('aria-pressed',String(mode===k));
+  const make=mode==='make', check=mode==='check';
+  put('how', demo!==null
+    ? t('가상 파일 세 개를 비교했습니다. 내 파일은 읽지 않았습니다.', 'These three sample files are built in. No files from your device were read.')
+    : make
+    ? t('보낼 파일만 골라 번호별로 확인하세요. 내용을 검토한 다음 확인표를 저장할 수 있습니다.', 'Choose only the files you plan to send. Review their numbers before saving a receipt.')
+    : check
+    ? t('신뢰하는 경로로 받은 확인표를 고르고, 대조할 파일만 따로 선택하세요. 파일 순서와 이름은 달라도 됩니다.', 'Choose a receipt from a trusted source, then the received files without the receipt. Names and order can differ.')
+    : t('기준 파일과 받은 파일을 따로 고르세요. 이름이 바뀐 파일도 실제 바이트로 짝을 찾습니다.', 'Choose the originals and the copies separately. Even renamed files are paired by their actual bytes.'));
+  put('flabel', make ? t('보낼 파일','Files to send') : check ? t('1　확인표 한 개','1　Receipt') : t('1　기준 파일','1　Originals'));
+  put('slabel', t('2　받은 파일','2　Received files'));
+  $('one').multiple=!check;
+  if (check) $('one').setAttribute('accept','.json,application/json');
+  else $('one').removeAttribute('accept');
+  show('secondSlot',!make);
+  put('limits',t('묶음마다 1~20개 · 파일당 최대 16 MiB · 합계 32 MiB 이내 · 빈 파일 제외',
+                 '1–20 nonempty files per set · 16 MiB per file · 32 MiB per set')+(check?t(' · 확인표 최대 4 KiB',' · receipt up to 4 KiB'):''));
+  put('clear',t('비우기','Clear'));
+  put('correct',t('고친 파일로 비교','Try corrected copies'));
+  put('again',t('처음 예시로','Try the mix-up again'));
+  put('finish',t('내 파일로 확인','Use my files'));
+  put('what',t('확인표에 담기는 정보와 판단 범위','What the receipt reveals and what a match means'));
+  put('names',t('파일 하나에 번호 한 개를 줍니다. 같은 파일을 두 번 넣으면 받는 쪽에도 두 개가 있어야 합니다. 이름이 바뀌거나 서로 바뀐 경우에는 쓰임에 맞는 이름인지 직접 확인하세요.', 'Each entry is one copy. Two identical entries need two received copies. Check names separately, especially if files were renamed or their names were swapped.'));
+  put('trust',t('확인표는 순서대로 크기와 SHA-256을 담습니다. 파일 이름, 경로, 작성자와 원문은 넣지 않습니다. 같은 자료를 가진 사람은 파일을 알아볼 수 있으므로 필요한 사람과만 나누세요.', 'A receipt contains sizes and SHA-256 values in order. It omits names, paths, authors and file contents. Someone with a matching file can recognize it. Limit who gets the receipt.'));
+  put('privacy',t('신뢰할 수 있는 별도 경로로 확인표를 받으세요. 확인표까지 바뀌면 구별할 수 없습니다. 작성자, 악성 코드, 가림 처리와 내용의 정확성은 별도 확인이 필요합니다. 비우기는 화면과 선택을 지우며 저장한 파일은 남습니다.', 'Use a separate trusted channel for the receipt. A replacement receipt could match replacement files. Check authorship, malware, redactions and accuracy separately. Clear resets this page. Saved files remain on disk.'));
+  put('offline',t('이 페이지는 파일을 전송하거나 자동 저장하지 않습니다.', 'This page never uploads or automatically saves your files.'));
+  put('warning',t('크기와 SHA-256으로 파일을 알아볼 수 있습니다. 확인표에는 이름과 원문이 들어가지 않습니다.', 'Sizes and SHA-256 values can identify files. The receipt leaves out names and contents.'));
+  put('confirm',t('전달할 항목과 순서를 직접 확인했습니다.','I reviewed the files and their order.'));
+  put('save',t('확인표만 저장','Save receipt only'));
+  put('guide',t('저장한 JSON은 신뢰하는 별도 경로로 전달하세요. 받는 사람은 같은 도구의 ‘받은 후’에서 번호별 결과를 확인할 수 있습니다. 이 페이지는 누구에게도 보내지 않습니다.', 'Give the JSON to your recipient via a separate trusted channel. They can open this tool and select Receive. Nothing is sent by this page.'));
+}
+function controls() {
+  const ready=one.length>0 && (mode==='make' || two.length>0);
+  const supported=mode==='compare' || !!globalThis.crypto?.subtle;
+  show('first',one.length>0);
+  show('second',two.length>0);
+  put('first', selection(one));
+  put('second', selection(two));
+  put('run', busy ? t('확인 중…','Checking…') : mode==='make' ? t('확인표 만들기','Build receipt') :
+    mode==='check' ? t('확인표와 대조','Check receipt') : t('내용 비교','Compare files'));
+  $('run').disabled=busy || !ready || !supported;
+  $('practice').disabled=busy || regular();
+  $('clear').disabled=!busy && !regular() && demo===null && !result;
+  show('work',demo===null);
+  show('practice',demo===null);
+  if (!supported) errorNotice(new Error('crypto'));
+}
+function element(tag, text) {
+  const el=document.createElement(tag);
+  if (text!==undefined) el.textContent=text;
+  return el;
+}
+function labelFile(parent, f, id) {
+  const line=element('span');
+  const name=element('bdi',encodeLabel(f));
+  name.dir='auto';
+  line.append(element('small',id+'  '),name);
+  parent.append(line);
+}
+function describeRow(row, r) {
+  const {i,j,kind}=row;
+  const missing=kind==='missing', extra=kind==='extra', made=kind==='made';
+  const types={
+    made:t('항목','Item'), digest:t('확인값 일치','Matched'), same:t('내용·이름 일치','Same bytes & name'),
+    renamed:t('이름 다름','Renamed'), changed:t('내용 다름','Different bytes'),
+    length:t('크기 다름','Different size'), missing:t('짝 없음','Missing'), extra:t('추가 파일','Extra file')
+  };
+  const li=element('li');
+  if (!['digest','same','made'].includes(kind)) li.className='alert';
+  const ref=element('div');
+  ref.append(element('strong',types[kind]));
+  if (!extra) ref.append(element('span','#'+position(i)));
+  const item=element('div');
+  if (r.mode==='check') {
+    if (missing) item.append(element('span',t('이 번호에 맞는 파일이 없습니다.','No file matches this slot.')));
+  } else if (!extra) labelFile(item,r.left[i],made?'':t('기준','From'));
+  if (!missing && !made) labelFile(item,r.right[j],t('받음 ','To ')+position(j));
+  const size=made || missing ? r.sizes[i] : r.right[j].size;
+  const small=element('small',kind==='length' ? bytes(r.sizes[i])+' → '+bytes(size) : bytes(size));
+  if (kind==='changed') {
+    small.append(element('span',ko ? row.first+'번째부터 다름' : 'First change at byte\u00a0'+row.first));
+  }
+  if (kind==='renamed') small.append(element('span',t('내용 일치','Same bytes')));
+  if (made || r.mode==='check') {
+    const info=element('details');
+    const value=made || !extra ? r.rows[i][1] : r.measured[j][1];
+    info.append(element('summary', 'SHA-256'), element('code',value));
+    item.append(info);
+  }
+  li.append(ref,item,small);
+  return li;
+}
+function present(r) {
+  const make=r.mode==='make', check=r.mode==='check', sample=r.demo!==null;
+  const total=r.sizes.length;
+  const n = k => r.pairs.filter(p => p.kind===k).length;
+  const same = n('same')+n('digest')+n('renamed');
+  const review = !make && (total!==same || n('extra')>0 || n('renamed')>0);
+  $('result').toggleAttribute('data-review',review);
+  put('badge',sample ? t('연습 자료','PRACTICE') : make ? t('저장 전 검토','REVIEW') :
+    check ? t('크기와 SHA-256','SIZE AND SHA-256') : t('바이트 비교','BYTE COMPARISON'));
+  put('verdict',make ? count(total)+t(' · 저장 전 확인',' · review before saving') :
+    t(check?'확인값 일치 ':'내용 일치 ',check?'Matching entries ':'Same bytes ')+same+' / '+total+
+    (n('extra') ? t(' · 추가 ',' · extra ')+n('extra') : ''));
+  const text = make
+    ? t('번호 순서는 확인표에 남습니다. 파일명은 이 화면에서만 보입니다.', 'The receipt preserves the order. Names appear only on this screen.')
+    : check
+    ? review
+      ? t('짝이 없는 번호와 추가로 받은 파일을 따로 표시합니다. 다른 파일을 임의로 연결하지 않습니다.', 'Review missing numbers and extra files separately. No pairing is assumed for changed files.')
+      : t('크기, SHA-256과 사본 수가 일치합니다. 이름과 보낸 사람은 따로 확인하세요.', 'Sizes, SHA-256 values and copy counts match. Check names and sender separately.')
+    : review
+    ? t('이름이나 크기가 같아도 내용이 다를 수 있습니다. 이름만 달라진 파일은 용도를 확인하세요.', 'Matching names or sizes can hide changes. Check the purpose of any renamed file.')
+    : t('파일의 바이트와 이름, 사본 수가 모두 일치합니다. 정확성과 안전성은 별도 확인이 필요합니다.', 'All bytes, names and copy counts match. Check accuracy and safety separately.');
+  put('explain', text);
+  $('items').replaceChildren(...r.pairs.map(x => describeRow(x,r)));
+  const tips=$('tips');
+  tips.replaceChildren();
+  if (sample) {
+    tips.append(element('p',r.demo
+      ? t('정산표는 둘 다 83바이트, 합계 95,000원입니다. 주문 네 건이 다릅니다. PDF 두 장은 똑같이 보이지만 받은 쪽에만 가상의 연습 문자가 검은색 아래 남아 있습니다.', 'Both CSVs are 83 bytes and total 95,000 KRW. Four orders differ. Both sample PDFs look alike, but only the received copy contains a fictional token under the black box.')
+      : t('수정본은 정산표와 PDF를 원래 버전으로 교체하고 안내 파일 이름을 되돌린 연습 자료입니다.', 'These corrected copies restore both original documents and the original name of the text file.')));
+    tips.append(element('p',t('예시의 차이는 제작할 때 넣었습니다. 내 파일에서는 내용이 다른 이유나 개인정보 삭제 여부를 판정하지 않습니다.', 'The example differences were planted. For your own files the check cannot tell why bytes differ or certify redaction.')));
+  }
+  show('demoActions',sample);
+  show('correct',sample && r.demo);
+  show('again',sample && !r.demo);
+  show('finish',sample);
+  show('export',make);
+  $('save').disabled=!make || !$('consent').checked;
+  show('result',true);
+}
+
+function release(link) {
+  if (links.delete(link)) URL.revokeObjectURL(link);
+}
+function invalidate() {
+  version++;
+  busy=false;
+  result=null;
+  $('consent').checked=false;
+  $('save').disabled=true;
+  show('result',false);
+  show('export',false);
+  $('items').replaceChildren();
+  $('tips').replaceChildren();
+  for (const id of ['verdict','badge','explain']) put(id,'');
+  for (const link of links) release(link);
+  notice();
+}
+function reset(next=mode) {
+  invalidate();
+  mode=next;
+  demo=null;
+  one=[];
+  two=[];
+  $('one').value='';
+  $('two').value='';
+  labels();
+  controls();
+}
+function choose(which) {
+  const files = Array.from($(which).files);
+  invalidate();
+  demo=null;
+  if (which==='one') one=files;
+  else two=files;
+  controls();
+}
+async function run(sample=null) {
+  if (busy || (sample!==null && regular())) return;
+  invalidate();
+  demo=sample;
+  if (demo!==null) { mode='compare'; labels(); }
+  busy=true;
+  const ticket=version;
+  const tick=() => need(version===ticket,'cancel');
+  controls();
+  notice(t('파일을 기기에서 읽고 있습니다.','Reading on this device…'));
+  try {
+    const left=sample===null ? one : exercise(false);
+    const right=sample===null ? two : exercise(sample);
+    const r={mode,demo,left,right};
+    if (mode==='compare') {
+      r.pairs=await direct(left,right,tick);
+      r.sizes=left.map(f => f.size);
+    } else if (mode==='make') {
+      r.rows=await measure(left,tick);
+      r.pairs=r.rows.map((_,i) => ({i,kind:'made'}));
+      r.sizes=r.rows.map(row => row[0]);
+    } else {
+      need(left.length===1 && left[0].size>0 && left[0].size<=4096);
+      limits(right.map(f => f.size));
+      r.rows=decode(await readBytes(left[0],tick));
+      r.sizes=r.rows.map(row => row[0]);
+      r.measured=await measure(right,tick);
+      r.pairs=receiptPairs(r.rows,r.measured);
+    }
+    tick();
+    result=r;
+    present(r);
+    notice();
+    $('result').focus();
+  } catch (e) {
+    if (version!==ticket) return;
+    demo=null;
+    invalidate();
+    errorNotice(e);
+  } finally {
+    if (version===ticket) busy=false;
+    controls();
+  }
+}
+function save() {
+  if (busy || result?.mode!=='make' || mode!=='make' || !$('consent').checked) return;
+  const a=element('a');
+  let link;
+  try {
+    need('download' in a,'save');
+    const text=encode(result.rows);
+    link=URL.createObjectURL(new Blob([text],{type:'application/json'}));
+    links.add(link);
+    a.href=link;
+    a.download='lazyest-receipt.json';
+    document.body.append(a);
+    a.click();
+    setTimeout(() => release(link),60000);
+    $('consent').checked=false;
+    $('save').disabled=true;
+    notice(t('확인표 저장을 요청했습니다. 다운로드한 JSON을 확인하세요.', 'Download requested. Check the saved JSON.'));
+  } catch {
+    if (link) release(link);
+    errorNotice(new Error('save'));
+  } finally {
+    a.remove();
+  }
+}
+for(const k of ['compare','make','check']) {
+  $(k).onclick=() => {
+    if (mode===k && demo===null) return;
+    if (regular() && !window.confirm(t('선택과 결과를 비우고 방식을 바꿀까요?', 'Clear the current selection and results to switch modes?'))) return;
+    reset(k);
+  };
+}
+$('one').onchange=() => choose('one');
+$('two').onchange=() => choose('two');
+$('run').onclick=() => run();
+$('practice').onclick=$('again').onclick=() => run(true);
+$('correct').onclick=() => run(false);
+$('finish').onclick=$('clear').onclick=() => { reset(); $('one').focus(); };
+$('consent').onchange=() => { $('save').disabled=!$('consent').checked || result?.mode!=='make'; };
+$('save').onclick=save;
+$('lang').onclick=() => {
+  ko=!ko;
+  labels();
+  if (messageCode) errorNotice(new Error(messageCode));
+  else notice();
+  if (result) present(result);
+  controls();
+};
+window.addEventListener('pagehide',() => reset('compare'));
+window.addEventListener('pageshow',e => { if(e.persisted) reset('compare'); });
+reset();
+show('fallback',false);
+show('app',true);
+})();
+</script>
+</body>
+</html>
