@@ -4,6 +4,22 @@ Practical, ISTQB-informed software QA for **Codex and Claude Code**. Turn a qual
 
 [한국어 안내](README.ko.md)
 
+## Can four wrong orders pass a check?
+
+Both totals are **95,000 KRW**. [See the four differences](docs/order-check.md), or replay the three checks from this repository with Python 3.9+. The example runs offline with the standard library.
+
+```sh
+python3 examples/order_check.py
+```
+
+| Check | Result | Orders to review |
+| --- | --- | --- |
+| Grand total | PASS | Unchecked |
+| Same data, matched by order ID | FAIL | 4 |
+| Corrected statement, matched by order ID | PASS | 0 |
+
+[Inspect the single file](examples/order_check.py) · [Try the same data in your browser](https://lazyest.com/order-balance) (Korean)
+
 ## Install in Claude Code
 
 Run inside Claude Code:
@@ -108,6 +124,7 @@ Release versions are kept in both plugin manifests; maintainers bump both when t
 ```text
 .agents/plugins/marketplace.json       Codex catalog
 .claude-plugin/marketplace.json        Claude Code catalog
+examples/order_check.py                Offline QA exercise
 plugins/lazyest-qa/
   .codex-plugin/plugin.json            Codex manifest
   .claude-plugin/plugin.json           Claude Code manifest

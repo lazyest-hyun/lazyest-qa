@@ -4,6 +4,22 @@ ISTQB의 테스트 체계를 참고한 범용 QA 스킬입니다. 프로젝트�
 
 [English](README.md)
 
+## 주문 네 건이 틀려도 검사를 통과할까요?
+
+두 표의 합계는 모두 **95,000원**입니다. [어느 주문이 다른지 살펴보거나](docs/order-check.ko.md), 저장소 루트에서 Python 3.9 이상으로 다음 명령을 실행하세요. 플러그인 설치나 인터넷 연결 없이 표준 라이브러리만으로 동작합니다.
+
+```sh
+python3 examples/order_check.py
+```
+
+| 검사 | 결과 | 확인할 주문 |
+| --- | --- | --- |
+| 합계 비교 | 통과 | 미검사 |
+| 같은 자료를 주문번호별로 비교 | 실패 | 4건 |
+| 수정한 대조표를 주문번호별로 비교 | 통과 | 0건 |
+
+[예제 코드 한 파일 보기](examples/order_check.py) · [브라우저에서 같은 자료로 실습하기](https://lazyest.com/order-balance)
+
 ## Claude Code 설치
 
 Claude Code 안에서 실행합니다.
