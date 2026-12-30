@@ -32,6 +32,12 @@ python3 examples/order_check.py
 
 [비교 도구](examples/search-periods.html)에서 **Download raw file**을 눌러 저장하거나 [Python 예제](examples/search_periods.py)를 실행하세요. 검색어나 페이지 주소 없이 일별 합계로 비교합니다.
 
+## 받은 파일은 어느 버전일까요?
+
+이름도 크기도 같은 **37,640바이트** 명세 두 개가 서로 다른 버전에 들어 있습니다. 반대로 도구 두 개는 네 버전에서 같습니다. [세 가지 예제](docs/release-match.ko.md)에서 어떤 파일을 더하면 후보가 하나로 좁혀지는지 확인해 보세요.
+
+[HTML 한 파일](examples/release-match.html)을 **Download raw file**로 저장하거나 저장소에서 [Python 예제](examples/release_match.py)를 실행하세요. 두 도구 모두 위에서 만든 파일 확인표도 읽을 수 있습니다. 설치 파일 없이 시작할 수 있어요.
+
 ## Claude Code 설치
 
 Claude Code 안에서 실행합니다.

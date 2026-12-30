@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-1lRRVuwxS6zsN00JOnQ2pNb45RpguTakaW38Y8kTfRI='; script-src 'sha256-wAdmfCREVBsdYSsUEWsRk9w7Rs61LtvxltQ/NEN8hfo='; connect-src 'none'; object-src 'none'">
+<title>Which release matches? · Lazyest QA</title>
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.58 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;--ink:#202a25;--paper:#faf9f4;--rule:#c3cbc3;--green:#14563f;--soft:#e2eee6;--muted:#4a5950;--warm:#8a3c1e}
+body{margin:0;background:var(--paper);color:var(--ink);word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+header,main{width:min(calc(100% - 2rem),54rem);margin-inline:auto}
+header,.intro,.actions,.recipes,nav,.row,.trail{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+header{padding:.65rem 0;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.mark{font-weight:800;letter-spacing:-.035em;font-size:1.15rem}
+.mark span{color:var(--green)}
+button,a,summary{font:inherit;cursor:pointer;color:var(--green);font-weight:650;min-height:2.75rem;min-width:2.75rem;max-width:100%}
+button{padding:.5rem .95rem;border:1px solid #73857b;background:transparent;border-radius:.45rem;line-height:1.43}
+header button,.sub{border-color:transparent;text-decoration:underline;text-underline-offset:.26rem}
+.primary{color:#fff;background:var(--green);border-color:var(--green)}
+button:hover,a:hover,summary:hover{background:var(--soft);color:var(--ink)}
+:focus-visible{outline:.2rem solid #954817;outline-offset:.18rem}
+p,h1,h2{margin:0}
+.intro{justify-content:space-between;gap:1.4rem;padding-block:clamp(1.65rem,5vw,3.6rem) 1.55rem}
+.intro>div{flex:1 1 23rem;min-width:0}
+.intro p:last-child{max-width:36rem}
+.caption,.slot,code,.cover span,.cover b{font:600 .88rem/1.4 ui-monospace,Menlo,monospace}
+.caption{color:var(--green);letter-spacing:.02em}
+h1{font-size:clamp(1.8rem,5.6vw,2.78rem);line-height:1.17;letter-spacing:-.052em;margin:.45rem 0 .85rem;text-wrap:balance}
+aside{display:flex;gap:.45rem;align-items:center;padding-block:.65rem}
+.cover{display:grid;width:6.7rem;gap:.4rem;background:var(--soft);color:var(--green);padding:1.15rem .64rem .8rem;border-radius:.18rem;box-shadow:inset 0 .2rem;border:1px solid}
+.cover b{font-size:1.24rem}
+.cover+div{color:var(--warm);background:#fae9d5;position:relative;top:-.47rem}
+.quiet,#meaning,.limits p,.detail{font-size:.93rem;color:var(--muted);margin-top:.7rem}
+.recipes{margin-top:1.5rem;border-top:1px solid var(--rule);padding-top:1.25rem;gap:.5rem}
+.recipes h2{font-size:1rem;margin-right:.55rem}
+.recipes button{border:0;background:var(--soft);font-size:.95rem;flex:0 1 auto;text-align:start}
+.recipes button:hover{box-shadow:inset 0 0 0 1px}
+h2{font-size:1.2rem;line-height:1.36;letter-spacing:-.026em}
+#status:not(:empty){margin:1rem 0;padding:.65rem .8rem;background:var(--soft);border-left:.25rem solid var(--green);font-size:.95rem}
+#status[data-error]{color:#752708;background:#fff1df;border-color:var(--warm)}
+#actions,#recipes,#status,#answer,#source,#headline{scroll-margin-top:.7rem}
+#again{margin-top:1rem}
+#answer{margin:1rem 0;background:white;border:1px solid var(--rule);padding:clamp(.85rem,3.2vw,1.6rem);border-radius:.45rem}
+#headline{margin-top:.32rem;font-size:clamp(1.16rem,5vw,1.5rem)}
+#source{display:block}
+#answer[data-warn] #headline{color:var(--warm)}
+ol{padding:0;list-style:none;margin:1.25rem 0 0}
+li{padding:.9rem 0;border-top:1px solid var(--rule)}
+li:last-child{padding-bottom:0}
+.row{gap:.48rem;font-weight:650}
+.slot{color:var(--muted)}
+.row span:last-child{margin-left:auto;color:var(--muted);font-size:.87rem;font-weight:500}
+.trail{color:var(--green);font-size:.94rem;padding-top:.35rem}
+.trail strong{font-size:.86rem;line-height:1.65;background:var(--soft);padding-inline:.35rem}
+li[data-unknown] .trail{color:var(--warm)}
+li .detail{margin:.2rem 0;font-size:.87rem}
+summary{display:list-item;line-height:1.35;padding:.67rem .2rem}
+li summary{font-size:.87rem}
+li code{display:block;font-size:.84rem;padding:.5rem;background:var(--paper);font-weight:400}
+.limits{border-top:1px solid var(--rule);margin:1.6rem 0 .5rem;padding-top:1.25rem}
+.limits details{margin-top:.4rem}
+nav{border-top:1px solid var(--rule);margin:.9rem 0 1.7rem;column-gap:1.25rem}
+a{display:inline-flex;align-items:center;padding:.6rem .2rem;text-underline-offset:.18rem}
+@media(max-width:42rem){
+  aside{display:none}
+  h1{max-width:18em}
+  .recipes h2{width:100%}
+  .recipes button{flex-grow:1}
+  .actions button{flex-grow:1}
+  .row span:last-child{margin-left:0}
+}
+@media(max-width:22rem){
+  header,main{width:calc(100% - 1.4rem)}
+  #answer{padding:.66rem}
+}
+@media(forced-colors:active){button,.recipes button{border:1px solid ButtonText}}
+@media print{header button,.actions,.recipes,.intro aside,nav,summary,#status{display:none}li{break-inside:avoid}#tools{display:none}body{background:white;color:black}header,main{width:100%}}
+</style>
+</head>
+<body>
+<header><span class="mark">Lazyest<span> QA</span></span><button id="language" type="button" lang="ko">한국어</button></header>
+<main>
+<section class="intro">
+  <div>
+    <p class="caption">Lazyest Apps · Mac</p>
+    <h1 data-text="headline">Which release matches?</h1>
+    <p data-text="scope"></p>
+  </div>
+  <aside aria-hidden="true">
+    <div class="cover"><span>37,640 B</span><b>0.14.0</b><code>c1df1…</code></div>
+    <div class="cover"><span>37,640 B</span><b>0.14.1</b><code>5d25a…</code></div>
+  </aside>
+</section>
+<noscript>This exercise needs JavaScript. 자바스크립트를 사용할 수 있는 브라우저에서 열어 주세요.</noscript>
+<section id="tools" hidden>
+  <div class="actions" id="actions">
+    <input type="file" id="files" multiple hidden>
+    <input type="file" id="receipt" accept=".json,application/json" hidden>
+    <button type="button" data-text="choose" class="primary" id="pick"></button>
+    <button type="button" data-text="v1" id="load"></button>
+    <button type="button" data-text="reset" class="sub" id="forget" hidden></button>
+  </div>
+  <p class="quiet" data-text="limits"></p>
+  <div class="recipes" id="recipes" role="group" aria-labelledby="try">
+    <h2 id="try" data-text="demo"></h2>
+    <button type="button" id="diff" data-text="sameSize"></button>
+    <button type="button" id="both" data-text="sameFiles"></button>
+    <button type="button" id="tie" data-text="onlyOne"></button>
+  </div>
+</section>
+<p role="status" aria-atomic="true" id="status" tabindex="-1"></p>
+<section id="answer" hidden aria-labelledby="headline">
+  <span id="source" class="caption"></span>
+  <h2 id="headline"></h2>
+  <p id="meaning"></p>
+  <ol id="items"></ol>
+  <button type="button" class="sub" id="again" data-text="again"></button>
+</section>
+<section class="limits">
+  <h2 data-text="boundary"></h2>
+  <p data-text="meaning"></p>
+  <p data-text="offline"></p>
+  <details>
+    <summary data-text="learn"></summary>
+    <p data-text="notes"></p>
+    <p data-text="proof"></p>
+    <p data-text="copy"></p>
+  </details>
+</section>
+<nav>
+  <a data-text="page" href="https://github.com/lazyest-hyun/lazyest-apps-releases/releases/tag/v0.15.0" rel="noreferrer noopener" target="_blank"></a>
+  <a data-text="manual" href="https://github.com/lazyest-hyun/lazyest-qa/blob/main/docs/release-match.md" id="manual" rel="noreferrer noopener" target="_blank"></a>
+</nav>
+</main>
+<script>'use strict';
+const catalogue=[["Agents.zip",680219,"adc39f9f56ed0187a5efef0218925b3d9240279975b04de3b9f1130984e38bc8",[0,1,2,3]],["Assistant.zip",454708,"22c55c36e45229fea07b1f9d07efa053e810e2949c661559146438dc2f723807",[0,1,2]],["Assistant.zip",454766,"766b656ed039dbcccb70b2ca9bbdd8bc968645d944e706a98a835ed327dc7eaf",[3]],["Browser.zip",1278619,"48a80d52c1b4133b8a731480525b83caf416ae07feaed5e3b86abecb83948199",[0,1,2]],["Browser.zip",1278601,"9082ecf72ec7c212e671c61b7a39a59db6aa00ac2c98719f36d5c1c5b43588d9",[3]],["Calculator.zip",202126,"7f04c32ba11c1ef9eb163043b0f6dc9641933f035cae3278f25b1d9ad70e276a",[0,1,2,3]],["Cleaner.zip",2111835,"864434689a89846d9e4938fa6c2dec5f5ee2d430c1ac026f3d4c22040d92df3c",[0,1,2,3]],["Compare.zip",236459,"d8826ee48f80da3b3b53349e47af2394d4220dc5d21e6b66f27a0a6b59060f2d",[0,1,2]],["Compare.zip",236628,"7a88ab730f688dd61406cf386d184d4bf94ba10d7ad44cc114b547347187c659",[3]],["Desktop.zip",460204,"e0b16d1236b782bf733a0be5fc02e7b5126cff2f5b39ac7136b0dd717ed01681",[0]],["Desktop.zip",449368,"fc4a88cb1a09610281487b72681cdbc97ce8dd20bda543a719b0dd1b6eeccacb",[1]],["Desktop.zip",399116,"8d12cbd325f1806b35f55cd95f720eed8adacd59c2383d8b76272594e5039e94",[2,3]],["Development.zip",280257,"cb3d8355be16afe6be7a3f1112ba518d0983491149164e5089d644fbc0974cde",[0,1]],["Development.zip",280259,"d5254635ffd785e827f2ccd03ac99e74ca7179f7a76d28f6a240e4e42158b795",[2,3]],["Flows.zip",1147485,"8014dedf9b10a1564b4ff52f9c28c4fcb0416016f9a3f1ba2025310d2eeb4ac0",[0,1,2,3]],["Input.zip",705672,"3ef991c39082f4c091b9bf0f923e0b1a76f5b1bc129fc21aaf9e2dd15de784ee",[0]],["Input.zip",709252,"eb80882225ba719bafd965b7ba6132395bdd67d64f50bc1b367d9d0fc3d46d70",[1]],["Input.zip",655502,"342db88301432cd1fdbe1443ba8f578c16154e1156882f0af113454959427612",[2]],["Input.zip",569984,"afd1b00638eae34c5c6c87827b1d0a2dacb375e89886f13b2cd6b9fc3339b5aa",[3]],["Launcher.zip",378553,"d86428d5f03072b38af4b34cc33c1c0fafec8189400cd9ebbb28589919110240",[0]],["Launcher.zip",377681,"642113f5a0ae124e8ef8a30cccbc13d188ef1abb2000ce82f4a7ed5fc41d7e03",[1]],["Launcher.zip",368743,"582584cd3746f009a79b27c7539817bf74b7f99772e80218093cfe05aa5c4928",[2,3]],["Lazyest-Apps-0.13.0-arm64.dmg",5930621,"f10495ea19fbcff9c3fcc09e7455b53c2755225f12cec873d903361f27c907ec",[3]],["Lazyest-Apps-0.14.0-arm64.dmg",5947155,"e7c6d47c2b347d314dbc12fb30a49ae374d604fd8503b6991a70856900cf1317",[2]],["Lazyest-Apps-0.14.1-arm64.dmg",5968088,"fa985ac4b63397b6cac1b8f9cdb1333453fb803c4eae65c8b9f8a5c0f947ad97",[1]],["Lazyest-Apps-0.15.0-arm64.dmg",6049185,"85b0b95bc5c20d5636c92b3e2930b38eff9bb65fffe48ffcfe71b627ff9da50f",[0]],["Librarybox.zip",570479,"6e4c9aa5e7f9a4959a877004c6aec3da6b8130886366d666a32e8dcdad7806b7",[0,1,2,3]],["Meetings.zip",376635,"a5dbe7a36702b7081e1b794a6a1ff679edea70357806e27a651ab39ee2507d76",[0,1,2,3]],["Notepad.zip",268398,"92968d049dce9f1f96cc4614d7370c900c8b080a23ce1e55b39d6964e9cffb75",[0]],["Notepad.zip",268234,"ecb886783970eac1c003fb7c4f40bd2e1095f18d6d08d46cedac15224af6b856",[1,2,3]],["official-plugins.json",37643,"b95cb0e14c52f9fbeaa6bca2af1f090d812d626c3b1f47eb679442f312e27b89",[0]],["official-plugins.json",37640,"5d25a3fad94f0fcf7fe4aeabcd9cc71efdcecd73a86f4d9650fca2a5cb0c55ac",[1]],["official-plugins.json",37640,"c1df148e23bd5e52d96261a3a42e525e5b3011e7a38c09974e52535f132cb987",[2]],["official-plugins.json",36839,"fc3e171f255876b567de7d9e45bde810537186ae4426bc4b90bcadd6b3cf52bd",[3]],["Planner.zip",654020,"0e93aa2d333ec760e1465787568b6b293651f71ef9ba532d5d30a94dddcf9464",[0]],["Planner.zip",653408,"b4aebfa1c61663b8774c0586cfa2469d0accbc4c13851be5c9782f6e28194a18",[1,2,3]],["Plugins.zip",15687632,"931872edb0ac10b687a624b7d7ea75e5ed8ec764c0089f2db92714909238c9e3",[0]],["Plugins.zip",15659649,"722b6690f356e6f61f40271cc216c8596fd762986b0d40f517c5a6d298e77106",[1]],["Plugins.zip",15493772,"a13834202fc503afbda979176f0c5dedd21ce9bd0b1bede1f301e06d97fd1ae1",[2]],["Plugins.zip",15104227,"c25776b97ac044c9313dcff5cba90524296b056c50b97a672b54be28c73930d6",[3]],["Power.zip",368336,"6a7c7ec6241b53b3ed548af2710bdbec5ae3c9f27ae7e22affb1bae8c0e3e388",[0]],["Power.zip",348780,"53a98eb17961ac52e8ec681b6cf5ae6fcd68d1a1702066e283e005e10aeca6d4",[1]],["Power.zip",295853,"e1b153e0e800e7c9e7f0b13a998f496e56ccdb679676a44c69a2dfe1b0fbb115",[2,3]],["Prompts.zip",186905,"b484b07f4e72c0fca732e89b16aecc71d839601693609f9a61945ef1e4b31ea7",[0,1,2,3]],["Reader.zip",145398,"6a4f92f8232fba1a89dd21e0f64ddfd3d3aa70d0b44622b5dba7c08bf61726df",[0,1,2,3]],["Remote.zip",247350,"3f64f1544c8878ca8c11e998baf283ccb6cbfb43a457ed7db349485f18266b55",[0,1]],["Remote.zip",247365,"f5136cdfebf2eb0d18ae066d2f41798e6c3e010618a4bfe0253e5db08a237c7e",[2,3]],["SHA256SUMS",2216,"51e7d0b1de1266e1611a4b2b6cf5cc704cd7d19dfd510f10222a6edc93ad6a7b",[0]],["SHA256SUMS",96,"173f4ea9e159815ddec964f4e64fb2aebc7cfacb52d12b8d3a399ab7481794fb",[1]],["SHA256SUMS",2120,"08b05f564f617856e3659c39f549f8eb7003b982d5099ac6ea3ffde1a479b177",[1]],["SHA256SUMS",96,"a74e4caab9493f0a2a44e27a705d4c740057fc9790fd310f233817899cad9f50",[2]],["SHA256SUMS",2120,"8a5e0acc46222500a6a5fc45b3524137b0b7b3779088e90edaace5da6a4a2116",[2]],["SHA256SUMS",96,"1456aa3bbd55eff2448bde3e6d84a6f331389b1eff53263e48a7f29bc504d1b2",[3]],["SHA256SUMS",2120,"4d8808ddb5f41d306d0829c50011849cf94632d571e0e5a53c7bac9eeaab7157",[3]],["Shelf.zip",398364,"67f5b51e6256937e5a45820e29ecc4c094bd1fe5dd249ebc929dc1775720a573",[0,1,2]],["Shelf.zip",94131,"836e7a0828fb60a5a48e71242fa26da537d77736872245b56808093fdaf0516a",[3]],["Studio.zip",3049672,"e9c887c0d7ec726ace6eb94ad7119b2d6ff1efede8e2e9e1c5ddd9a962c10151",[0,1,2,3]],["Webapps.zip",234759,"145874c09c5b7dbb5b6e71625632fd2877f8f2d69cde212c2c524c4b645a41d2",[0,1,2]],["Webapps.zip",234756,"aed9d74afb21be5135ee1761f0e359b53494b6a1c5daf80fef306387d8af3a4a",[3]],["Workspace.zip",438692,"29b5e0df684e4e0c00dc6a418b4f6e21d7015bbf6f18b773ba7e3ad852ebc706",[0]],["Workspace.zip",439169,"1dfb62026811d9373e15925b78b4bc257645adbeba8f807430de9487583908f8",[1]],["Workspace.zip",439142,"d77ae5fd6b3faab21bbebd9b23615f4ca25b818703c8089ee9dbc0c338a90c3c",[2,3]],["Worktrees.zip",658860,"557b2825b7dfe4c94d580c6b4312c7fa252e1ba84b09d84add654f4436537380",[0,1,2,3]],["Zones.zip",151247,"e00cbefd1cb7fc8508d1958017453284e0635ee652e4898301eff231fd3a7fa5",[0,1,2,3]]];
+const versions=['0.15.0','0.14.1','0.14.0','0.13.0'];
+const maxSize=16*1024*1024;
+const hex=value=>Array.from(new Uint8Array(value),n=>n.toString(16).padStart(2,'0')).join('');
+function validHash(s){
+  return typeof s==='string'&&s.length===64&&/^[a-f0-9]+$/.test(s);
+}
+function check(condition,code='invalid'){
+  if(!condition)throw Error(code);
+}
+function sizeLimits(sizes,receipt=false) {
+  const n=receipt?20:40;
+  check(sizes.length>0&&sizes.length<=n&&
+        sizes.every(x=>Number.isSafeInteger(x)&&x>0&&x<=maxSize)&&
+        sizes.reduce((sum,x)=>sum+x,0)<=maxSize*(receipt?2:4),receipt?'invalid':'limitsError');
+}
+function decode(buffer) {
+  const view=new Uint8Array(buffer);
+  check(view.length>0&&view.length<=4096&&view.every(byte=>byte<=127));
+  const text=String.fromCharCode(...view);
+  const {format,files}=JSON.parse(text);
+  check(format==='lazyest.files.v1'&&Array.isArray(files)&&files.length<=20);
+  check(files.every(p=>Array.isArray(p)&&p.length===2&&validHash(p[1])));
+  sizeLimits(files.map(p=>p[0]),true);
+  check(JSON.stringify({format,files})+'\n'===text);
+  return files;
+}
+function build(rows){
+  const table=new Map();
+  let count=0;
+  check(rows.length===64,'data');
+  for (const [name,n,digest,slots] of rows){
+    check(/^[a-zA-Z0-9.-]{1,44}$/.test(name)&&validHash(digest)&&
+          Number.isSafeInteger(n)&&n>0&&n<=maxSize&&!table.has(digest)&&
+          Array.isArray(slots)&&slots.length>0&&slots.every((j,i)=>Number.isInteger(j)&&
+          j>=0&&j<4&&(!i||slots[i-1]<j)),'data');
+    table.set(digest,{name,n,digest,editions:slots.map(i=>versions[i])});
+    count+=slots.length;
+  }
+  check(count===119,'data');
+  return table;
+}
+function identify(inputs,table){
+  sizeLimits(inputs.map(([n])=>n));
+  let common=versions.slice(),incomplete=false;
+  const seen=new Map();
+  const items=inputs.map(([n,h],i)=>{
+    check(validHash(h));
+    const d=table.get(h);
+    const entry=d&&d.n===n?d:null;
+    const list=entry?entry.editions:[];
+    if(!entry)incomplete=true;
+    common=common.filter(v=>list.includes(v));
+    const key=n+'-'+h;
+    const repeat_of=seen.get(key)||null;
+    if(repeat_of===null)seen.set(key,i+1);
+    return {slot:i+1,reference:entry?entry.name:null,versions:list,
+            kind:!entry?'unknown':list.length===1?'unique':'shared',repeat_of};
+  });
+  const status=incomplete?'incomplete':common.length===0?'mixed':common.length===1?'one':'several';
+  return {status,common,items};
+}
+function practice(mode,table){
+  function one(name,index){
+    const rows=Array.from(table.values()).filter(d=>d.name===name&&d.editions.includes(versions[index]));
+    check(rows.length===1,'data');
+    return [rows[0].n,rows[0].digest];
+  }
+  const shared=one('Agents.zip',0);
+  switch(mode){
+    case 'diff':return [one('official-plugins.json',1),one('official-plugins.json',2),shared];
+    case 'both':return [shared,one('Studio.zip',1)];
+    case 'tie':return [shared,one('Studio.zip',1),one('Input.zip',0)];
+    default:throw Error('invalid');
+  }
+}
+async function readLocal(files,source,active,update,subtle){
+  const receipt=source==='receipt';
+  if(receipt)check(files.length===1&&files[0].size>0&&files[0].size<=4096);
+  else {
+    sizeLimits(files.map(f=>f.size));
+    check(subtle&&typeof subtle.digest==='function','noDigest');
+  }
+  const rows=[];
+  for (const f of files){
+    if(!active())return null;
+    update(rows.length+1,files.length);
+    const ab=await f.arrayBuffer();
+    if(!active())return null;
+    check(ab.byteLength===f.size,'readError');
+    if(receipt)return decode(ab);
+    const hash=hex(await subtle.digest('SHA-256',ab));
+    if(!active())return null;
+    rows.push([f.size,hash]);
+  }
+  return rows;
+}
+
+const labels={
+  headline:['어느 버전과 일치할까요?', 'Which release matches?'],
+  scope:['0.13.0부터 0.15.0까지 네 버전의 설치 파일과 도구를 크기와 SHA-256으로 대조합니다. 이름을 바꾼 파일도 확인할 수 있어요.',
+         'Match installers and tools across four versions, 0.13.0 to 0.15.0. The lookup uses size and SHA-256, even for renamed files.'],
+  choose:['받은 파일 선택','Choose local files'],
+  v1:['확인표 열기','Open receipt'],
+  reset:['결과 지우기','Clear'],
+  again:['선택으로 돌아가기 ↑','Back to choices ↑'],
+  limits:['이 기기에서만 처리합니다. 파일 1~40개, 각각 1바이트~16MiB, 합계 64MiB까지. 확인표는 Lazyest QA의 v1 JSON 한 개를 선택하세요.',
+          'Processed here on your device. Choose 1–40 files, 1 byte to 16 MiB each, 64 MiB total. For a receipt, choose one Lazyest QA v1 JSON file.'],
+  demo:['예제로 해보기','Try a sample'],
+  sameSize:['크기가 같은 두 명세','Same size'],
+  sameFiles:['네 버전에 든 두 도구','Shared tools'],
+  onlyOne:['단서를 하나 더하면','Add one clue'],
+  boundary:['어디까지 확인되나요?', 'What does a match tell me?'],
+  meaning:['표에 있는 파일과 크기 및 SHA-256 값이 같다는 뜻입니다. 실제 설치된 버전, 배포자, 서명, 공증, 안전성은 별도로 확인해야 합니다.',
+           'The size and SHA-256 agree with a record. Check the installed version, publisher, signature, notarization and safety separately.'],
+  offline:['이 화면은 파일을 실행하거나 압축을 풀지 않습니다. 이름과 내용은 저장하거나 전송하지 않습니다. 아래 링크는 GitHub에서 열립니다.',
+           'This page never runs or unpacks files. It sends or saves neither names nor contents. The links below open GitHub.'],
+  learn:['비교 자료와 확인표 사용법', 'About the table and receipts'],
+  notes:['2026년 12월 29일 한국 시간 오후 7시 31분 GitHub에 공개된 배포 항목 119건을 대조합니다. 본체와 도구의 같은 버전 번호를 합쳤습니다. 내용은 64종입니다.',
+         '119 release asset records observed on GitHub at 19:31 KST on 29 Dec 2026 represent 64 different files. App and plugin tags are grouped by version number.'],
+  proof:['12월 31일 0.15.0의 29개 항목을 다시 확인했습니다. 이전 90개는 그날 첨부파일 목록에 없어 29일 기록으로만 대조합니다. 여기에 없는 버전은 판별할 수 없습니다.',
+         '29 entries for 0.15.0 were rechecked on 31 Dec 2026 KST. The other 90 were absent from the attachment lists that day and use the earlier record only. Other versions are outside this table.'],
+  copy:['‘파일 확인표’ 예제에서 만든 확인표는 파일명 없이 순서대로 대조합니다. 20개·총 32MiB 이내의 파일 목록을 담은 원본 JSON을 사용하세요. 확인표만으로는 실제 파일이 같은지 알 수 없습니다.',
+        'Import the original JSON from the File receipt exercise. It records sizes and digests in order, for up to 20 files and 32 MiB total. A receipt cannot confirm what is on disk.'],
+  page:['0.15.0 배포 페이지 ↗','0.15.0 release ↗'],
+  manual:['비교 방법과 예제 ↗','Instructions and examples ↗'],
+  files:['선택한 파일','Local files'],
+  receipt:['확인표 기록 · 실제 파일은 읽지 않음','Receipt only · no underlying files read'],
+  sample:['예제 · 공개 기록','Sample · public data'],
+  invalid:['확인표를 읽을 수 없습니다. 파일 확인표 예제에서 저장한 v1 JSON 원본을 선택하세요.',
+           'Could not read that receipt. Use an original v1 JSON from the File receipt example.'],
+  data:['비교 표가 바뀌었습니다. 예제 원본을 다시 확인하세요.', 'Reference table unavailable. Check the original example.'],
+  readError:['선택한 파일을 모두 읽지 못했습니다. 파일을 다시 확인하세요.',
+             'Could not read every selected file. Check your files and try again.'],
+  noDigest:['이 환경에서는 SHA-256을 계산할 수 없습니다. 지원하는 브라우저에서 파일을 열거나 Python 예제를 사용하세요.',
+            'SHA-256 is unavailable here. Open in a supported browser or use the Python example.'],
+  limitsError:['빈 파일을 빼고 40개 이하로 선택하세요. 파일당 16MiB, 합계 64MiB 한도도 확인하세요.',
+               'Choose 1–40 nonempty files. Check the 16 MiB per file and 64 MiB total limits.'],
+  mixed:['모든 항목이 함께 있는 버전이 없습니다','No version has every item'],
+  incomplete:['확인되지 않은 항목이 있습니다','Some entries are unknown'],
+  one:['공통 후보 1개','One common candidate'],
+  several:['여러 버전이 가능합니다','Several versions fit'],
+  mixedInfo:['각각은 표에 있지만 서로 다른 판에 들어 있습니다. 함께 쓰려는 파일은 같은 배포 페이지에서 확인하세요.',
+             'Each item is listed, but across different versions. Check the same release page for files you intend to use together.'],
+  incompleteInfo:['아래에서 표에 없는 번호를 확인하세요. 다른 버전이거나 내용이 다를 수 있어 전체 판정은 보류합니다.',
+                  'Check the unlisted positions below. A different version or different contents can cause this. No overall verdict.'],
+  oneInfo:['선택한 항목이 모두 들어 있는 버전입니다. 전체 배포 파일이 갖춰졌는지는 알 수 없습니다.',
+           'Every item appears in this version. This does not establish that you have a complete release.'],
+  severalInfo:['같은 내용이 여러 판에 있습니다. 버전별로 달라지는 DMG나 명세도 함께 선택해 보세요.',
+               'The same bytes occur across versions. Try including an installer or manifest that differs by version.'],
+  diffInfo:['앞의 두 명세는 모두 37,640바이트입니다. 아래에서 첫 두 SHA-256 값을 열어 차이를 비교해 보세요.',
+            'The first two manifests are both 37,640 bytes. Expand their SHA-256 values below to compare them.'],
+  bothInfo:['두 파일은 네 버전에서 같습니다. ‘단서를 하나 더하면’을 눌러 결과가 어떻게 달라지는지 보세요.',
+            'Both files are shared across all four versions. Choose “Add one clue” to see how the result changes.'],
+  tieInfo:['세 번째 파일인 Input.zip은 이 표의 0.15.0 한 곳에만 이 값으로 올라왔습니다.',
+           'The third item, Input.zip, has this value only in the 0.15.0 entry in the table.'],
+  unknown:['표에 없음','Not listed'],
+  unique:['한 버전에만 있음','Single version'],
+  shared:['여러 버전에 있음','Shared'],
+  repeat:['번과 같은 값','Same record as item '],
+  historic:['과거 기록만 있음','Historical record only'],
+  hash:['공개 SHA-256 보기','Show published SHA-256'],
+  single:['1건 비교 완료. 아래에서 확인하세요.','1 item checked. See the result below.'],
+  done:['건 비교 완료. 아래에서 순서대로 확인하세요.',' items checked. Results follow in selection order.'],
+  busy:['파일을 읽는 중','Reading'],
+  removed:['결과를 지웠습니다.','Results cleared.'],
+  bytes:['바이트',' bytes'],
+  ordering:['표시된 이름은 배포 당시의 파일명입니다.','Names shown come from the release records.']
+};
+
+const $=id=>document.getElementById(id);
+let language=/^ko\b/i.test(navigator.language)?0:1;
+let table,epoch=0,current=null,message=null;
+const t=k=>labels[k][language];
+function add(parent,tag,text,cls=''){
+  const n=document.createElement(tag);
+  if(cls)n.className=cls;
+  if(text)n.textContent=text;
+  parent.append(n);
+  return n;
+}
+function notice(key,info='',error=false){
+  message={key,info,error};
+  $('status').toggleAttribute('data-error',error);
+  if(language&&key==='done'&&info==='1')key='single';
+  const prefix=key==='done'?info:'';
+  const verdict=current&&(key==='done'||key==='single')?' '+$('headline').textContent:'';
+  $('status').textContent=key?prefix+t(key)+(key==='busy'?' '+info:''):'';
+  if(verdict)$('status').setAttribute('aria-label',$('status').textContent+verdict);
+  else $('status').removeAttribute('aria-label');
+}
+function clearResult(){
+  ++epoch;
+  current=null;
+  $('files').value='';
+  $('receipt').value='';
+  $('items').replaceChildren();
+  $('answer').hidden=true;
+  $('meaning').textContent='';
+  $('headline').textContent='';
+  $('source').textContent='';
+  $('forget').hidden=true;
+  notice('');
+}
+function draw(){
+  const {source,practiceId,metadata}=current;
+  const result=identify(metadata,table);
+  const {status,common,items}=result;
+  $('source').textContent=t(source);
+  $('answer').toggleAttribute('data-warn',common.length===0);
+  $('headline').textContent=t(status)+(common.length?' · '+common.join(', '):'');
+  $('meaning').textContent=t(status+'Info')+(practiceId?' '+t(practiceId+'Info'):'')+' '+t('ordering');
+  $('items').replaceChildren();
+  for(const [i,item] of items.entries()){
+    const li=add($('items'),'li');
+    li.toggleAttribute('data-unknown',!item.reference);
+    const row=add(li,'div','','row');
+    add(row,'span','#'+item.slot,'slot');
+    add(row,'bdi',item.reference||t('unknown'));
+    add(row,'span',metadata[i][0].toLocaleString(language?'en-US':'ko-KR')+t('bytes'));
+    if(item.reference){
+      const trail=add(li,'div','','trail');
+      add(trail,'span',t(item.kind));
+      item.versions.forEach(v=>add(trail,'strong',v));
+      if(!item.versions.includes(versions[0]))add(li,'p',t('historic'),'detail');
+    }
+    if(item.repeat_of)add(li,'p',language?t('repeat')+item.repeat_of:item.repeat_of+t('repeat'),'detail');
+    if(item.reference){
+      const detail=add(li,'details');
+      add(detail,'summary',t('hash'));
+      add(detail,'code',metadata[i][1]);
+    }
+  }
+  $('answer').hidden=false;
+  $('forget').hidden=false;
+  notice('done',String(items.length));
+}
+function reveal(){
+  if(!current||!window.innerHeight)return;
+  const bottom=$('headline').getBoundingClientRect().bottom;
+  const top=$('status').getBoundingClientRect().top;
+  if(bottom<=window.innerHeight-24&&top>=0)return;
+  const origin=$(current.practiceId?'recipes':'actions');
+  const choices=[origin,$('status'),$('source'),$('headline')];
+  const dest=choices.find(node=>bottom-node.getBoundingClientRect().top<=window.innerHeight-50);
+  (dest||$('headline')).scrollIntoView({block:'start'});
+}
+function translate(){
+  document.documentElement.lang=language?'en':'ko';
+  document.title=t('headline')+' · Lazyest QA';
+  $('language').textContent=language?'한국어':'English';
+  $('language').lang=language?'ko':'en';
+  document.querySelectorAll('[data-text]').forEach(el=>el.textContent=t(el.dataset.text));
+  $('manual').href='https://github.com/lazyest-hyun/lazyest-qa/blob/main/docs/release-match'+(language?'':'.ko')+'.md';
+  if(current)draw();
+  else if(message)notice(message.key,message.info,message.error);
+}
+function sample(id){
+  clearResult();
+  current={source:'sample',practiceId:id,metadata:practice(id,table)};
+  draw();
+  reveal();
+}
+async function selected(input){
+  const list=Array.from(input.files||[]);
+  const source=input.id;
+  clearResult();
+  if(!list.length)return;
+  const token=epoch;
+  $('forget').hidden=false;
+  try{
+    const data=await readLocal(list,source,()=>token===epoch,
+      (i,n)=>notice('busy',i+' / '+n),globalThis.crypto?.subtle);
+    if(token!==epoch||!data)return;
+    current={source,metadata:data};
+    draw();
+    reveal();
+  }catch(e){
+    if(token!==epoch)return;
+    clearResult();
+    const fallback=source==='receipt'?'invalid':'readError';
+    const code=['noDigest','readError','limitsError'].includes(e?.message)?e.message:fallback;
+    notice(code,'',true);
+  }
+}
+$('again').addEventListener('click',()=>{
+  const field=current?.practiceId?'recipes':'actions';
+  $(current?.practiceId||'pick').focus({preventScroll:true});
+  $(field).scrollIntoView({block:'start'});
+});
+$('language').addEventListener('click',()=>{language=1-language;translate()});
+$('forget').addEventListener('click',()=>{
+  clearResult();
+  notice('removed');
+  $('pick').focus();
+});
+for(const [id,field]of [['pick','files'],['load','receipt']]){
+  $(id).addEventListener('click',()=>{clearResult();$(field).click()});
+  $(field).addEventListener('change',()=>selected($(field)));
+}
+for(const id of ['diff','both','tie'])$(id).addEventListener('click',()=>sample(id));
+window.addEventListener('pagehide',clearResult);
+translate();
+try{
+  table=build(catalogue);
+  $('tools').hidden=false;
+}catch{
+  notice('data','',true);
+}
+</script>
+</body>
+</html>
