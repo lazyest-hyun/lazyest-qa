@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; style-src 'sha256-RjXFNZP7qtKCnY5LKyAHOudtPU3ZWqrXNQJZDCHXCwM='; script-src 'sha256-NlAkEqN3IEi3aGWLuzvuiLx7bNK6JQjMgXaHy6nUfNk='">
+<title>Four QA exercises with orders, files, clicks and releases · Lazyest QA</title>
+<meta name="description" content="Compare a 95,000 KRW statement, two equal-size PDFs, search click rates and Mac tool versions. See the evidence, choose an answer and check the result.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-qa/en.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-qa/">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-qa/en.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-qa/">
+<meta property="og:title" content="Four QA exercises with orders, files, clicks and releases">
+<meta property="og:description" content="Compare a 95,000 KRW statement, two equal-size PDFs, search click rates and Mac tool versions. See the evidence, choose an answer and check the result.">
+<meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-qa/en.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--navy:#122c44;--ink:#152e43;--muted:#445f71;--rule:#ced6da;--accent:#074eb9;--pale:#e9f2ff;--gold:#ffdc77;--good:#096147;--bad:#913212}
+body{margin:0;color:var(--ink);background:#f5f6f4;overflow-wrap:anywhere;word-break:keep-all}
+body:lang(en){word-break:normal}
+[hidden]{display:none!important}
+html:not(.ready) .onlyjs{display:none}
+@media screen{html:not(.ready) .choices{display:none}}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+.wrap{width:min(66rem,calc(100% - 2rem));margin-inline:auto}
+header{color:white;background:var(--navy)}
+header .wrap,header nav,.holder,.tools,.shareline,.browse,.footerlinks,.finline,.endnav,.numbers{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+header .wrap{justify-content:space-between;min-height:4.2rem;padding:.46rem 0;gap:.3rem}
+.brand{font-size:1.24rem;font-weight:830;letter-spacing:-.04em}
+.brand b{color:var(--gold);font-family:ui-monospace,monospace}
+header nav{gap:.72rem}
+a,button,summary{font:inherit;color:var(--accent);cursor:pointer;min-height:2.75rem;min-width:2.75rem;letter-spacing:-.014em;text-underline-offset:.21rem}
+a{display:inline-flex;align-items:center;max-width:100%;font-weight:620;line-height:1.4;padding:.38rem .12rem}
+button{border:0;color:inherit;padding:.52rem .92rem;border-radius:.32rem;background:white;font-weight:680;max-width:100%;line-height:1.4}
+a:hover,summary:hover{color:#08336b;background:#e6efff}
+:focus-visible{outline:.2rem solid #c54e14;outline-offset:.18rem}
+header a,header button{background:transparent;color:#fff;font-size:.94rem;padding:.43rem .28rem;font-weight:600;text-decoration:none}
+header a:hover,header button:hover{background:#324d66;color:white;text-decoration:underline}
+header :focus-visible{outline-color:var(--gold)}
+.skip{position:absolute;top:-100%;left:1rem;z-index:5;background:white;padding:.48rem}
+.skip:focus{top:.3rem}
+main{padding-block:clamp(1.15rem,3.9vw,2.8rem) 1.3rem}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+h1{font-size:clamp(1.6rem,4vw,2.12rem);line-height:1.22;letter-spacing:-.046em;text-wrap:balance}
+.heading p{color:var(--muted);margin-top:.4rem;font-size:.95rem}
+.readout{font-weight:690;font-size:.94rem;letter-spacing:.015em}
+.shell{display:grid;grid-template-columns:minmax(10rem,14rem) minmax(0,1fr);gap:1.55rem;align-items:start}
+.side{position:sticky;top:.8rem}
+.steps{list-style:none;padding:0;border-top:1px solid var(--rule)}
+.steps li{border-bottom:1px solid var(--rule)}
+.steps a{color:var(--ink);width:100%;padding:.86rem .58rem;gap:.72rem;text-decoration:none;line-height:1.3}
+.steps .no{color:var(--muted);font:610 .93rem/1.2 ui-monospace,Menlo,monospace}
+.steps a[aria-current=step]{background:#deebff;color:#073e98;box-shadow:inset .24rem 0 var(--accent)}
+.steps a[aria-current=step] .no{color:inherit}
+.steps strong{margin-left:auto;color:var(--good)}
+.tip{margin:1.05rem .1rem;font-size:.87rem;color:var(--muted)}
+.case,#finish{min-width:0;background:#fff;border:1px solid var(--rule);border-radius:.52rem;padding:clamp(1rem,3.8vw,2rem);scroll-margin-top:.72rem}
+.case+.case{margin-top:1.1rem}
+.ready .case+.case{margin-top:0}
+.holder{justify-content:space-between;gap:.35rem}
+.kicker{font:690 .87rem/1.5 ui-monospace,Menlo,monospace;letter-spacing:.065em;color:var(--accent)}
+.codeLink{font-size:.89rem;padding:.3rem .6rem;border:1px solid var(--rule);color:var(--ink)}
+.codeLink:hover{background:var(--pale)}
+.codeLink[aria-expanded=true]{background:var(--navy);color:white}
+h2{font-size:clamp(1.4rem,3.65vw,2.08rem);line-height:1.25;letter-spacing:-.04em;margin:.36rem 0 .74rem;text-wrap:balance}
+h3{font-size:1.1rem;line-height:1.42;letter-spacing:-.023em}
+p{line-height:1.56}
+.case .question{margin-top:.86rem;margin-bottom:.77rem}
+table{font-variant-numeric:tabular-nums;table-layout:fixed;border-spacing:0;width:100%;font-size:.98rem;line-height:1.42;word-break:normal}
+caption{padding:.13rem 0 .56rem;font-size:.88rem;text-align:left;color:var(--muted)}
+figure{margin-block:1rem .2rem}
+th,td{text-align:right;padding:.46rem .74rem;border-bottom:1px solid #dbe1e5;vertical-align:middle}
+th:first-child{text-align:left}
+th{font-weight:620}
+thead th,tfoot th,tfoot td{background:#edf1f4;color:#28455f;font-size:.91rem}
+thead th{border-top:1px solid #d1dae1}
+tfoot th,tfoot td{font-weight:700}
+th:nth-child(1){width:33%}
+.changed{background:#fff3d6;color:#70330e}
+.changed th:first-child:before{content:'• ';color:#a94521}
+.muted{color:var(--muted)}
+.hint{color:var(--muted);margin-top:.4rem;font-size:.91rem}
+.hint p{padding:.32rem .23rem}
+summary{display:list-item;font-weight:645;padding:.6rem .2rem}
+.filedata th,.filedata td{font-size:.94rem}
+.filedata :is(th,td):nth-child(-n+2){text-align:left}
+.filedata th:first-child,.filedata th:nth-child(2){width:38%}
+.filedata td:nth-child(3){text-align:right}
+.editions th:first-child{width:32%}
+.editions th:nth-child(2){width:26%}
+.editions td:last-child{line-height:1.85}
+.editions td span{display:inline-block;max-width:100%;font:600 .89rem ui-monospace,monospace}
+.choices{display:flex;flex-wrap:wrap;gap:.6rem}
+.answer{flex:1 1 7rem;background:#fff;color:var(--ink);border:1px solid #8c9faf;padding:.7rem .54rem;min-height:3.1rem;text-align:center}
+.answer:hover{background:#ebf3ff;color:#103f7c;box-shadow:inset 0 0 0 1px var(--accent)}
+.answer.right{background:#dff5ec;border-color:var(--good);color:var(--good)}
+.answer.wrong{background:#ffede5;border-color:#b8582a;color:var(--bad)}
+.answer[aria-pressed=true]{box-shadow:inset 0 0 0 2px currentColor}
+.reply{margin-top:1.15rem;scroll-margin-top:.8rem;background:#f0f7f3;border-left:.26rem solid var(--good);padding:1.05rem 1.05rem 1rem}
+.reply h3{color:var(--good)}
+.reply[data-miss]{border-color:#a9551c;background:#fff6e3}
+.reply[data-miss] h3{color:var(--bad)}
+.reply p{margin-top:.47rem}
+.reply .point{font-weight:650}
+.endnav{margin-top:.97rem;gap:.58rem}
+.primary{background:var(--accent);color:#fff;padding:.66rem 1rem;text-decoration:none}
+.primary:hover{background:#0f3671}
+.alt{border:1px solid var(--rule)}
+.alt:hover{background:#e2ecfb}
+.tools{padding-top:.9rem;margin-top:1.15rem;border-top:1px solid var(--rule);align-items:flex-start;column-gap:1.14rem;row-gap:0}
+.tools a{font-size:.92rem}
+.shareline{background:#f3f6fa;margin:.72rem 0;padding:1rem;gap:1rem;scroll-margin-top:.6rem}
+.shareline svg{background:white;max-width:100%;width:11rem;height:auto}
+.shareline>div{flex:1 1 13rem;min-width:0}
+.shareline p{font-size:.93rem;line-height:1.5}
+.shareline a{font-size:.9rem;font-weight:500}
+.shareline code{font:inherit;word-break:break-all}
+.finrow{padding:.8rem 0;border-top:1px solid var(--rule)}
+.finrow p{margin-top:.42rem}
+.finline{justify-content:space-between;column-gap:.5rem;row-gap:.15rem}
+.finline b{font-size:1rem;color:var(--good)}
+.finline b.red{color:var(--bad)}
+#finish .tip{margin:.65rem 0 1rem}
+#finish h2{margin-top:0}
+aside.shelf{margin-top:1.8rem;border-block:1px solid var(--rule);padding-block:1rem}
+.shelf h2{font-size:1.13rem;margin:0 0 .4rem}
+.shelf p,footer p{font-size:.91rem;color:var(--muted)}
+.browse,.footerlinks{column-gap:1.22rem;row-gap:.3rem}
+footer{padding:0 0 2.2rem}
+footer a{font-size:.9rem}
+@media screen{
+  main.wrap{container:stage / inline-size}
+  #practice,.steps li,.steps a,.side,.case,.choices,.answer{min-width:0}
+  .case{container:example / inline-size}
+}
+@media screen and (max-width:50rem){
+  .shell{display:block}
+  .side{position:static}
+}
+@container stage (max-width:48rem){
+  .shell{display:block}
+  .side{position:static;margin-bottom:.95rem}
+  .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.28rem;border:0}
+  .steps li{display:flex;border:0}
+  .steps a{flex-direction:column;gap:.25rem;justify-content:center;padding:.5rem .08rem;border:1px solid var(--rule);font-size:.88rem;border-radius:.27rem}
+  .steps a[aria-current=step]{box-shadow:inset 0 -.19rem var(--accent)}
+  .steps .no{font-size:.8rem}
+  .steps strong{display:none}
+  .steps a[data-tried] .no:before{content:'✓ '}
+  .side .tip{display:none}
+  .heading{margin-bottom:.91rem}
+  .case,#finish{padding:1rem}
+  th,td{padding:.45rem .37rem}
+  .choices{gap:.48rem}
+  .answer{flex-basis:5rem}
+  .answers-long .answer{flex:1 1 100%}
+  .reply{padding:.85rem}
+  .editions,.filedata{font-size:.91rem}
+}
+@media screen and (max-width:28rem){
+  .wrap{width:calc(100% - 1.32rem)}
+  header .wrap{min-height:3.3rem}
+  header nav{gap:.4rem}
+  .brand{font-size:1.06rem}
+  .case,#finish{padding:.78rem}
+  .heading p{font-size:.9rem}
+  th,td{padding:.44rem .19rem}
+  .filedata :is(th,td){font-size:.88rem}
+  .editions :is(th,td){font-size:.88rem}
+  .filedata th:first-child,.filedata th:nth-child(2){width:36%}
+  .steps a{font-size:.83rem}
+  .shareline{padding:.6rem;justify-content:center}
+  .shareline svg{width:min(11rem,100%)}
+  .endnav button{flex:1 1 100%}
+}
+@container stage (max-width:29rem){
+  .side{margin-bottom:.46rem}
+  .heading{align-items:center;margin-bottom:.6rem}
+  .heading h1{font-size:1.19rem}
+  .heading p{display:none}
+  .readout{font-size:.85rem}
+  .case,#finish{padding:.66rem}
+  .case h2{font-size:1.23rem;margin:.18rem 0 .38rem}
+  .case p{font-size:.95rem;line-height:1.45}
+  .case figure{margin-top:.5rem}
+  .case .question{margin:.25rem 0 .4rem;font-size:1.02rem}
+  th,td{padding:.24rem .19rem}
+  .case caption{padding-bottom:.14rem}
+  .hint{margin:0}
+  .hint summary{padding:.48rem .16rem}
+  .steps a{flex-direction:row;font-size:.85rem;padding:.43rem .08rem;gap:.19rem}
+  .steps .no{display:none}
+  .steps a[data-tried] .no{display:inline-block;font-size:0}
+  .steps a[data-tried] .no:before{content:'✓';font-size:.74rem}
+  .answer{flex:1 1 4rem;padding:.49rem .16rem;min-height:2.75rem}
+}
+@container stage (max-width:16rem){
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps a{padding-inline:.14rem}
+  .shareline,.reply{padding:.5rem}
+}
+@container example (max-width:16rem){
+  table,tbody,tfoot,caption{display:block;width:100%}
+  table{position:relative}
+  thead{position:absolute;inset-inline-start:0;top:0;width:100%;height:1px;overflow:hidden;clip-path:inset(50%)}
+  tr{display:grid;grid-template-columns:minmax(0,1fr);margin-bottom:.43rem}
+  tr :is(td,th):nth-child(n){display:block;min-width:0;width:100%;padding:.29rem .17rem;text-align:left;font-size:.94rem}
+  tr th[scope=row]{background:#e7eff8;color:#142d49}
+  tr.changed th[scope=row]{background:#ffdfb7}
+  td:before{content:attr(data-label);font-size:.82rem;font-weight:600;color:var(--muted);display:block}
+}
+@media screen and (max-width:28rem){
+  main{padding-top:.65rem}
+  header .wrap{padding:.15rem 0}
+  .case .codeLink{min-height:2.63rem}
+  header a,header button{font-size:.88rem}
+}
+@media screen and (min-width:50rem){
+ .case .question{margin:.5rem 0}
+ .case figure{margin-top:.7rem}
+ header .wrap{min-height:3.7rem}
+ main{padding-top:1.28rem}
+ .heading{margin-bottom:1rem}
+ .case th,.case td{padding-block:.37rem}
+}
+@media screen and (min-width:50rem) and (max-height:840px){
+ .case{padding:1rem 1.3rem}
+ .case h2{font-size:1.48rem;margin:0 0 .38rem}
+ .case th,.case td{padding-block:.22rem}
+ .heading p{display:none}
+ .heading h1{font-size:1.4rem}
+ .heading{margin-bottom:.78rem}
+}
+
+@media(forced-colors:active){button,.steps a[aria-current=step]{border:2px solid ButtonText}}
+@media print{
+  body{background:white;color:black}
+  header,.skip,.side,.heading,.shelf,footer,.holder button,.tools,.hint,.reply,.endnav,.shareline,#finish,.readout{display:none!important}
+  .wrap{width:100%}main{padding:0}
+  .shell{display:block}
+  body .case,body .case[hidden],body .case+.case{display:block!important;break-inside:avoid;margin:0;padding:4mm 0;border:0;border-bottom:1px solid}
+  body .case:nth-of-type(3){break-before:page}
+  .case h2{font-size:14pt}.case h3,.case p,.case .kicker,table,.case th,.case td,.answer,.editions td span{color:black;font-size:10pt}
+  .case .kicker{letter-spacing:normal}
+  .case h2,.case .question,.case figure{margin:2mm 0}
+  .case th,.case td{padding:1mm}.choices{display:block}
+  body .case .answer{width:auto;display:inline-block;vertical-align:middle;padding:1mm 2mm;min-height:0;border:1px solid black;font-weight:400;margin-right:2mm;color:black;box-shadow:none;background:white}
+  .changed{background:transparent;color:black}.changed th:first-child:before{content:none}
+  .answer .check{display:none}
+}
+</style>
+</head><body>
+<a class="skip" href="#practice">Skip to the exercises</a>
+<header><div class="wrap">
+ <div class="brand">Lazyest <b>QA</b></div>
+ <nav aria-label="Tools">
+ <button type="button" id="print" class="onlyjs">Print worksheet</button>
+ <a href="index.html" hreflang="ko" id="language" lang="ko" title="Start fresh in Korean">한국어</a>
+ </nav>
+</div></header>
+<main class="wrap">
+<div class="heading">
+ <div><h1>Find the mistake</h1><p>Read the table and choose an answer to see the explanation.</p></div>
+ <div class="numbers onlyjs"><span id="status" role="status" class="readout"></span><button type="button" id="review" class="alt" hidden>Review all</button></div>
+</div>
+<div class="shell">
+<nav class="side" aria-label="Choose an exercise"><ol class="steps"><li><a href="#orders"><span class="no">01</span><span>Orders</span><strong hidden aria-label="Answered">✓</strong></a></li><li><a href="#files"><span class="no">02</span><span>Files</span><strong hidden aria-label="Answered">✓</strong></a></li><li><a href="#rates"><span class="no">03</span><span>Clicks</span><strong hidden aria-label="Answered">✓</strong></a></li><li><a href="#versions"><span class="no">04</span><span>Versions</span><strong hidden aria-label="Answered">✓</strong></a></li></ol><p class="tip">Answers stay on this page. Reload or switch languages to start over.</p></nav><div id="practice" tabindex="-1"><noscript>Enable JavaScript to try the questions. The tables and guides are still available below.</noscript>
+<section class="case" id="orders" data-key="orders" aria-labelledby="quest-orders">
+ <div class="holder">
+  <span class="kicker">01 / 04 · Orders</span>
+  <button type="button" class="codeLink onlyjs" aria-expanded="false" aria-controls="share-orders">Share question</button>
+ </div>
+ <div class="shareline" id="share-orders" hidden>
+  <svg width="164" height="164" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Scan for this question"><path fill="#000" d="M4 4h7v1h-7ZM14 4h1v1h-1ZM16 4h2v1h-2ZM20 4h1v1h-1ZM22 4h3v1h-3ZM26 4h2v1h-2ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM14 5h7v1h-7ZM26 5h1v1h-1ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM12 6h3v1h-3ZM16 6h2v1h-2ZM19 6h1v1h-1ZM22 6h4v1h-4ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM12 7h1v1h-1ZM18 7h1v1h-1ZM20 7h2v1h-2ZM23 7h1v1h-1ZM26 7h1v1h-1ZM28 7h1v1h-1ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h1v1h-1ZM14 8h1v1h-1ZM16 8h2v1h-2ZM19 8h1v1h-1ZM22 8h4v1h-4ZM27 8h2v1h-2ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM12 9h1v1h-1ZM15 9h7v1h-7ZM28 9h1v1h-1ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM12 11h5v1h-5ZM18 11h2v1h-2ZM23 11h1v1h-1ZM25 11h3v1h-3ZM4 12h1v1h-1ZM6 12h5v1h-5ZM13 12h5v1h-5ZM19 12h1v1h-1ZM21 12h1v1h-1ZM26 12h3v1h-3ZM30 12h5v1h-5ZM4 13h1v1h-1ZM6 13h2v1h-2ZM9 13h1v1h-1ZM11 13h1v1h-1ZM14 13h2v1h-2ZM20 13h1v1h-1ZM22 13h2v1h-2ZM26 13h2v1h-2ZM30 13h2v1h-2ZM33 13h4v1h-4ZM4 14h5v1h-5ZM10 14h1v1h-1ZM12 14h3v1h-3ZM16 14h1v1h-1ZM19 14h1v1h-1ZM25 14h1v1h-1ZM29 14h2v1h-2ZM32 14h1v1h-1ZM34 14h2v1h-2ZM4 15h2v1h-2ZM8 15h2v1h-2ZM14 15h1v1h-1ZM16 15h1v1h-1ZM18 15h1v1h-1ZM20 15h1v1h-1ZM23 15h3v1h-3ZM28 15h2v1h-2ZM32 15h4v1h-4ZM4 16h2v1h-2ZM8 16h3v1h-3ZM13 16h1v1h-1ZM16 16h1v1h-1ZM21 16h1v1h-1ZM23 16h2v1h-2ZM26 16h4v1h-4ZM31 16h3v1h-3ZM6 17h1v1h-1ZM11 17h1v1h-1ZM15 17h1v1h-1ZM17 17h5v1h-5ZM23 17h5v1h-5ZM29 17h3v1h-3ZM35 17h2v1h-2ZM4 18h1v1h-1ZM6 18h1v1h-1ZM8 18h1v1h-1ZM10 18h4v1h-4ZM17 18h2v1h-2ZM22 18h1v1h-1ZM24 18h3v1h-3ZM29 18h3v1h-3ZM35 18h1v1h-1ZM8 19h1v1h-1ZM14 19h1v1h-1ZM16 19h2v1h-2ZM20 19h1v1h-1ZM23 19h3v1h-3ZM29 19h2v1h-2ZM33 19h2v1h-2ZM4 20h1v1h-1ZM6 20h6v1h-6ZM16 20h1v1h-1ZM18 20h1v1h-1ZM21 20h1v1h-1ZM23 20h1v1h-1ZM29 20h1v1h-1ZM31 20h3v1h-3ZM36 20h1v1h-1ZM4 21h1v1h-1ZM7 21h3v1h-3ZM11 21h2v1h-2ZM15 21h1v1h-1ZM18 21h1v1h-1ZM23 21h3v1h-3ZM27 21h1v1h-1ZM30 21h2v1h-2ZM33 21h2v1h-2ZM36 21h1v1h-1ZM4 22h2v1h-2ZM9 22h2v1h-2ZM12 22h2v1h-2ZM16 22h1v1h-1ZM19 22h1v1h-1ZM21 22h2v1h-2ZM24 22h3v1h-3ZM28 22h1v1h-1ZM31 22h2v1h-2ZM34 22h2v1h-2ZM7 23h3v1h-3ZM17 23h1v1h-1ZM22 23h1v1h-1ZM24 23h2v1h-2ZM27 23h3v1h-3ZM31 23h4v1h-4ZM5 24h2v1h-2ZM8 24h1v1h-1ZM10 24h3v1h-3ZM14 24h1v1h-1ZM17 24h1v1h-1ZM19 24h3v1h-3ZM26 24h4v1h-4ZM32 24h2v1h-2ZM35 24h2v1h-2ZM4 25h3v1h-3ZM8 25h2v1h-2ZM11 25h4v1h-4ZM18 25h2v1h-2ZM23 25h2v1h-2ZM27 25h1v1h-1ZM30 25h1v1h-1ZM36 25h1v1h-1ZM4 26h1v1h-1ZM7 26h4v1h-4ZM12 26h1v1h-1ZM14 26h1v1h-1ZM18 26h3v1h-3ZM24 26h3v1h-3ZM29 26h2v1h-2ZM32 26h4v1h-4ZM4 27h1v1h-1ZM7 27h3v1h-3ZM18 27h2v1h-2ZM22 27h2v1h-2ZM25 27h3v1h-3ZM31 27h1v1h-1ZM33 27h2v1h-2ZM4 28h1v1h-1ZM6 28h1v1h-1ZM8 28h1v1h-1ZM10 28h2v1h-2ZM13 28h2v1h-2ZM17 28h1v1h-1ZM19 28h1v1h-1ZM21 28h1v1h-1ZM24 28h1v1h-1ZM26 28h7v1h-7ZM36 28h1v1h-1ZM12 29h2v1h-2ZM17 29h1v1h-1ZM20 29h1v1h-1ZM22 29h3v1h-3ZM27 29h2v1h-2ZM32 29h1v1h-1ZM34 29h1v1h-1ZM36 29h1v1h-1ZM4 30h7v1h-7ZM14 30h1v1h-1ZM16 30h7v1h-7ZM24 30h5v1h-5ZM30 30h1v1h-1ZM32 30h1v1h-1ZM34 30h2v1h-2ZM4 31h1v1h-1ZM10 31h1v1h-1ZM12 31h5v1h-5ZM18 31h3v1h-3ZM25 31h4v1h-4ZM32 31h5v1h-5ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM14 32h2v1h-2ZM18 32h2v1h-2ZM22 32h2v1h-2ZM26 32h1v1h-1ZM28 32h6v1h-6ZM35 32h2v1h-2ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM12 33h2v1h-2ZM15 33h1v1h-1ZM18 33h6v1h-6ZM27 33h3v1h-3ZM32 33h5v1h-5ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM12 34h1v1h-1ZM16 34h3v1h-3ZM22 34h1v1h-1ZM25 34h1v1h-1ZM28 34h1v1h-1ZM30 34h2v1h-2ZM33 34h2v1h-2ZM4 35h1v1h-1ZM10 35h1v1h-1ZM13 35h3v1h-3ZM18 35h1v1h-1ZM20 35h1v1h-1ZM22 35h1v1h-1ZM24 35h2v1h-2ZM32 35h3v1h-3ZM4 36h7v1h-7ZM12 36h1v1h-1ZM14 36h2v1h-2ZM18 36h1v1h-1ZM20 36h2v1h-2ZM23 36h2v1h-2ZM26 36h1v1h-1ZM28 36h2v1h-2ZM31 36h1v1h-1ZM33 36h1v1h-1ZM35 36h1v1h-1Z"/></svg>
+  <div><p>Copy the link below or scan the code. It opens this question without your answers or score.</p>
+  <a href="https://lazyest-hyun.github.io/lazyest-qa/en.html#orders" rel="noreferrer noopener"><code>https://lazyest-hyun.github.io/lazyest-qa/en.html#orders</code></a></div>
+ </div>
+ <h2 id="quest-orders" tabindex="-1">Do equal totals mean the orders match?</h2>
+ <p>Compare net sales after refunds with the statement. A dash marks a missing order.</p>
+ <figure><table class="orders"><caption>Amounts by order · KRW</caption><thead><tr><th scope="col">Order</th><th scope="col">Net sales</th><th scope="col">Statement</th></tr></thead><tfoot><tr><th scope="row">Total</th><td data-label="Net sales">95,000</td><td data-label="Statement">95,000</td></tr></tfoot><tbody><tr><th scope="row">B-101</th><td data-label="Net sales">20,000</td><td data-label="Statement">20,000</td></tr><tr data-diff><th scope="row">B-102</th><td data-label="Net sales">18,000</td><td data-label="Statement">17,000</td></tr><tr data-diff><th scope="row">B-103</th><td data-label="Net sales">22,000</td><td data-label="Statement">23,000</td></tr><tr data-diff><th scope="row">B-104</th><td data-label="Net sales">10,000</td><td data-label="Statement">—</td></tr><tr><th scope="row">B-105</th><td data-label="Net sales">25,000</td><td data-label="Statement">25,000</td></tr><tr data-diff><th scope="row">B-999</th><td data-label="Net sales">—</td><td data-label="Statement">10,000</td></tr></tbody></table></figure>
+ <details class="hint"><summary>See the refunds</summary><p>B-101 started at 28,000 KRW. Two refunds of 3,000 and 5,000 leave 20,000. A dash means that order is absent.</p></details>
+ <h3 class="question" id="select-orders">How many order numbers need review?</h3>
+ <div class="choices" role="group" aria-labelledby="select-orders"><button type="button" class="answer" data-why="A total can stay the same while money moves between orders." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">None</span></button><button type="button" class="answer" data-why="Two amounts differ. There are also two order numbers to check." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">Two</span></button><button type="button" class="answer" data-why="Two amounts differ, one order is missing and another is new." aria-pressed="false" data-correct="yes"><span aria-hidden="true" class="check"></span><span class="label">Four</span></button></div>
+ <div class="reply" hidden>
+  <h3 tabindex="-1"></h3>
+  <p class="why"></p>
+  <p>B-102 is short by 1,000. B-103 is over by 1,000. B-104 is missing and B-999 appears instead. Deduct each refund on B-101 once.</p>
+  <p class="point">Group refunds by order. Check every ID found on either side, including missing and unexpected rows.</p>
+  <div class="endnav">
+   <button class="primary next" type="button">Next question →</button>
+   <button class="alt redo" type="button">Try this one again</button>
+  </div>
+ </div>
+ <div class="tools"><a href="https://lazyest.com/order-balance" rel="noreferrer noopener">Change the amounts (Korean)</a><a href="https://github.com/lazyest-hyun/lazyest-qa/blob/ac93218a53ce298e5a274f1ad3152c32e4fc992f/docs/order-check.md" rel="noreferrer noopener">Order comparison guide</a><a href="https://pick.lazyest.com/ko/articles/ai-csv-settlement-real-test-2026/" rel="noreferrer noopener">What an AI check missed (Korean)</a></div>
+</section>
+<section class="case" id="files" data-key="files" aria-labelledby="quest-files">
+ <div class="holder">
+  <span class="kicker">02 / 04 · Files</span>
+  <button type="button" class="codeLink onlyjs" aria-expanded="false" aria-controls="share-files">Share question</button>
+ </div>
+ <div class="shareline" id="share-files" hidden>
+  <svg width="164" height="164" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Scan for this question"><path fill="#000" d="M4 4h7v1h-7ZM13 4h1v1h-1ZM16 4h1v1h-1ZM20 4h5v1h-5ZM26 4h2v1h-2ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM13 5h1v1h-1ZM15 5h1v1h-1ZM19 5h2v1h-2ZM26 5h1v1h-1ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM12 6h3v1h-3ZM16 6h1v1h-1ZM18 6h2v1h-2ZM22 6h4v1h-4ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM12 7h1v1h-1ZM16 7h1v1h-1ZM21 7h1v1h-1ZM23 7h1v1h-1ZM26 7h1v1h-1ZM28 7h1v1h-1ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h2v1h-2ZM15 8h1v1h-1ZM17 8h4v1h-4ZM22 8h4v1h-4ZM27 8h2v1h-2ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM12 9h3v1h-3ZM16 9h3v1h-3ZM21 9h1v1h-1ZM24 9h1v1h-1ZM28 9h1v1h-1ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM12 11h1v1h-1ZM14 11h3v1h-3ZM18 11h1v1h-1ZM20 11h1v1h-1ZM25 11h3v1h-3ZM4 12h1v1h-1ZM6 12h5v1h-5ZM14 12h2v1h-2ZM17 12h1v1h-1ZM21 12h1v1h-1ZM23 12h1v1h-1ZM26 12h3v1h-3ZM30 12h5v1h-5ZM4 13h4v1h-4ZM12 13h2v1h-2ZM15 13h1v1h-1ZM17 13h1v1h-1ZM20 13h1v1h-1ZM22 13h2v1h-2ZM26 13h2v1h-2ZM30 13h2v1h-2ZM33 13h4v1h-4ZM4 14h1v1h-1ZM6 14h2v1h-2ZM9 14h4v1h-4ZM16 14h4v1h-4ZM25 14h1v1h-1ZM29 14h2v1h-2ZM32 14h1v1h-1ZM34 14h2v1h-2ZM4 15h2v1h-2ZM8 15h2v1h-2ZM14 15h1v1h-1ZM16 15h2v1h-2ZM20 15h1v1h-1ZM23 15h3v1h-3ZM28 15h2v1h-2ZM32 15h4v1h-4ZM6 16h1v1h-1ZM8 16h1v1h-1ZM10 16h2v1h-2ZM15 16h2v1h-2ZM18 16h1v1h-1ZM20 16h2v1h-2ZM23 16h1v1h-1ZM26 16h4v1h-4ZM31 16h3v1h-3ZM5 17h4v1h-4ZM12 17h1v1h-1ZM14 17h3v1h-3ZM19 17h1v1h-1ZM21 17h1v1h-1ZM23 17h5v1h-5ZM29 17h3v1h-3ZM35 17h2v1h-2ZM4 18h3v1h-3ZM8 18h1v1h-1ZM10 18h1v1h-1ZM12 18h1v1h-1ZM19 18h2v1h-2ZM22 18h1v1h-1ZM25 18h2v1h-2ZM29 18h3v1h-3ZM35 18h1v1h-1ZM5 19h3v1h-3ZM11 19h1v1h-1ZM13 19h2v1h-2ZM16 19h1v1h-1ZM18 19h2v1h-2ZM23 19h3v1h-3ZM29 19h2v1h-2ZM33 19h2v1h-2ZM5 20h1v1h-1ZM7 20h1v1h-1ZM9 20h2v1h-2ZM13 20h1v1h-1ZM15 20h1v1h-1ZM17 20h3v1h-3ZM21 20h1v1h-1ZM29 20h1v1h-1ZM31 20h3v1h-3ZM36 20h1v1h-1ZM4 21h5v1h-5ZM11 21h1v1h-1ZM13 21h1v1h-1ZM18 21h1v1h-1ZM23 21h3v1h-3ZM27 21h1v1h-1ZM30 21h2v1h-2ZM33 21h2v1h-2ZM36 21h1v1h-1ZM4 22h1v1h-1ZM7 22h2v1h-2ZM10 22h3v1h-3ZM14 22h4v1h-4ZM19 22h1v1h-1ZM21 22h2v1h-2ZM24 22h3v1h-3ZM28 22h1v1h-1ZM31 22h2v1h-2ZM34 22h2v1h-2ZM5 23h2v1h-2ZM8 23h2v1h-2ZM15 23h4v1h-4ZM24 23h2v1h-2ZM27 23h3v1h-3ZM31 23h4v1h-4ZM6 24h3v1h-3ZM10 24h1v1h-1ZM12 24h2v1h-2ZM17 24h3v1h-3ZM22 24h1v1h-1ZM26 24h4v1h-4ZM32 24h2v1h-2ZM35 24h2v1h-2ZM4 25h1v1h-1ZM6 25h4v1h-4ZM11 25h1v1h-1ZM16 25h1v1h-1ZM19 25h2v1h-2ZM22 25h3v1h-3ZM27 25h1v1h-1ZM30 25h1v1h-1ZM36 25h1v1h-1ZM4 26h1v1h-1ZM6 26h1v1h-1ZM8 26h1v1h-1ZM10 26h4v1h-4ZM16 26h2v1h-2ZM24 26h3v1h-3ZM29 26h2v1h-2ZM32 26h4v1h-4ZM4 27h1v1h-1ZM6 27h1v1h-1ZM11 27h2v1h-2ZM14 27h1v1h-1ZM20 27h1v1h-1ZM22 27h2v1h-2ZM25 27h3v1h-3ZM31 27h1v1h-1ZM33 27h4v1h-4ZM4 28h1v1h-1ZM6 28h5v1h-5ZM18 28h1v1h-1ZM21 28h1v1h-1ZM24 28h1v1h-1ZM26 28h7v1h-7ZM35 28h1v1h-1ZM12 29h2v1h-2ZM17 29h2v1h-2ZM20 29h5v1h-5ZM27 29h2v1h-2ZM32 29h1v1h-1ZM34 29h1v1h-1ZM36 29h1v1h-1ZM4 30h7v1h-7ZM14 30h3v1h-3ZM19 30h3v1h-3ZM24 30h5v1h-5ZM30 30h1v1h-1ZM32 30h1v1h-1ZM34 30h2v1h-2ZM4 31h1v1h-1ZM10 31h1v1h-1ZM12 31h1v1h-1ZM18 31h5v1h-5ZM25 31h4v1h-4ZM32 31h5v1h-5ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM14 32h7v1h-7ZM23 32h1v1h-1ZM26 32h1v1h-1ZM28 32h6v1h-6ZM35 32h2v1h-2ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM12 33h2v1h-2ZM17 33h1v1h-1ZM19 33h1v1h-1ZM21 33h3v1h-3ZM27 33h3v1h-3ZM32 33h5v1h-5ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM12 34h1v1h-1ZM14 34h1v1h-1ZM19 34h2v1h-2ZM22 34h1v1h-1ZM25 34h1v1h-1ZM28 34h1v1h-1ZM30 34h2v1h-2ZM33 34h2v1h-2ZM4 35h1v1h-1ZM10 35h1v1h-1ZM14 35h2v1h-2ZM18 35h2v1h-2ZM22 35h1v1h-1ZM24 35h2v1h-2ZM32 35h3v1h-3ZM4 36h7v1h-7ZM12 36h2v1h-2ZM17 36h1v1h-1ZM19 36h3v1h-3ZM23 36h2v1h-2ZM26 36h1v1h-1ZM28 36h2v1h-2ZM31 36h1v1h-1ZM33 36h1v1h-1ZM35 36h1v1h-1Z"/></svg>
+  <div><p>Copy the link below or scan the code. It opens this question without your answers or score.</p>
+  <a href="https://lazyest-hyun.github.io/lazyest-qa/en.html#files" rel="noreferrer noopener"><code>https://lazyest-hyun.github.io/lazyest-qa/en.html#files</code></a></div>
+ </div>
+ <h2 id="quest-files" tabindex="-1">Which files have identical contents?</h2>
+ <p>Each file has the same size before and after delivery. The two PDFs also look identical. Which contents can you confirm from this evidence alone?</p>
+ <figure><table class="filedata"><caption>Before and after delivery</caption><thead><tr><th scope="col">Sent</th><th scope="col">Received</th><th scope="col">Size of each</th></tr></thead><tbody><tr><th scope="row">statement.csv</th><td data-label="Received">statement.csv</td><td data-label="Size of each">83 B</td></tr><tr><th scope="row">note.pdf</th><td data-label="Received">note.pdf</td><td data-label="Size of each">1,138 B</td></tr><tr><th scope="row">readme.txt</th><td data-label="Received">copy.txt</td><td data-label="Size of each">14 B</td></tr></tbody></table></figure>
+ <details class="hint"><summary>What has been checked?</summary><p>We recorded file names and sizes and overlaid the two PDFs. We have yet to compare the bytes or calculate SHA-256.</p></details>
+ <h3 class="question" id="select-files">Which match can you confirm so far?</h3>
+ <div class="choices answers-long" role="group" aria-labelledby="select-files"><button type="button" class="answer" data-why="Matching names, sizes and even the visible page cannot establish a byte match." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">CSV and PDF</span></button><button type="button" class="answer" data-why="That turns out to be true. A new name alone does not give us that evidence." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">The renamed text file</span></button><button type="button" class="answer" data-why="It takes a content comparison to know which files match." aria-pressed="false" data-correct="yes"><span aria-hidden="true" class="check"></span><span class="label">Too early to tell</span></button></div>
+ <div class="reply" hidden>
+  <h3 tabindex="-1"></h3>
+  <p class="why"></p>
+  <p>The first difference is at byte 43 in the CSV and byte 712 in the PDF. In one practice PDF, a black box covers text that remains in the file. Only the renamed note matches.</p>
+  <p class="point">Compare the original and delivered bytes. Check the removal of sensitive content separately.</p>
+  <div class="endnav">
+   <button class="primary next" type="button">Next question →</button>
+   <button class="alt redo" type="button">Try this one again</button>
+  </div>
+ </div>
+ <div class="tools"><a href="file-receipt.html" rel="noreferrer noopener">Compare the two PDFs</a><a href="https://github.com/lazyest-hyun/lazyest-qa/blob/ac93218a53ce298e5a274f1ad3152c32e4fc992f/docs/file-receipt.md" rel="noreferrer noopener">File receipt guide</a><a href="https://pick.lazyest.com/ko/articles/ai-screenshot-redaction-real-test-2026/" rel="noreferrer noopener">What to hide in a screenshot (Korean)</a></div>
+</section>
+<section class="case" id="rates" data-key="rates" aria-labelledby="quest-rates">
+ <div class="holder">
+  <span class="kicker">03 / 04 · Clicks</span>
+  <button type="button" class="codeLink onlyjs" aria-expanded="false" aria-controls="share-rates">Share question</button>
+ </div>
+ <div class="shareline" id="share-rates" hidden>
+  <svg width="164" height="164" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Scan for this question"><path fill="#000" d="M4 4h7v1h-7ZM13 4h2v1h-2ZM16 4h1v1h-1ZM18 4h2v1h-2ZM22 4h2v1h-2ZM25 4h1v1h-1ZM27 4h1v1h-1ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM12 5h1v1h-1ZM14 5h1v1h-1ZM16 5h2v1h-2ZM19 5h5v1h-5ZM26 5h3v1h-3ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM14 6h1v1h-1ZM16 6h1v1h-1ZM20 6h1v1h-1ZM22 6h2v1h-2ZM26 6h1v1h-1ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM13 7h1v1h-1ZM15 7h3v1h-3ZM22 7h1v1h-1ZM24 7h1v1h-1ZM26 7h2v1h-2ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h1v1h-1ZM17 8h1v1h-1ZM22 8h2v1h-2ZM26 8h3v1h-3ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM13 9h2v1h-2ZM18 9h1v1h-1ZM22 9h3v1h-3ZM27 9h1v1h-1ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM14 11h2v1h-2ZM17 11h2v1h-2ZM20 11h4v1h-4ZM25 11h2v1h-2ZM28 11h1v1h-1ZM4 12h1v1h-1ZM6 12h1v1h-1ZM8 12h1v1h-1ZM10 12h1v1h-1ZM13 12h1v1h-1ZM15 12h1v1h-1ZM17 12h5v1h-5ZM24 12h2v1h-2ZM27 12h2v1h-2ZM32 12h1v1h-1ZM35 12h1v1h-1ZM4 13h1v1h-1ZM6 13h4v1h-4ZM11 13h3v1h-3ZM16 13h1v1h-1ZM20 13h2v1h-2ZM26 13h1v1h-1ZM28 13h4v1h-4ZM36 13h1v1h-1ZM4 14h1v1h-1ZM10 14h2v1h-2ZM16 14h2v1h-2ZM20 14h1v1h-1ZM24 14h1v1h-1ZM26 14h1v1h-1ZM29 14h1v1h-1ZM31 14h1v1h-1ZM34 14h3v1h-3ZM8 15h1v1h-1ZM11 15h1v1h-1ZM14 15h2v1h-2ZM20 15h3v1h-3ZM24 15h2v1h-2ZM27 15h1v1h-1ZM32 15h1v1h-1ZM4 16h2v1h-2ZM9 16h3v1h-3ZM13 16h1v1h-1ZM15 16h1v1h-1ZM19 16h1v1h-1ZM21 16h1v1h-1ZM23 16h3v1h-3ZM27 16h4v1h-4ZM33 16h1v1h-1ZM36 16h1v1h-1ZM4 17h2v1h-2ZM8 17h1v1h-1ZM16 17h2v1h-2ZM19 17h1v1h-1ZM22 17h1v1h-1ZM24 17h3v1h-3ZM28 17h1v1h-1ZM30 17h2v1h-2ZM33 17h2v1h-2ZM36 17h1v1h-1ZM4 18h3v1h-3ZM10 18h1v1h-1ZM12 18h5v1h-5ZM18 18h1v1h-1ZM22 18h1v1h-1ZM24 18h1v1h-1ZM29 18h1v1h-1ZM32 18h1v1h-1ZM35 18h2v1h-2ZM4 19h1v1h-1ZM7 19h1v1h-1ZM9 19h1v1h-1ZM11 19h1v1h-1ZM13 19h2v1h-2ZM17 19h3v1h-3ZM21 19h2v1h-2ZM25 19h1v1h-1ZM27 19h2v1h-2ZM30 19h1v1h-1ZM35 19h1v1h-1ZM5 20h1v1h-1ZM8 20h5v1h-5ZM14 20h2v1h-2ZM17 20h1v1h-1ZM20 20h2v1h-2ZM24 20h3v1h-3ZM29 20h2v1h-2ZM33 20h1v1h-1ZM4 21h1v1h-1ZM6 21h2v1h-2ZM9 21h1v1h-1ZM15 21h4v1h-4ZM21 21h2v1h-2ZM24 21h2v1h-2ZM28 21h4v1h-4ZM35 21h2v1h-2ZM4 22h3v1h-3ZM8 22h1v1h-1ZM10 22h2v1h-2ZM13 22h4v1h-4ZM20 22h3v1h-3ZM28 22h1v1h-1ZM30 22h1v1h-1ZM34 22h3v1h-3ZM4 23h3v1h-3ZM11 23h1v1h-1ZM14 23h1v1h-1ZM17 23h2v1h-2ZM21 23h5v1h-5ZM31 23h2v1h-2ZM35 23h1v1h-1ZM4 24h2v1h-2ZM7 24h1v1h-1ZM10 24h1v1h-1ZM13 24h1v1h-1ZM16 24h1v1h-1ZM18 24h1v1h-1ZM20 24h1v1h-1ZM22 24h1v1h-1ZM25 24h1v1h-1ZM27 24h5v1h-5ZM33 24h1v1h-1ZM35 24h1v1h-1ZM5 25h1v1h-1ZM8 25h2v1h-2ZM12 25h1v1h-1ZM14 25h1v1h-1ZM17 25h1v1h-1ZM19 25h3v1h-3ZM24 25h1v1h-1ZM28 25h3v1h-3ZM33 25h4v1h-4ZM4 26h1v1h-1ZM6 26h2v1h-2ZM10 26h3v1h-3ZM14 26h7v1h-7ZM29 26h1v1h-1ZM31 26h1v1h-1ZM33 26h4v1h-4ZM5 27h1v1h-1ZM9 27h1v1h-1ZM14 27h1v1h-1ZM16 27h2v1h-2ZM20 27h2v1h-2ZM25 27h2v1h-2ZM28 27h2v1h-2ZM31 27h1v1h-1ZM36 27h1v1h-1ZM4 28h1v1h-1ZM6 28h1v1h-1ZM9 28h2v1h-2ZM12 28h4v1h-4ZM19 28h3v1h-3ZM25 28h1v1h-1ZM27 28h6v1h-6ZM35 28h2v1h-2ZM12 29h2v1h-2ZM15 29h2v1h-2ZM18 29h1v1h-1ZM20 29h1v1h-1ZM24 29h1v1h-1ZM28 29h1v1h-1ZM32 29h2v1h-2ZM35 29h2v1h-2ZM4 30h7v1h-7ZM13 30h4v1h-4ZM21 30h1v1h-1ZM27 30h2v1h-2ZM30 30h1v1h-1ZM32 30h1v1h-1ZM34 30h3v1h-3ZM4 31h1v1h-1ZM10 31h1v1h-1ZM13 31h4v1h-4ZM18 31h3v1h-3ZM23 31h1v1h-1ZM25 31h2v1h-2ZM28 31h1v1h-1ZM32 31h1v1h-1ZM36 31h1v1h-1ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM14 32h5v1h-5ZM23 32h3v1h-3ZM28 32h6v1h-6ZM35 32h1v1h-1ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM13 33h1v1h-1ZM19 33h1v1h-1ZM32 33h1v1h-1ZM36 33h1v1h-1ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM12 34h2v1h-2ZM15 34h1v1h-1ZM18 34h1v1h-1ZM22 34h1v1h-1ZM24 34h1v1h-1ZM26 34h1v1h-1ZM28 34h1v1h-1ZM32 34h3v1h-3ZM36 34h1v1h-1ZM4 35h1v1h-1ZM10 35h1v1h-1ZM14 35h6v1h-6ZM21 35h1v1h-1ZM23 35h3v1h-3ZM27 35h3v1h-3ZM32 35h1v1h-1ZM35 35h1v1h-1ZM4 36h7v1h-7ZM12 36h1v1h-1ZM14 36h1v1h-1ZM17 36h2v1h-2ZM21 36h1v1h-1ZM23 36h1v1h-1ZM25 36h1v1h-1ZM28 36h3v1h-3ZM32 36h2v1h-2ZM35 36h2v1h-2Z"/></svg>
+  <div><p>Copy the link below or scan the code. It opens this question without your answers or score.</p>
+  <a href="https://lazyest-hyun.github.io/lazyest-qa/en.html#rates" rel="noreferrer noopener"><code>https://lazyest-hyun.github.io/lazyest-qa/en.html#rates</code></a></div>
+ </div>
+ <h2 id="quest-rates" tabindex="-1">Did the search click rate rise or fall?</h2>
+ <p>A fictional shop tracks its search performance. Compare 9–15 March with 16–22 March. What share of impressions led to clicks in each week?</p>
+ <figure><table class="rates"><caption>March 2026 · sample data</caption><thead><tr><th scope="col">Dates</th><th scope="col">Clicks</th><th scope="col">Impressions</th></tr></thead><tbody><tr><th scope="row">2–8</th><td data-label="Clicks">70</td><td data-label="Impressions">7,000</td></tr><tr><th scope="row">9–15</th><td data-label="Clicks">1</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">16–22</th><td data-label="Clicks">7</td><td data-label="Impressions">700</td></tr></tbody></table></figure>
+ <details class="hint"><summary>Inspect the daily counts</summary><figure><table class="day"><caption>March 2026 · sample data</caption><thead><tr><th scope="col">Day</th><th scope="col">Clicks</th><th scope="col">Impressions</th></tr></thead><tbody><tr><th scope="row">02</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">03</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">04</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">05</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">06</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">07</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">08</th><td data-label="Clicks">10</td><td data-label="Impressions">1,000</td></tr><tr><th scope="row">09</th><td data-label="Clicks">1</td><td data-label="Impressions">1</td></tr><tr><th scope="row">10</th><td data-label="Clicks">0</td><td data-label="Impressions">166</td></tr><tr><th scope="row">11</th><td data-label="Clicks">0</td><td data-label="Impressions">166</td></tr><tr><th scope="row">12</th><td data-label="Clicks">0</td><td data-label="Impressions">166</td></tr><tr><th scope="row">13</th><td data-label="Clicks">0</td><td data-label="Impressions">167</td></tr><tr><th scope="row">14</th><td data-label="Clicks">0</td><td data-label="Impressions">167</td></tr><tr><th scope="row">15</th><td data-label="Clicks">0</td><td data-label="Impressions">167</td></tr><tr><th scope="row">16</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr><tr><th scope="row">17</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr><tr><th scope="row">18</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr><tr><th scope="row">19</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr><tr><th scope="row">20</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr><tr><th scope="row">21</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr><tr><th scope="row">22</th><td data-label="Clicks">1</td><td data-label="Impressions">100</td></tr></tbody></table></figure></details>
+ <h3 class="question" id="select-rates">Which rates compare the last two weeks?</h3>
+ <div class="choices answers-long" role="group" aria-labelledby="select-rates"><button type="button" class="answer" data-why="Divide each week’s total clicks by its total impressions." aria-pressed="false" data-correct="yes"><span aria-hidden="true" class="check"></span><span class="label">0.10% → 1.00%</span></button><button type="button" class="answer" data-why="14.29% weights every day equally. On 9 March there was just one impression and it led to one click." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">14.29% → 1.00%</span></button><button type="button" class="answer" data-why="That compares the first week to the third. We need weeks two and three." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">1.00% → 1.00%</span></button></div>
+ <div class="reply" hidden>
+  <h3 tabindex="-1"></h3>
+  <p class="why"></p>
+  <p>The previous week had one click in 1,000 impressions. The last had seven in 700. The first and third weeks have the same rate, but the third has 63 fewer clicks.</p>
+  <p class="point">Set the dates first. Sum the clicks and impressions separately, then divide the totals.</p>
+  <div class="endnav">
+   <button class="primary next" type="button">Next question →</button>
+   <button class="alt redo" type="button">Try this one again</button>
+  </div>
+ </div>
+ <div class="tools"><a href="search-periods.html" rel="noreferrer noopener">Change the comparison period</a><a href="https://github.com/lazyest-hyun/lazyest-qa/blob/ac93218a53ce298e5a274f1ad3152c32e4fc992f/docs/search-periods.md" rel="noreferrer noopener">How to compare periods</a><a href="https://support.google.com/webmasters/answer/7042828?hl=en" rel="noreferrer noopener">Search performance metrics</a></div>
+</section>
+<section class="case" id="versions" data-key="versions" aria-labelledby="quest-versions">
+ <div class="holder">
+  <span class="kicker">04 / 04 · Versions</span>
+  <button type="button" class="codeLink onlyjs" aria-expanded="false" aria-controls="share-versions">Share question</button>
+ </div>
+ <div class="shareline" id="share-versions" hidden>
+  <svg width="164" height="164" viewBox="0 0 41 41" shape-rendering="crispEdges" role="img" aria-label="Scan for this question"><path fill="#000" d="M4 4h7v1h-7ZM14 4h2v1h-2ZM17 4h1v1h-1ZM20 4h1v1h-1ZM22 4h3v1h-3ZM26 4h2v1h-2ZM30 4h7v1h-7ZM4 5h1v1h-1ZM10 5h1v1h-1ZM13 5h1v1h-1ZM15 5h8v1h-8ZM26 5h1v1h-1ZM30 5h1v1h-1ZM36 5h1v1h-1ZM4 6h1v1h-1ZM6 6h3v1h-3ZM10 6h1v1h-1ZM12 6h2v1h-2ZM16 6h2v1h-2ZM19 6h1v1h-1ZM22 6h4v1h-4ZM30 6h1v1h-1ZM32 6h3v1h-3ZM36 6h1v1h-1ZM4 7h1v1h-1ZM6 7h3v1h-3ZM10 7h1v1h-1ZM12 7h2v1h-2ZM18 7h1v1h-1ZM20 7h2v1h-2ZM23 7h2v1h-2ZM26 7h1v1h-1ZM28 7h1v1h-1ZM30 7h1v1h-1ZM32 7h3v1h-3ZM36 7h1v1h-1ZM4 8h1v1h-1ZM6 8h3v1h-3ZM10 8h1v1h-1ZM12 8h2v1h-2ZM16 8h2v1h-2ZM19 8h1v1h-1ZM23 8h3v1h-3ZM27 8h2v1h-2ZM30 8h1v1h-1ZM32 8h3v1h-3ZM36 8h1v1h-1ZM4 9h1v1h-1ZM10 9h1v1h-1ZM12 9h1v1h-1ZM14 9h2v1h-2ZM17 9h5v1h-5ZM24 9h1v1h-1ZM28 9h1v1h-1ZM30 9h1v1h-1ZM36 9h1v1h-1ZM4 10h7v1h-7ZM12 10h1v1h-1ZM14 10h1v1h-1ZM16 10h1v1h-1ZM18 10h1v1h-1ZM20 10h1v1h-1ZM22 10h1v1h-1ZM24 10h1v1h-1ZM26 10h1v1h-1ZM28 10h1v1h-1ZM30 10h7v1h-7ZM12 11h2v1h-2ZM16 11h1v1h-1ZM18 11h2v1h-2ZM24 11h4v1h-4ZM4 12h1v1h-1ZM6 12h5v1h-5ZM13 12h5v1h-5ZM19 12h1v1h-1ZM21 12h1v1h-1ZM26 12h3v1h-3ZM30 12h5v1h-5ZM4 13h1v1h-1ZM6 13h1v1h-1ZM8 13h1v1h-1ZM12 13h1v1h-1ZM15 13h2v1h-2ZM20 13h1v1h-1ZM22 13h2v1h-2ZM26 13h2v1h-2ZM30 13h2v1h-2ZM33 13h4v1h-4ZM4 14h1v1h-1ZM6 14h1v1h-1ZM8 14h1v1h-1ZM10 14h1v1h-1ZM12 14h1v1h-1ZM19 14h1v1h-1ZM21 14h2v1h-2ZM25 14h1v1h-1ZM29 14h2v1h-2ZM32 14h1v1h-1ZM34 14h2v1h-2ZM4 15h2v1h-2ZM11 15h1v1h-1ZM16 15h1v1h-1ZM18 15h1v1h-1ZM20 15h1v1h-1ZM23 15h3v1h-3ZM28 15h2v1h-2ZM32 15h4v1h-4ZM5 16h2v1h-2ZM8 16h5v1h-5ZM15 16h2v1h-2ZM21 16h1v1h-1ZM23 16h1v1h-1ZM26 16h4v1h-4ZM31 16h3v1h-3ZM5 17h1v1h-1ZM9 17h1v1h-1ZM11 17h4v1h-4ZM18 17h10v1h-10ZM29 17h3v1h-3ZM35 17h2v1h-2ZM5 18h1v1h-1ZM7 18h1v1h-1ZM9 18h2v1h-2ZM13 18h1v1h-1ZM17 18h1v1h-1ZM22 18h1v1h-1ZM25 18h2v1h-2ZM29 18h3v1h-3ZM35 18h1v1h-1ZM4 19h2v1h-2ZM7 19h2v1h-2ZM12 19h2v1h-2ZM17 19h2v1h-2ZM20 19h1v1h-1ZM23 19h3v1h-3ZM29 19h2v1h-2ZM33 19h2v1h-2ZM4 20h2v1h-2ZM9 20h3v1h-3ZM16 20h2v1h-2ZM21 20h1v1h-1ZM29 20h1v1h-1ZM31 20h3v1h-3ZM36 20h1v1h-1ZM6 21h1v1h-1ZM11 21h1v1h-1ZM14 21h4v1h-4ZM21 21h1v1h-1ZM23 21h3v1h-3ZM27 21h1v1h-1ZM30 21h2v1h-2ZM33 21h2v1h-2ZM36 21h1v1h-1ZM4 22h2v1h-2ZM10 22h1v1h-1ZM13 22h1v1h-1ZM19 22h1v1h-1ZM22 22h1v1h-1ZM24 22h3v1h-3ZM28 22h1v1h-1ZM31 22h2v1h-2ZM34 22h2v1h-2ZM4 23h3v1h-3ZM11 23h2v1h-2ZM15 23h3v1h-3ZM24 23h2v1h-2ZM27 23h3v1h-3ZM31 23h4v1h-4ZM5 24h1v1h-1ZM8 24h1v1h-1ZM10 24h1v1h-1ZM13 24h1v1h-1ZM16 24h1v1h-1ZM18 24h2v1h-2ZM21 24h1v1h-1ZM24 24h1v1h-1ZM26 24h4v1h-4ZM32 24h2v1h-2ZM35 24h2v1h-2ZM4 25h3v1h-3ZM9 25h1v1h-1ZM11 25h1v1h-1ZM14 25h3v1h-3ZM18 25h2v1h-2ZM22 25h3v1h-3ZM27 25h1v1h-1ZM30 25h1v1h-1ZM36 25h1v1h-1ZM4 26h1v1h-1ZM6 26h1v1h-1ZM8 26h4v1h-4ZM14 26h1v1h-1ZM18 26h3v1h-3ZM24 26h3v1h-3ZM29 26h2v1h-2ZM32 26h4v1h-4ZM4 27h1v1h-1ZM9 27h1v1h-1ZM11 27h1v1h-1ZM15 27h1v1h-1ZM22 27h2v1h-2ZM25 27h3v1h-3ZM31 27h1v1h-1ZM33 27h2v1h-2ZM36 27h1v1h-1ZM4 28h1v1h-1ZM6 28h2v1h-2ZM10 28h3v1h-3ZM15 28h2v1h-2ZM19 28h1v1h-1ZM21 28h1v1h-1ZM24 28h1v1h-1ZM26 28h7v1h-7ZM36 28h1v1h-1ZM12 29h1v1h-1ZM15 29h3v1h-3ZM20 29h5v1h-5ZM27 29h2v1h-2ZM32 29h1v1h-1ZM34 29h1v1h-1ZM36 29h1v1h-1ZM4 30h7v1h-7ZM13 30h2v1h-2ZM16 30h1v1h-1ZM18 30h4v1h-4ZM24 30h5v1h-5ZM30 30h1v1h-1ZM32 30h1v1h-1ZM34 30h2v1h-2ZM4 31h1v1h-1ZM10 31h1v1h-1ZM12 31h2v1h-2ZM16 31h1v1h-1ZM18 31h3v1h-3ZM25 31h4v1h-4ZM32 31h5v1h-5ZM4 32h1v1h-1ZM6 32h3v1h-3ZM10 32h1v1h-1ZM12 32h1v1h-1ZM15 32h7v1h-7ZM23 32h1v1h-1ZM26 32h1v1h-1ZM28 32h6v1h-6ZM35 32h2v1h-2ZM4 33h1v1h-1ZM6 33h3v1h-3ZM10 33h1v1h-1ZM12 33h1v1h-1ZM14 33h1v1h-1ZM16 33h2v1h-2ZM20 33h4v1h-4ZM27 33h3v1h-3ZM32 33h5v1h-5ZM4 34h1v1h-1ZM6 34h3v1h-3ZM10 34h1v1h-1ZM12 34h3v1h-3ZM16 34h1v1h-1ZM18 34h2v1h-2ZM22 34h1v1h-1ZM25 34h1v1h-1ZM28 34h1v1h-1ZM30 34h2v1h-2ZM33 34h2v1h-2ZM4 35h1v1h-1ZM10 35h1v1h-1ZM14 35h2v1h-2ZM20 35h1v1h-1ZM22 35h1v1h-1ZM24 35h2v1h-2ZM32 35h3v1h-3ZM4 36h7v1h-7ZM12 36h2v1h-2ZM15 36h2v1h-2ZM18 36h1v1h-1ZM20 36h2v1h-2ZM23 36h2v1h-2ZM26 36h1v1h-1ZM28 36h2v1h-2ZM31 36h1v1h-1ZM33 36h1v1h-1ZM35 36h1v1h-1Z"/></svg>
+  <div><p>Copy the link below or scan the code. It opens this question without your answers or score.</p>
+  <a href="https://lazyest-hyun.github.io/lazyest-qa/en.html#versions" rel="noreferrer noopener"><code>https://lazyest-hyun.github.io/lazyest-qa/en.html#versions</code></a></div>
+ </div>
+ <h2 id="quest-versions" tabindex="-1">Can two tools identify a release?</h2>
+ <p>Each row lists versions with a matching file size and SHA-256. How many versions include both tools?</p>
+ <figure><table class="editions"><caption>Lazyest Apps release records</caption><thead><tr><th scope="col">Tool</th><th scope="col">Size</th><th scope="col">Matching versions</th></tr></thead><tbody><tr><th scope="row">Agents.zip</th><td data-label="Size">680,219 B</td><td data-label="Matching versions"><span>0.15.0</span> <span>0.14.1</span> <span>0.14.0</span> <span>0.13.0</span></td></tr><tr><th scope="row">Studio.zip</th><td data-label="Size">3,049,672 B</td><td data-label="Matching versions"><span>0.15.0</span> <span>0.14.1</span> <span>0.14.0</span> <span>0.13.0</span></td></tr></tbody></table></figure>
+ <details class="hint"><summary>What was compared?</summary><p>Records from 29 December 2026. The entries for 0.15.0 were rechecked on 31 December. The others are historical. This does not establish the installed version or safety.</p></details>
+ <h3 class="question" id="select-versions">How many candidates do we have?</h3>
+ <div class="choices" role="group" aria-labelledby="select-versions"><button type="button" class="answer" data-why="Choosing the newest version overlooks identical files in earlier releases." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">One</span></button><button type="button" class="answer" data-why="Each tool has four candidates, and both lists contain the same four." aria-pressed="false" data-correct="yes"><span aria-hidden="true" class="check"></span><span class="label">Four</span></button><button type="button" class="answer" data-why="A version with two matching files counts once." aria-pressed="false" data-correct="no"><span aria-hidden="true" class="check"></span><span class="label">Eight</span></button></div>
+ <div class="reply" hidden>
+  <h3 tabindex="-1"></h3>
+  <p class="why"></p>
+  <p>All four versions fit. Add a copy of Input.zip with 705,672 bytes and the matching published SHA-256. This leaves only 0.15.0 in the table.</p>
+  <p class="point">A file may be reused. Find the versions shared by all files and pause if any entry is unknown.</p>
+  <div class="endnav">
+   <button class="primary next" type="button">Next question →</button>
+   <button class="alt redo" type="button">Try this one again</button>
+  </div>
+ </div>
+ <div class="tools"><a href="release-match.html" rel="noreferrer noopener">Add the third file</a><a href="https://github.com/lazyest-hyun/lazyest-qa/blob/ac93218a53ce298e5a274f1ad3152c32e4fc992f/docs/release-match.md" rel="noreferrer noopener">How the records were checked</a><a href="https://github.com/lazyest-hyun/lazyest-apps-releases/releases/tag/v0.15.0" rel="noreferrer noopener">Official release page</a></div>
+</section>
+<section id="finish" hidden aria-labelledby="score">
+ <h2 id="score" tabindex="-1"></h2>
+ <p class="tip">Here are four checks to use again. The score reflects your current choices.</p>
+ <div class="finrow"><div class="finline"><h3>01 · Orders</h3><b id="check-0"></b></div><p>Group refunds by order. Check every ID found on either side, including missing and unexpected rows.</p><div class="endnav"><button type="button" id="reopen-0" class="alt">Orders · View answer</button><a href="https://lazyest.com/order-balance" rel="noreferrer noopener">Change the amounts (Korean)</a></div></div><div class="finrow"><div class="finline"><h3>02 · Files</h3><b id="check-1"></b></div><p>Compare the original and delivered bytes. Check the removal of sensitive content separately.</p><div class="endnav"><button type="button" id="reopen-1" class="alt">Files · View answer</button><a href="file-receipt.html" rel="noreferrer noopener">Compare the two PDFs</a></div></div><div class="finrow"><div class="finline"><h3>03 · Clicks</h3><b id="check-2"></b></div><p>Set the dates first. Sum the clicks and impressions separately, then divide the totals.</p><div class="endnav"><button type="button" id="reopen-2" class="alt">Clicks · View answer</button><a href="search-periods.html" rel="noreferrer noopener">Change the comparison period</a></div></div><div class="finrow"><div class="finline"><h3>04 · Versions</h3><b id="check-3"></b></div><p>A file may be reused. Find the versions shared by all files and pause if any entry is unknown.</p><div class="endnav"><button type="button" id="reopen-3" class="alt">Versions · View answer</button><a href="release-match.html" rel="noreferrer noopener">Add the third file</a></div></div>
+ <div class="endnav"><button type="button" id="again" class="primary">Retry missed questions</button><button id="restart" type="button" class="alt">Start over</button></div>
+</section></div></div>
+<aside class="shelf">
+ <h2>Open the original examples</h2>
+ <p>Start with the built-in examples or public records. Keep personal or sensitive data out. For offline use, save the HTML from the repository.</p>
+ <nav class="browse"><a href="https://lazyest.com/order-balance" rel="noreferrer noopener">Order check (Korean)</a><a href="file-receipt.html" rel="noreferrer noopener">File receipt</a><a href="search-periods.html" rel="noreferrer noopener">Compare click rates</a><a href="release-match.html" rel="noreferrer noopener">Release comparison</a></nav>
+</aside>
+</main>
+<footer class="wrap">
+ <p>Exercises for the public Lazyest QA project. The worksheet does not collect answers. GitHub Pages logs IP addresses for security.</p>
+ <div class="footerlinks"><a href="https://github.com/lazyest-hyun/lazyest-qa" rel="noreferrer noopener">Guide and source</a><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection" rel="noreferrer noopener">GitHub data collection</a><a href="LICENSE.txt" rel="noreferrer noopener">License</a></div>
+</footer>
+<script>'use strict';
+(()=>{
+const all=(node,sel)=>Array.from(node.querySelectorAll(sel));
+const $=id=>document.getElementById(id);
+const tasks=all(document,'.case');
+const list=all(document,'.steps a');
+const ko=document.documentElement.lang==='ko';
+const t=(k,e)=>ko?k:e;
+const status=$('status');
+const finish=$('finish');
+const byKey=new Map(tasks.map((row,index)=>[row.dataset.key,index]));
+const tried=Array(tasks.length).fill(null);
+const first=tried.slice();
+let current=0;
+const route=()=>byKey.get(location.hash.slice(1))??0;
+const count=()=>tried.filter(n=>n!==null).length;
+function position(node){
+  if(!window.innerHeight)return;
+  const {top,bottom}=node.getBoundingClientRect();
+  if(top<6||bottom>window.innerHeight-10){
+    node.scrollIntoView({block:'start',behavior:'instant'});
+  }
+}
+function focus(node){
+  node.focus({preventScroll:true});
+  position(node);
+}
+function progress(){
+  const n=count();
+  status.textContent=t(n+' / 4 풀이 완료',n+' / 4 answered');
+  for(const [i,a] of list.entries()){
+    a.toggleAttribute('data-tried',tried[i]!==null);
+    a.querySelector('strong').hidden=tried[i]===null;
+  }
+  $('review').hidden=n!==tasks.length;
+}
+function show(index,move=true){
+  current=index;
+  finish.hidden=true;
+  for(const [i,task] of tasks.entries()){
+    task.hidden=i!==index;
+    if(i===index)list[i].setAttribute('aria-current','step');
+    else list[i].removeAttribute('aria-current');
+    const share=task.querySelector('.shareline');
+    if(i!==index){
+      share.hidden=true;
+      task.querySelector('.codeLink').setAttribute('aria-expanded','false');
+    }
+  }
+  const key=tasks[index].dataset.key;
+  $('language').setAttribute('href',(ko?'en.html':'index.html')+'#'+key);
+  progress();
+  const next=tasks[index].querySelector('.next');
+  next.textContent=count()===tasks.length?t('결과 보기','Review all'):t('다음 문제 →','Next question →');
+  if(move){
+    const title=tasks[index].querySelector('h2');
+    title.focus({preventScroll:true});
+    if(window.innerHeight)tasks[index].scrollIntoView({block:'start',behavior:'instant'});
+  }
+}
+function go(index){
+  const key='#'+tasks[index].dataset.key;
+  if(location.hash===key)show(index);
+  else location.hash=key;
+}
+function next(i){
+  for(let step=1;step<=tasks.length;step++){
+    const idx=(i+step)%tasks.length;
+    if(tried[idx]===null){go(idx);return;}
+  }
+  review();
+}
+function play(index,choice){
+  const node=tasks[index];
+  const options=all(node,'.answer');
+  const correct=options.findIndex(o=>o.dataset.correct==='yes');
+  const passed=choice===correct;
+  tried[index]=passed;
+  if(first[index]===null)first[index]=passed;
+  for(const [i,entry] of options.entries()){
+    entry.setAttribute('aria-pressed',String(choice===i));
+    entry.classList.toggle('right',i===correct);
+    entry.classList.toggle('wrong',!passed&&choice===i);
+    entry.querySelector('.check').textContent=i===correct?'✓ ':choice===i?'× ':'';
+  }
+  const box=node.querySelector('.reply');
+  box.hidden=false;
+  box.toggleAttribute('data-miss',!passed);
+  box.querySelector('h3').textContent=(passed?t('맞았습니다 · ','Correct · '):t('정답은 ','Answer · '))+options[correct].querySelector('.label').textContent;
+  box.querySelector('.why').textContent=options[choice].dataset.why;
+  for(const item of all(node,'[data-diff]'))item.classList.add('changed');
+  const action=node.querySelector('.next');
+  action.textContent=count()===tasks.length?t('결과 보기','Review all'):t('다음 문제 →','Next question →');
+  progress();
+  const title=box.querySelector('h3');
+  title.focus({preventScroll:true});
+  position(box);
+}
+function reset(index){
+  const area=tasks[index];
+  tried[index]=null;
+  for(const op of all(area,'.answer')){
+    op.setAttribute('aria-pressed','false');
+    op.classList.remove('right','wrong');
+    op.querySelector('.check').textContent='';
+  }
+  area.querySelector('.reply').hidden=true;
+  for(const item of all(area,'[data-diff]'))item.classList.remove('changed');
+  for(const details of all(area,'details'))details.open=false;
+  progress();
+}
+function review(){
+  if(count()!==tasks.length)return;
+  for(const [i,task] of tasks.entries()){
+    task.hidden=true;
+    list[i].removeAttribute('aria-current');
+    const mark=$('check-'+i);
+    mark.textContent=tried[i]?(first[i]?t('처음에 정답','Correct first try'):t('다시 풀어 정답','Correct after review')):t('다시 보기','Check again');
+    mark.classList.toggle('red',!tried[i]);
+  }
+  finish.hidden=false;
+  const total=tried.filter(Boolean).length;
+  $('score').textContent=t('현재 '+total+'개 정답 · 총 4개',total+' of 4 correct now');
+  $('again').hidden=total===4;
+  focus($('score'));
+}
+for(const [index,task]of tasks.entries()){
+  for(const [i,op]of all(task,'.answer').entries())op.addEventListener('click',()=>play(index,i));
+  task.querySelector('.next').addEventListener('click',()=>next(index));
+  task.querySelector('.redo').addEventListener('click',()=>{reset(index);focus(task.querySelector('h2'))});
+  task.querySelector('.codeLink').addEventListener('click',e=>{
+    const panel=task.querySelector('.shareline');
+    panel.hidden=!panel.hidden;
+    e.currentTarget.setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden)position(panel);
+  });
+  list[index].addEventListener('click',e=>{
+    if(!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey){
+      e.preventDefault();
+      go(index);
+    }
+  });
+  $('reopen-'+index).addEventListener('click',()=>go(index));
+}
+$('review').addEventListener('click',review);
+$('again').addEventListener('click',()=>{
+  const index=tried.indexOf(false);
+  if(index<0)return;
+  for(let i=0;i<tried.length;i++)if(tried[i]===false)reset(i);
+  go(index);
+});
+$('restart').addEventListener('click',()=>{
+  first.fill(null);
+  tasks.forEach((_,i)=>reset(i));
+  go(0);
+});
+$('print').addEventListener('click',()=>window.print());
+window.addEventListener('hashchange',()=>{
+  if(location.hash!=='#practice')show(route());
+});
+document.documentElement.classList.add('ready');
+show(route(),false);
+})();
+</script>
+</body></html>

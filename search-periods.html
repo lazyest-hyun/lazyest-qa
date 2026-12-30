@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-iVXDgq+1Cqq0QWQBXOq0AseEP3F5qDf0AcLy8hTIHrU='; style-src 'sha256-75cQmnmpKP4lJamZQ7uYygqCA7pwlAFZzex5/6COEmU='; base-uri 'none'; object-src 'none'; connect-src 'none'; form-action 'none'; img-src 'none'; frame-src 'none'; worker-src 'none'">
+<title>검색 실적 비교 · Search periods · Lazyest QA</title>
+<style>*{box-sizing:border-box}
+:root{--bg:#f6f5ef;--ink:#18302c;--muted:#4a605b;--teal:#105844;--line:#c8d3c9;--lime:#dff49a;--paper:#fffefa}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.57;word-break:keep-all;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+header,main,footer{margin:auto;width:min(100% - 2.4rem,65rem)}
+header,footer,.tools,.selects,.controls,.langs,.pair,.number{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+header,footer,.tools,.number{justify-content:space-between}
+header{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+header b{font-size:1.42rem;letter-spacing:-.05em}header b span{font-weight:550;font-size:.9rem;letter-spacing:.03em;color:var(--teal)}
+button,select,textarea{background:var(--paper);color:inherit;max-width:100%;min-height:44px;font:inherit;font-size:1rem;padding:.62em 1em;border:1px solid #779088;border-radius:.65em}
+button,select,summary{cursor:pointer}
+button{font-weight:650}
+.primary,.langs button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+button:hover,summary:hover{box-shadow:inset 0 -3px 0 #7c987b}
+.langs{gap:.3rem}.langs button{padding:.45rem .7rem;font-size:.92rem}
+:focus-visible{outline:3px solid #1958d7;outline-offset:4px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(2rem,4.3vw,3.45rem);max-width:22em;line-height:1.21;letter-spacing:-.048em}
+h2{font-size:clamp(1.3rem,2.5vw,1.76rem);line-height:1.3;letter-spacing:-.035em}
+.flag{font-weight:700;color:var(--teal);letter-spacing:.04em;font-size:.87rem;margin:.2rem 0 .75rem}
+.lead{font-size:clamp(1.05rem,1.6vw,1.23rem);max-width:50rem;margin:.8em 0 1.1em}
+.tip,.number,.selects,label,.interval,li,footer{color:var(--muted)}
+.tip{font-size:.93rem;margin:.68rem 0 .05rem}
+section{margin:2rem 0}
+#intro{margin:2.25rem 0 1rem}
+#message,#alert{font-size:.98rem;background:#e4ebdf;border-radius:.6rem;padding:.85rem 1rem;font-weight:620}
+#message:empty{display:none}
+.limits{display:inline-block;margin-left:1rem;letter-spacing:-.012em}
+#message{text-wrap:balance}
+#alert{color:#8c2911;background:#f8e1d3;margin:1rem 0}
+.tools{gap:1em;margin-bottom:.8rem}
+label{font-weight:650;font-size:.91rem;display:flex;flex-wrap:wrap;align-items:center;gap:.46rem}
+select{padding:.45em;color:var(--ink)}
+.selects{gap:.7em}
+#cards,.rates{display:grid;gap:1rem}
+#cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin-top:1.1rem}
+.period{background:var(--paper);border:1px solid var(--line);padding:clamp(1rem,2vw,1.48rem);border-radius:1rem}
+.period:last-child{background:#e4efd8;border-color:#90ab7c}
+.period h3{margin:0;font-size:1.01rem}
+.interval{display:block;font-size:.91rem;margin:.25em 0}
+.amount{display:flex;flex-wrap:wrap;gap:.55rem;align-items:baseline;margin-top:.62rem}
+.amount b{font-size:clamp(1.48rem,3vw,2.22rem);line-height:1.3;letter-spacing:-.03em}
+.number{border-top:1px solid var(--line);margin-top:.65em;padding-top:.65em;line-height:1.35}
+.number b{color:var(--ink);font-size:1.07rem}
+#story{background:#153b34;color:var(--paper);padding:clamp(1.05rem,2.9vw,2rem);border-radius:1.05rem}
+#pair,#zero{font-size:.92rem;color:#d6e2d8}
+#diff{font-weight:690;font-size:clamp(1.11rem,2.2vw,1.44rem);margin:.46em 0}
+.rates{grid-template-columns:1fr 1fr;border-block:1px solid #567870;padding:1.14rem 0;margin:1rem 0}
+.rates div:first-child{color:var(--lime)}
+.rates strong{display:block;font-size:clamp(1.35rem,3.3vw,2.28rem);letter-spacing:-.033em;line-height:1.45}
+#explain{font-size:1.08rem;max-width:53rem}
+#zero{margin:.8em 0 0}
+#zero:empty{display:none}
+details{border-bottom:1px solid var(--line);padding:.38em 0}
+summary{font-weight:670;color:var(--teal);padding:.77rem .1rem}
+details[open]{padding-bottom:1rem}
+details p{max-width:50rem}
+textarea{width:100%;border-radius:.65rem;font-family:ui-monospace,monospace;display:block;resize:vertical;margin:.7rem 0}
+#paste label{padding-top:.7em}
+.scroll{max-height:22rem;overflow:auto}
+table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th,caption{padding:.55rem .8rem;text-align:right}
+caption,th:first-child{text-align:left}
+tbody th{font-weight:520}
+td,th{border-bottom:1px solid var(--line)}
+thead th{background:var(--paper);position:sticky;top:0}
+tr[data-first]{border-top:3px solid #427366}
+#rules{border-top:1px solid var(--line);padding-top:1.6em}
+ol{padding-left:1.4rem;max-width:55em}
+li+li{margin-top:.55rem}
+.formats{display:flex;flex-wrap:wrap;gap:.5rem}
+code{background:#e5e8df;color:var(--ink);border-radius:.5em;padding:.55rem .7rem;font-family:ui-monospace,monospace;font-size:.9em}
+footer{border-top:1px solid var(--line);font-size:.88rem;padding:1em 0 2em}
+@media(max-width:910px){#cards{grid-template-columns:1fr;gap:.58rem}.period{display:grid;grid-template-columns:1.32fr 1fr 1fr;align-items:baseline;gap:.5rem}.period>.interval{grid-column:span 2;text-align:right}.amount,.number{display:block;padding:0;margin:0;border:none}.amount b,.number b{display:block;font-size:1.2rem}.number,.amount{font-size:.84rem;line-height:1.5}.period .amount{display:flex;flex-direction:column-reverse;gap:0}.amount b{line-height:1.5}}
+@media(max-width:600px){.limits{display:block;margin:0;font-size:.93rem}.rates{grid-template-columns:1fr}.rates strong{font-size:1.6rem}.selects,label{width:100%}select{margin-left:auto}.controls{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}.primary{grid-column:span 2}.controls button{padding:.63rem .35rem}header,main,footer{width:calc(100% - 2rem)}section,#intro{margin-top:1.44rem}h1{font-size:1.91rem}}
+@media(max-width:415px){.period{display:block;padding:.88rem 1rem}.period>.interval{text-align:left}.period .amount,.period .number{display:flex;flex-direction:row;justify-content:space-between;align-items:baseline;gap:.5em}.period .amount{flex-direction:row-reverse}.period .amount b{font-size:1.47rem}.period .number b{font-size:1.05rem}.period .number,.period .amount{font-size:.92rem}.langs button{font-size:.86rem;padding:.35rem .53rem}.langs{gap:.23rem}header b{font-size:1.24rem}}
+@media print{body{background:white;color:#111;font-size:10pt}.controls,.langs,details,#rules,select,.selects,.tools label,#intro .lead,#intro .tip,#intro h1,#intro .flag,footer{display:none}header,main{width:100%}section{break-inside:avoid;margin:1em 0}#story,#story *,#message{color:#111!important;background:white}#story{border:1pt solid #777;padding:1em}.period{padding:.65em;break-inside:avoid}.rates strong{font-size:16pt}#cards{gap:.45em}#intro{margin:0}}</style>
+</head>
+<body>
+<header><b>lazyest <span>QA</span></b><div class="langs" role="group" aria-label="언어 / Language">
+<button id="ko" type="button" lang="ko" aria-pressed="true">한국어</button>
+<button id="en" type="button" lang="en" aria-pressed="false">English</button>
+</div></header>
+<main>
+<section aria-labelledby="title" id="intro">
+<p class="flag" data-t="kicker"></p>
+<h1 id="title" data-t="title"></h1>
+<p class="lead" data-t="lead"></p>
+<noscript>계산하려면 JavaScript가 필요합니다. This local check needs JavaScript.</noscript>
+<div class="controls">
+<button type="button" class="primary" id="choose" data-t="choose"></button>
+<input type="file" hidden accept=".csv,.tsv,text/csv,text/tab-separated-values" id="file">
+<button type="button" id="again" data-t="again"></button>
+<button type="button" id="clear" data-t="clear"></button>
+</div>
+<p class="tip" data-t="private"></p>
+<details id="paste">
+<summary data-t="paste"></summary>
+<p data-t="help"></p>
+<label for="input" data-t="pasteLabel"></label>
+<textarea id="input" rows="5" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" translate="no"></textarea>
+<button type="button" id="run" data-t="run"></button>
+</details>
+</section>
+<div role="status" aria-live="polite" aria-atomic="true" id="message"></div>
+<p role="alert" id="alert" hidden></p>
+<div id="result" hidden>
+<section aria-labelledby="summaryTitle">
+<div class="tools">
+<h2 id="summaryTitle" data-t="results"></h2>
+<div class="selects">
+<label><span data-t="span"></span><select id="span"></select></label>
+<label><span data-t="through"></span><select id="end"></select></label>
+</div>
+</div>
+<p id="outOfRange" class="tip"></p>
+<div id="cards"></div>
+<p class="tip" data-t="rateHelp"></p>
+</section>
+<section aria-labelledby="compareTitle">
+<div class="tools">
+<h2 id="compareTitle" data-t="compare"></h2>
+<label><span data-t="against"></span><select id="base"></select></label>
+</div>
+<div id="story" aria-live="polite" aria-atomic="true">
+<p id="pair"></p>
+<p id="diff"></p>
+<div class="rates">
+<div><span data-t="ctr"></span><strong id="aggregate"></strong></div>
+<div><span data-t="mean"></span><strong id="simple"></strong></div>
+</div>
+<p id="explain"></p>
+<p id="zero"></p>
+</div>
+<details id="assumption">
+<summary data-t="whatif"></summary>
+<p id="constant"></p>
+<p class="tip" data-t="caveat"></p>
+</details>
+<details id="daily">
+<summary data-t="daily"></summary>
+<div role="region" tabindex="0" class="scroll" aria-labelledby="dailyCaption">
+<table><caption id="dailyCaption" data-t="table"></caption>
+<thead><tr><th scope="col" data-t="day"></th><th scope="col" data-t="clicks"></th>
+<th scope="col" data-t="impressions"></th><th scope="col">CTR</th></tr></thead>
+<tbody id="records"></tbody></table>
+</div>
+</details>
+</section>
+</div>
+<section id="rules" aria-labelledby="rulesHeading">
+<h2 id="rulesHeading" data-t="rules"></h2>
+<ol>
+<li data-t="rule1"></li><li data-t="rule2"></li><li data-t="rule3"></li>
+</ol>
+<div class="formats" lang="en"><code>Date,Clicks,Impressions</code><code lang="ko">날짜,클릭수,노출</code></div>
+<p class="tip" data-t="limits"></p>
+</section>
+</main>
+<footer><span>Lazyest QA</span><span data-t="local"></span></footer>
+<script>(function(){
+"use strict";
+// One small, rectangular daily table. No request or storage APIs.
+const MAX_SIZE = 128 * 1024;
+const lengths = [7, 14, 28];
+const headers = [
+  ['Date', 'Clicks', 'Impressions', 'CTR', 'Position'],
+  ['날짜', '클릭수', '노출', 'CTR', '게재 순위'],
+  ['날짜', '클릭수', '노출수', 'CTR', '게재 순위']
+];
+function requireThat(value, code) {
+  if (!value) throw new Error(code);
+}
+function dayKey(s) {
+  requireThat(/^(19|20)[0-9]{2}-[0-9]{2}-[0-9]{2}$/.test(s), 'date');
+  const date = new Date(s + 'T00:00:00Z');
+  requireThat(Number.isFinite(date.getTime()) && date.toISOString().slice(0,10) === s, 'date');
+  return date.getTime() / 86400000;
+}
+function parseDaily(text) {
+  requireThat(new TextEncoder().encode(text).length <= MAX_SIZE, 'size');
+  const lines = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n').split('\n');
+  if (lines.at(-1) === '') lines.pop();
+  requireThat(lines.length > 0, 'header');
+  requireThat(lines.length <= 731, 'many');
+  const sep = lines[0].includes('\t') ? '\t' : ',';
+  function cells(line) {
+    return line.split(sep).map(v => {
+      let a = 0, b = v.length;
+      while (a < b && v[a] === ' ') ++a;
+      while (a < b && v[b-1] === ' ') --b;
+      const s = v.slice(a, b);
+      return s.length >= 2 && s[0] === '"' && s.at(-1) === '"' ? s.slice(1,-1) : s;
+    });
+  }
+  const header = cells(lines.shift());
+  requireThat([3,5].includes(header.length) &&
+    headers.some(items => header.every((cell,j) => cell === items[j])), 'header');
+  const days = new Set();
+  const data = lines.map(line => {
+    const fields = cells(line);
+    requireThat(fields.length === header.length, 'columns');
+    const [date, c, i, rate, rank] = fields;
+    const key = dayKey(date);
+    requireThat(!days.has(key), 'duplicate');
+    days.add(key);
+    requireThat([c,i].every(n => /^(?:0|[1-9][0-9]{0,8})$/.test(n)), 'count');
+    requireThat(Number(c) <= Number(i), 'scope');
+    requireThat((!rate || /^[0-9]{1,3}(?:\.[0-9]{1,9})?%$/.test(rate)) &&
+      (!rank || /^[0-9]{1,9}(?:\.[0-9]{1,9})?$/.test(rank)), 'extra');
+    return {date, key, clicks:Number(c), impressions:Number(i)};
+  }).sort((a,b) => a.key-b.key);
+  requireThat(data.length >= 14, 'short');
+  requireThat(data.at(-1).key-data[0].key+1 === data.length, 'gap');
+  return data;
+}
+function rounded(n, d, scale) {
+  if (!d) return null;
+  return Number((2n * n * BigInt(scale) + d) / (2n * d));
+}
+function period(rows) {
+  let clicks = 0, impressions = 0, count = 0;
+  // Sum at most 28 exact fractions. Round once, at presentation precision.
+  let n = 0n, d = 1n;
+  for (const row of rows) {
+    clicks += row.clicks;
+    impressions += row.impressions;
+    if (row.impressions) {
+      n = n * BigInt(row.impressions) + d * BigInt(row.clicks);
+      d *= BigInt(row.impressions);
+      count += 1;
+    }
+  }
+  return {
+    from:rows[0].date, through:rows.at(-1).date, clicks, impressions,
+    zero_days:rows.length-count,
+    ctr_bp:rounded(BigInt(clicks),BigInt(impressions),10000),
+    mean_day_bp:rounded(n,d*BigInt(count),10000)
+  };
+}
+function compare(earlier, latest) {
+  const both = earlier.impressions && latest.impressions;
+  return {
+    clicks:latest.clicks-earlier.clicks,
+    impressions:latest.impressions-earlier.impressions,
+    opposite_at_display_precision:both ?
+      (latest.ctr_bp-earlier.ctr_bp) * (latest.mean_day_bp-earlier.mean_day_bp) < 0 : null,
+    constant_ctr_clicks_tenths:both && earlier.clicks ?
+      rounded(BigInt(earlier.clicks)*BigInt(latest.impressions), BigInt(earlier.impressions), 10) : null
+  };
+}
+function summarize(rows, days, through) {
+  requireThat(lengths.includes(days), 'span');
+  const cutoff = through === undefined ? rows.at(-1).key : dayKey(through);
+  const stop = cutoff - rows[0].key + 1;
+  requireThat(stop >= 1 && stop <= rows.length, 'end');
+  const width = Math.min(3, Math.floor(stop / days));
+  requireThat(width >= 2, 'short');
+  const start = stop - width * days;
+  const periods = Array.from({length:width}, (_,i) =>
+    period(rows.slice(start + i * days, start + (i+1) * days)));
+  return {days, earlier_rows:start, later_rows:rows.length-stop, periods,
+    to_latest:periods.slice(0,-1).map(p => compare(p,periods.at(-1)))};
+}
+const labels = {
+  kicker: ['검색 실적 비교', 'Search performance'],
+  title: ['클릭률이 정말 올랐을까요?', 'Did the click-through rate really rise?'],
+  lead: ['같은 길이의 기간을 나란히 보세요. 노출이 한 번 있던 날의 100%와 천 번 있던 날의 1%가 전체 결과에 얼마나 반영되는지 확인할 수 있습니다.', 'Compare equal periods. See why a day with one impression and a day with a thousand impressions should carry different weights.'],
+  choose: ['일별 표 열기', 'Open a daily file'],
+  again: ['가상 예제', 'Demo'],
+  clear: ['비우기', 'Clear'],
+  private: ['이 파일 안에서만 계산합니다. 날짜·클릭수·노출 외에 검색어나 주소, 고객 정보를 넣지 마세요.', 'The check runs locally. Use daily totals only. Leave out search terms, URLs and personal information.'],
+  paste: ['표를 직접 붙여넣기', 'Paste a table instead'],
+  help: ['스프레드시트의 제목 행과 최소 14일치를 함께 복사하세요. 쉼표 또는 탭으로 구분합니다.', 'Include a header and at least 14 consecutive days. Use commas or tabs between cells.'],
+  pasteLabel: ['일별 자료', 'Daily table'],
+  run: ['이 표로 비교', 'Compare this table'],
+  results: ['얼마나 보이고 눌렸나', 'Impressions and clicks'],
+  span: ['기간', 'Period length'],
+  through: ['마지막 날', 'Include through'],
+  rateHelp: ['기간 클릭률(CTR)은 클릭수 합계를 노출 합계로 나눈 값입니다. 노출이 없는 기간에는 비율을 표시하지 않습니다.', 'Period CTR is total clicks divided by total impressions. A dash indicates that there were no impressions.'],
+  compare: ['최근 기간과 비교', 'Changes in the latest period'],
+  against: ['비교 기준', 'Compare with'],
+  ctr: ['기간 클릭률', 'Period CTR'],
+  mean: ['일별 클릭률의 단순 평균', 'Unweighted daily mean'],
+  whatif: ['이전 클릭률을 유지했다면?', 'What if the earlier CTR had stayed constant?'],
+  caveat: ['표시 전의 값으로 단순 환산했습니다. 노출과 클릭률을 나눠 살펴보기 위한 가정입니다. 원인과 향후 실적을 알려 주지는 않습니다.', 'This calculation uses unrounded values to isolate the change in impressions. It cannot establish a cause or predict future performance.'],
+  daily: ['계산에 들어간 날짜와 값', 'Check the daily numbers'],
+  table: ['선택한 모든 기간의 날짜별 합계', 'Daily totals for the periods above'],
+  day: ['날짜', 'Date'],
+  clicks: ['클릭', 'Clicks'],
+  impressions: ['노출', 'Impressions'],
+  rules: ['어떤 표를 써야 하나요?', 'Choosing a table'],
+  rule1: ['같은 사이트, 시간대, 검색 유형과 필터로 집계한 일별 차트 하나를 선택하세요. 아직 집계 중인 날짜가 있다면 마지막 날을 앞당기세요.', 'Use one daily chart with the same site, time zone, search type and filters throughout. Choose an earlier end date to exclude provisional data.'],
+  rule2: ['Search Console에서는 내보낸 압축 파일을 풀고 일별 차트.csv를 여세요. 페이지별·검색어별 행을 더하거나 시간별 표를 섞지 마세요. 내보낸 0이 실제 0인지도 원래 보고서에서 확인하세요.', 'For Search Console, extract the export and open the daily Chart.csv file. Do not add up page or query rows, or mix in hourly data. Check whether exported zeros are true zeros in the report.'],
+  rule3: ['기간을 두 개 이상 만들 수 있어야 합니다. 가장 최근 세 구간까지만 사용합니다. 선택한 마지막 날까지 두 구간 이상 있는 길이만 표시합니다. 아래 형식 중 하나로 시작하고 날짜는 YYYY-MM-DD로 적으세요.', 'Supply at least two full periods. The check keeps up to three, counting back from the chosen day. Only period lengths that fit are listed. Start with either header and use YYYY-MM-DD dates.'],
+  limits: ['UTF-8 CSV 또는 TSV · 128 KiB 이하 · 연속 14~730일 · 숫자는 구분 기호 없는 0~999,999,999의 정수. 일별 클릭수가 노출보다 많은 표는 지원하지 않습니다. 표 끝의 CTR과 게재 순위 열은 함께 있어도 계산에서 제외합니다.', 'UTF-8 CSV or TSV, up to 128 KiB. Use 14–730 consecutive days and counts from 0 to 999,999,999 without separators. Daily clicks above impressions are outside this example. Optional CTR and Position columns must appear together and are ignored in calculations.'],
+  local: ['서버 전송과 자동 저장 없음', 'No upload or automatic save'],
+  demo: ['가상 예제', 'Simulated example'],
+  entered: ['입력한 일별 합계', 'Your daily totals'],
+  editing:['입력 중입니다. 이 표로 비교를 누르세요.', 'Editing a new table. Choose Compare this table to see the results.'],
+  loading: ['이 기기에서 표를 읽는 중입니다.', 'Reading locally…'],
+  empty: ['이 화면의 값을 비웠습니다. 새 표를 넣거나 가상 예제를 열어 보세요.', 'This view has been cleared. Open a file, paste a table or try the demo.'],
+  first: ['두 기간 전', 'Two periods back'],
+  previous: ['직전 기간', 'Previous period'],
+  latest: ['최근 기간', 'Latest period'],
+  reversed: ['두 계산의 방향이 반대입니다. 일별 평균에서는 노출이 적은 날도 많이 노출된 날과 똑같은 비중을 차지합니다. 기간 전체를 비교하려면 첫 번째 값을 보세요.', 'The directions disagree. In the daily mean a quiet day has the same weight as a busy one. Use period CTR to compare all impressions.'],
+  ordinary: ['노출이 있던 날만 같은 비중으로 평균했습니다. 기간 전체에 대한 답은 첫 번째 비율입니다.', 'The second value gives equal weight to each day with impressions. Use the first one for the whole period.'],
+  noRate: ['적어도 한 구간의 노출이 0입니다. 클릭률의 방향을 비교할 수 없습니다.', 'One or both periods had zero impressions. Their click-through rates cannot be compared.'],
+  noScenario: ['이 계산에는 두 기간의 노출과 비교 기준 기간의 클릭이 필요합니다.', 'This check requires impressions in both periods and at least one click in the earlier one.']
+};
+const errors = {
+  file:['UTF-8 CSV나 TSV 한 개를 읽을 수 있는지 확인하세요.', 'Choose one readable UTF-8 CSV or TSV file.'],
+  size:['한 번에 128 KiB 이하의 표만 읽을 수 있습니다.', 'Keep the table within 128 KiB.'],
+  many:['730일 이하의 일별 표를 선택하세요.', 'Use no more than 730 days.'],
+  header:['첫 줄을 확인하세요. 날짜,클릭수,노출 세 열 또는 일별 차트의 다섯 열이 필요합니다.', 'Check the header. Use Date,Clicks,Impressions or all five columns of the daily chart.'],
+  columns:['비어 있는 줄이나 열 개수가 다른 행을 확인하세요.', 'Check for blank lines or inconsistent column counts.'],
+  count:['클릭수와 노출을 빈칸이나 구분 기호 없이 9자리 이하의 음이 아닌 정수로 적으세요.', 'Use nonnegative counts of up to nine digits, without blanks or separators.'],
+  scope:['클릭수가 노출보다 큰 날이 있어 이 예제에서 비교할 수 없습니다. 원본과 집계 범위를 확인하세요.', 'Daily clicks exceed impressions. This is outside the example. Check the source and scope.'],
+  date:['1900~2099년의 실제 날짜를 YYYY-MM-DD로 적으세요. 시간별 자료는 지원하지 않습니다.', 'Use valid dates from 1900–2099 as YYYY-MM-DD. Hourly tables are unsupported.'],
+  duplicate:['같은 날짜가 두 번 들어 있습니다. 서로 다른 표를 합치지 말고 원본을 확인하세요.', 'A day appears more than once. Check the source instead of combining tables.'],
+  gap:['빠진 날짜가 있습니다. 일별 원본에서 확인하세요. 비어 있는 날을 임의로 0으로 채우지 마세요.', 'A date is missing. Check the source before assigning any counts to missing days.'],
+  extra:['마지막 두 열이 예상한 비율과 순위 형식이 아닙니다. 앞의 세 열만 사용해 보세요.', 'The last two columns have unexpected formats. Try only the first three columns.'],
+  short:['두 구간에 필요한 날짜가 부족합니다. 최소 14일치가 필요합니다.', 'Too few days for two periods. Supply at least 14 days.'],
+  end:['표에 포함된 날짜를 선택하세요.', 'Choose a date in the table.'],
+  span:['7일, 14일 또는 28일을 선택하세요.', 'Choose 7, 14 or 28 days.']
+};
+const demo = "Date,Clicks,Impressions\n2026-03-02,10,1000\n2026-03-03,10,1000\n2026-03-04,10,1000\n2026-03-05,10,1000\n2026-03-06,10,1000\n2026-03-07,10,1000\n2026-03-08,10,1000\n2026-03-09,1,1\n2026-03-10,0,166\n2026-03-11,0,166\n2026-03-12,0,166\n2026-03-13,0,167\n2026-03-14,0,167\n2026-03-15,0,167\n2026-03-16,1,100\n2026-03-17,1,100\n2026-03-18,1,100\n2026-03-19,1,100\n2026-03-20,1,100\n2026-03-21,1,100\n2026-03-22,1,100\n";
+const $ = id => document.getElementById(id);
+const pick = (ko, en) => locale === 'ko' ? ko : en;
+const t = id => pick(...labels[id]);
+const number = n => n.toLocaleString('en-US');
+const delta = n => (n > 0 ? '+' : n < 0 ? '−' : '') + number(Math.abs(n));
+const rate = bp => bp === null ? '—' : (bp / 100).toFixed(2) + '%';
+const label = (j, n) => t(['latest','previous','first'][n-1-j]);
+const put = (id, value) => { $(id).textContent = value; };
+function add(node, tag, text, className) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (text !== null) el.textContent = text;
+  node.appendChild(el);
+  return el;
+}
+function choices(id, pairs, selected) {
+  const box = $(id);
+  box.replaceChildren();
+  for (const [v,name] of pairs) {
+    const opt = add(box, 'option', name);
+    opt.value = String(v);
+    if (String(v) === String(selected)) opt.selected = true;
+  }
+}
+let locale = /^ko\b/i.test(navigator.language) ? 'ko' : 'en';
+let rows = [], dataKind = 'empty', serial = 0, issue = '';
+let days = 7, end = '', reference = 0;
+function draw() {
+  document.documentElement.lang = locale;
+  for (const item of document.querySelectorAll('[data-t]')) item.textContent = t(item.dataset.t);
+  for (const lang of ['ko','en']) $(lang).setAttribute('aria-pressed', String(lang === locale));
+  $('alert').hidden = !issue;
+  put('alert', issue ? pick(...errors[issue]) : '');
+  $('result').hidden = !rows.length;
+  if (!rows.length) {
+    put('message', issue ? '' : t(dataKind));
+    return;
+  }
+  const summary = summarize(rows, days, end);
+  const periods = summary.periods, n = periods.length;
+  const old = periods[reference], latest = periods.at(-1);
+  const diff = summary.to_latest[reference];
+  const from = summary.earlier_rows, excluded = summary.later_rows;
+  const list = rows.slice(from, rows.length - excluded);
+  const range = p => p.from + ' – ' + p.through;
+  const sizes = lengths.filter(v => v * 2 <= rows.length - excluded);
+  choices('span', sizes.map(v => [v,pick(v+'일', v+' days')]), days);
+  choices('end', rows.slice(days*2-1).reverse().map(r => [r.date,r.date]), end);
+  choices('base', periods.slice(0,-1).map((v,j) => [j,label(j,n)]), reference);
+  $('base').disabled = n === 2;
+  const spanText = pick(days+'일씩 '+n+'구간', n+' periods of '+days+' days');
+  put('message', t(dataKind)+' · '+spanText);
+  add($('message'), 'span', list[0].date+' – '+end, 'limits');
+  const omissions = [];
+  if (from) omissions.push(pick('처음 '+from+'일', 'the first '+from+(from === 1 ? ' day' : ' days')));
+  if (excluded) omissions.push(pick('마지막 '+excluded+'일', 'the last '+excluded+(excluded === 1 ? ' day' : ' days')));
+  $('outOfRange').hidden = !omissions.length;
+  put('outOfRange', omissions.length ? pick(omissions.join('과 ')+'은 제외했습니다.',
+    'Excluded '+omissions.join(' and ')+'.') : '');
+  $('cards').replaceChildren();
+  periods.forEach((p,j) => {
+    const card = add($('cards'),'article',null,'period');
+    add(card,'h3',label(j,n));
+    add(card,'p',range(p),'interval');
+    const big = add(card,'div',null,'amount');
+    add(big,'b',number(p.clicks));
+    add(big,'span',t('clicks'));
+    for (const [field,value] of [[t('impressions'),number(p.impressions)], [t('ctr'),rate(p.ctr_bp)]]) {
+      const row = add(card,'div',null,'number');
+      add(row,'span',field);
+      add(row,'b',value);
+    }
+  });
+  put('pair', label(reference,n)+' → '+t('latest')+' · '+
+    pick(days+'일씩 비교', days+' days each'));
+  put('diff', t('clicks')+' '+delta(diff.clicks)+pick('회','')+'  ·  '+
+    t('impressions')+' '+delta(diff.impressions)+pick('회',''));
+  put('aggregate', rate(old.ctr_bp)+' → '+rate(latest.ctr_bp));
+  put('simple', rate(old.mean_day_bp)+' → '+rate(latest.mean_day_bp));
+  put('explain', t(diff.opposite_at_display_precision === null ? 'noRate' :
+    diff.opposite_at_display_precision ? 'reversed' : 'ordinary'));
+  put('zero', pick('노출이 없던 날은 각각 '+old.zero_days+'일, '+latest.zero_days+
+    '일입니다. 기간에는 포함하고 일별 평균에서만 뺐습니다.',
+    'The numbers of days without impressions were '+old.zero_days+' and '+latest.zero_days+
+    '. They remain in the periods and are excluded from the daily means.'));
+  const scenario = diff.constant_ctr_clicks_tenths;
+  const count = scenario === null ? '' : (scenario / 10).toLocaleString('en-US',
+    {minimumFractionDigits:1,maximumFractionDigits:1});
+  put('constant', scenario === null ? t('noScenario') : pick(
+    '최근 노출 '+number(latest.impressions)+'회에 기준 기간의 클릭률을 적용하면 약 '+count+
+    '클릭입니다. 실제로는 '+number(latest.clicks)+'클릭이었습니다.',
+    'At the earlier CTR, '+number(latest.impressions)+' impressions would correspond to about '+count+
+    ' clicks. The latest total was '+number(latest.clicks)+'.'));
+  $('records').replaceChildren();
+  list.forEach((r,i) => {
+    const tr = add($('records'),'tr',null);
+    if (i && i % days === 0) tr.setAttribute('data-first','');
+    add(tr,'th',r.date).scope = 'row';
+    add(tr,'td',number(r.clicks));
+    add(tr,'td',number(r.impressions));
+    add(tr,'td',rate(rounded(BigInt(r.clicks),BigInt(r.impressions),10000)));
+  });
+}
+function clearValues(editing=false) {
+  ++serial;
+  rows = [];
+  days = 7;
+  end = '';
+  issue = '';
+  reference = 0;
+  dataKind = 'empty';
+  $('result').hidden = true;
+  $('file').value = '';
+  if (!editing) $('input').value = '';
+  for (const name of ['span','end','base','outOfRange','cards','pair','diff','aggregate',
+    'simple','explain','zero','constant','records']) $(name).replaceChildren();
+  for (const id of ['daily','assumption']) $(id).open = false;
+  if (!editing) $('paste').open = false;
+}
+function fail(e) {
+  clearValues();
+  issue = Object.hasOwn(errors, e.message) ? e.message : 'file';
+  draw();
+}
+function loadText(text, kind='entered', focusFirst=false) {
+  try {
+    const parsed = parseDaily(text);
+    clearValues();
+    rows = parsed;
+    dataKind = kind;
+    end = rows.at(-1).date;
+    days = lengths.filter(v => v * 2 <= rows.length).at(-1);
+    reference = focusFirst ? 0 : Math.min(3, Math.floor(rows.length/days))-2;
+    draw();
+  } catch (e) { fail(e); }
+}
+for (const l of ['ko','en']) $(l).addEventListener('click', () => { locale = l; draw(); });
+$('again').addEventListener('click', () => loadText(demo, 'demo'));
+$('clear').addEventListener('click', () => { clearValues(); draw(); });
+$('choose').addEventListener('click', () => $('file').click());
+$('input').addEventListener('input', () => {
+  if (dataKind !== 'editing') {
+    clearValues(true);
+    dataKind = 'editing';
+    draw();
+  }
+});
+$('run').addEventListener('click', () => {
+  const draft = $('input').value;
+  loadText(draft);
+  if (issue) {
+    $('input').value = draft;
+    $('paste').open = true;
+    $('input').focus();
+  }
+});
+$('file').addEventListener('change', async () => {
+  const file = $('file').files[0];
+  if (!file) return;
+  clearValues();
+  const turn = serial;
+  dataKind = 'loading';
+  draw();
+  try {
+    requireThat(file.size <= MAX_SIZE, 'size');
+    const buffer = await file.arrayBuffer();
+    if (turn !== serial) return;
+    const decoder = new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+    loadText(decoder.decode(buffer));
+  } catch (e) {
+    if (turn === serial) fail(e);
+  }
+});
+$('span').addEventListener('change', () => {
+  if (!rows.length) return;
+  days = Number($('span').value);
+  if (!lengths.includes(days) || dayKey(end)-rows[0].key+1 < days*2) return fail(new Error('span'));
+  reference = summarize(rows,days,end).periods.length-2;
+  draw();
+});
+$('end').addEventListener('change', () => {
+  if (!rows.length) return;
+  end = $('end').value;
+  const size = summarize(rows,days,end).periods.length;
+  if (size === 2) reference = 0;
+  else if ($('base').disabled) reference = 1;
+  draw();
+});
+$('base').addEventListener('change', () => {
+  if (!rows.length) return;
+  reference = Number($('base').value);
+  draw();
+});
+window.addEventListener('pagehide', () => { clearValues(); draw(); });
+loadText(demo, 'demo');
+})();</script>
+</body></html>
