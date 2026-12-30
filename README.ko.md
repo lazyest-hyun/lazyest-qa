@@ -26,6 +26,12 @@ python3 examples/order_check.py
 
 [브라우저용 HTML](examples/file-receipt.html)을 **Download raw file**로 저장해 열고 **잘못 보낸 파일 찾기 연습**을 누르세요. 내 파일도 전송 없이 비교할 수 있습니다. 서로 다른 기기에서는 파일명과 원문이 빠진 확인표를 [Python 3.9 이상](examples/file_receipt.py)과 주고받을 수 있습니다.
 
+## 검색 클릭률이 정말 올랐을까요?
+
+기간 클릭률은 0.10%에서 1.00%로 올랐는데 일별 클릭률 평균은 14.29%에서 1.00%로 떨어졌습니다. [가상의 세 주를 나란히 놓고](docs/search-periods.ko.md) 어느 날이 차이를 만들었는지 확인해 보세요.
+
+[비교 도구](examples/search-periods.html)에서 **Download raw file**을 눌러 저장하거나 [Python 예제](examples/search_periods.py)를 실행하세요. 검색어나 페이지 주소 없이 일별 합계로 비교합니다.
+
 ## Claude Code 설치
 
 Claude Code 안에서 실행합니다.

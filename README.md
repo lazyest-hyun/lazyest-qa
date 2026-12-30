@@ -26,6 +26,12 @@ The totals agree and two PDFs look alike. Yet the only file with matching bytes 
 
 Save the [standalone HTML](examples/file-receipt.html) with **Download raw file**, open it and select **Try the mix-up**. Compare your own files locally or exchange a receipt with the [Python 3.9+ example](examples/file_receipt.py). The receipt omits file names and contents.
 
+## Did search CTR improve?
+
+One quiet day can reverse the answer. [Walk through a three-week example](docs/search-periods.md) where period CTR rose from 0.10% to 1.00% while the average of daily rates fell from 14.29% to 1.00%.
+
+Use **Download raw file** on the [offline comparison](examples/search-periods.html), or run [the same check with Python](examples/search_periods.py). Both accept daily totals without page URLs or search queries.
+
 ## Install in Claude Code
 
 Run inside Claude Code:
