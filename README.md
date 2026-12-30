@@ -32,6 +32,12 @@ One quiet day can reverse the answer. [Walk through a three-week example](docs/s
 
 Use **Download raw file** on the [offline comparison](examples/search-periods.html), or run [the same check with Python](examples/search_periods.py). Both accept daily totals without page URLs or search queries.
 
+## Which release matches these files?
+
+Two manifests share a name and a size of **37,640 bytes**. They come from different releases. Two other files match four versions each. [Try all three cases](docs/release-match.md) and find out which extra file narrows the list.
+
+Save the [single HTML file](examples/release-match.html) with **Download raw file**, or run [the Python example](examples/release_match.py) from this checkout. Both can also read a receipt from the file handoff example above. No installer is required.
+
 ## Install in Claude Code
 
 Run inside Claude Code:
