@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="ko" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-9xklPXzdyZlcDkSsuLkvHbMqMJzjzs8T2rXVICJCg5M='; style-src 'sha256-UpCeAODJ7KX1dgccfVeTaeNJ8LxuRTDqNYsRSxK4Ruc='; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>한글 ZIP 이름 충돌 검사기 · NFC와 중복 경로 · Lazyest QA</title>
+<meta name="description" content="한글 이름이 같은 파일이 사라질 수 있는지 확인하세요. ZIP을 풀지 않고 NFC, 같은 경로와 영문 대소문자를 비교합니다. 파일 전송 없이 이 기기에서 실행됩니다.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-qa/zip-names.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-qa/zip-names.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-qa/zip-names-en.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-qa/zip-names-en.html">
+<meta property="og:title" content="한글 ZIP 이름 충돌 검사기 · NFC와 중복 경로 · Lazyest QA"><meta property="og:description" content="한글 이름이 같은 파일이 사라질 수 있는지 확인하세요. ZIP을 풀지 않고 NFC, 같은 경로와 영문 대소문자를 비교합니다. 파일 전송 없이 이 기기에서 실행됩니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-qa/zip-names.html"><meta property="og:site_name" content="Lazyest QA">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--navy:#122c44;--ink:#152e43;--muted:#445f71;--rule:#ced6da;--accent:#074eb9;--pale:#e9f2ff;--gold:#ffdc77;--good:#096147;--bad:#913212}
+body{margin:0;color:var(--ink);background:#f5f6f4;overflow-wrap:anywhere;word-break:keep-all}
+body:lang(en){word-break:normal}
+[hidden]{display:none!important}
+html:not(.ready) .onlyjs{display:none}
+@media screen{html:not(.ready) .choices{display:none}}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+.wrap{width:min(66rem,calc(100% - 2rem));margin-inline:auto}
+header{color:white;background:var(--navy)}
+header .wrap,header nav,.holder,.tools,.shareline,.browse,.footerlinks,.finline,.endnav,.numbers{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+header .wrap{justify-content:space-between;min-height:4.2rem;padding:.46rem 0;gap:.3rem}
+.brand{font-size:1.24rem;font-weight:830;letter-spacing:-.04em}
+.brand b{color:var(--gold);font-family:ui-monospace,monospace}
+header nav{gap:.72rem}
+a,button,summary{font:inherit;color:var(--accent);cursor:pointer;min-height:2.75rem;min-width:2.75rem;letter-spacing:-.014em;text-underline-offset:.21rem}
+a{display:inline-flex;align-items:center;max-width:100%;font-weight:620;line-height:1.4;padding:.38rem .12rem}
+button{border:0;color:inherit;padding:.52rem .92rem;border-radius:.32rem;background:white;font-weight:680;max-width:100%;line-height:1.4}
+a:hover,summary:hover{color:#08336b;background:#e6efff}
+:focus-visible{outline:.2rem solid #c54e14;outline-offset:.18rem}
+header a,header button{background:transparent;color:#fff;font-size:.94rem;padding:.43rem .28rem;font-weight:600;text-decoration:none}
+header a:hover,header button:hover{background:#324d66;color:white;text-decoration:underline}
+header :focus-visible{outline-color:var(--gold)}
+.skip{position:absolute;top:-100%;left:1rem;z-index:5;background:white;padding:.48rem}
+.skip:focus{top:.3rem}
+main{padding-block:clamp(1.15rem,3.9vw,2.8rem) 1.3rem}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+h1{font-size:clamp(1.6rem,4vw,2.12rem);line-height:1.22;letter-spacing:-.046em;text-wrap:balance}
+.heading p{color:var(--muted);margin-top:.4rem;font-size:.95rem}
+body{font-variant-numeric:tabular-nums}
+main :where(div,section,p,label,h1,h2,h3,strong,span,dd,dl,dt,ul,li,bdi,code,details,summary){min-width:0}
+main h2,main h3{line-height:1.35;letter-spacing:-.034em}
+main h2{font-size:1.19rem}
+main h3{font-size:1.06rem}
+button,a,input,summary{touch-action:manipulation;cursor:pointer}
+button{border:1px solid #97abba;color:#174369;white-space:normal}
+button:hover{background:#eaf0f8}
+button[aria-pressed="true"],.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+button[aria-pressed="true"]:hover,.primary:hover{background:#063d91}
+input,button,summary{scroll-margin-block:1.5rem}
+.row,.busy,.toggle,.links,.comparison div{display:flex;align-items:center;flex-wrap:wrap;gap:.63rem}
+.muted,.local p,.demos p,.rules p,.lesson p,.links a{font-size:.923rem;line-height:1.55}
+.muted,.demos p,.rules p{color:var(--muted)}
+.in-row,.lesson,.balance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:1.34rem;align-items:stretch}
+.in-row{border-block:1px solid var(--rule);padding-block:1.13rem}
+.local{padding:1.28rem 1.38rem;background:var(--navy);color:#e8f3fb;border-radius:.56rem}
+.upload{position:relative;display:flex;max-width:100%;align-items:center;justify-content:center;cursor:pointer;min-height:3.16rem;border:2px solid var(--gold);border-radius:.37rem;padding:.67rem .97rem;line-height:1.45;font-weight:750;background:var(--gold);color:var(--navy);text-align:center}
+.upload:hover{text-decoration:underline}
+.upload input{display:block;position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0}
+.upload:focus-within{outline:.21rem solid white;outline-offset:.25rem}
+#limits{margin:.97rem 0 .22rem;font-weight:660;color:white}
+.demos{padding:.32rem .1rem}
+.demos h2{margin-bottom:.84rem}
+.demos p,#privacy{margin-top:.78rem}
+.demos button{font-size:.95rem}
+#privacy{max-width:80ch}
+#status{margin-block:.79rem;font-weight:700;color:#183f61}
+#busy{padding:1rem 0}
+#work{width:min(12rem,100%);height:1.3rem;accent-color:var(--accent)}
+#read-error{padding:1rem 1.22rem;border-inline-start:.35rem solid #ae4214;background:#fff1e7;color:#802c0e}
+#error-detail{font-weight:720}
+#report{margin-block:1rem 2rem}
+.balance{border:1px solid #a4b4c2;border-radius:.62rem;background:white;padding:1.36rem}
+#where{color:var(--muted);font-weight:630;font-size:.942rem}
+#headline{font-size:clamp(1.38rem,3vw,1.68rem);color:var(--good);margin:.3rem 0 .68rem}
+[data-warn=true] #headline,#save-error{color:#913600}
+#summary{font-size:.97rem}
+.ord{display:block;color:var(--accent);font-size:1rem;line-height:1.65;font-weight:620;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;word-break:normal}
+#marked{margin-top:.16rem}
+dl,dd,dt{margin:0}
+.counts dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.48rem;margin-bottom:.63rem}
+.counts dl>div{border-bottom:2px solid var(--navy);display:flex;flex-direction:column;justify-content:space-between;padding-block:.33rem}
+dt{font-size:.886rem;color:var(--muted)}
+dd{font-weight:740;font-size:1.7rem}
+#mode-row{margin-block:1.04rem}
+.toggle{min-height:2.8rem;width:fit-content;flex-wrap:nowrap;cursor:pointer;font-weight:675}
+.toggle input{width:1.32rem;height:1.32rem;margin:0;flex:none;accent-color:var(--accent)}
+#modeText{margin-left:1.97rem}
+#flags{margin-top:1.6rem}
+ul{list-style:none;padding:0}
+#why,#paths{margin-top:.82rem;border-top:1px solid var(--rule)}
+#why li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.38rem .96rem;border-bottom:1px solid var(--rule);padding:.74rem .22rem}
+#why strong{font-size:1rem;font-weight:670}
+.plan{background:#e7f2ee;color:#103f38;border-left:.32rem solid var(--good);margin-top:1.28rem;padding:.93rem 1.12rem}
+.plan p{font-size:.96rem;margin-top:.36rem}
+.caution{margin-top:.79rem;font-size:.95rem;color:var(--muted)}
+.action{margin:1.21rem 0 .68rem}
+.plain{background:transparent;border-color:transparent;text-decoration:underline;text-underline-offset:.22rem}
+#specific{margin-top:1.25rem}
+#paths{background:white}
+#paths li{padding:1rem 1.3rem;border-bottom:1px solid var(--rule);border-left:.28rem solid transparent}
+#paths li[data-flag=true]{border-left-color:#a6481b}
+#paths .row{justify-content:space-between}
+.shape{font-size:.888rem;color:var(--muted)}
+.real{display:block;margin:.45rem 0;font-family:ui-monospace,Menlo,monospace;font-size:1.044rem;white-space:pre-wrap;word-break:break-all}
+code{display:block;color:#235385;word-break:normal;font-size:.9rem}
+.lesson{border-top:1px solid var(--rule);padding-top:1.8rem;margin:2rem 0 1.2rem;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:start}
+.comparison{padding:1.04rem 1.23rem;background:var(--pale);border-radius:.53rem}
+.comparison div{justify-content:space-between;color:#325682;font-size:.92rem;font-weight:650}
+.comparison code{margin-top:.17rem;font-size:.85rem}
+.comparison code+div{margin-top:.96rem}
+.sample-name{font-size:1.11rem;font-weight:700;color:var(--navy)}
+.lesson p,.rules p{margin-top:.64rem}
+.rules{border-top:1px solid var(--rule);margin:1.25rem 0}
+summary{font-weight:700;line-height:1.52;padding:.67rem 0}
+.links{margin-top:1rem;gap:.38rem 1.27rem}
+.related{border-top:1px solid var(--rule);padding-top:.83rem;padding-bottom:1.4rem}
+@media(max-width:50rem){
+ .in-row,.lesson,.balance{grid-template-columns:minmax(0,1fr)}
+ .local,.balance,.comparison{padding:1.1rem}
+ .in-row{gap:1.16rem}.lesson{gap:.9rem}
+}
+@media(max-width:30rem){
+ #paths li{padding:.85rem}
+ .local,.balance,.comparison{padding:1rem}
+ .demos .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .demos button{padding:.59rem .33rem}
+ .counts dl{gap:.66rem}
+ .action button{width:100%}
+}
+.counts,.demos,.action{container-type:inline-size}
+@container(max-width:16rem){
+ .counts dl,.demos .row{grid-template-columns:minmax(0,1fr)}
+ .counts dl>div{flex-direction:row;align-items:baseline;gap:.46rem}
+ dd{font-size:1.28rem;flex:0 0 auto}
+ dt{min-width:0;overflow-wrap:anywhere}
+}
+@media(forced-colors:active){
+ .upload{border-color:ButtonText}
+ button[aria-pressed=true]{outline:2px solid ButtonText;outline-offset:2px}
+}
+@media print{
+ :root{font-size:11pt}
+ header,.in-row,#privacy,#specific,.lesson,.rules,.related,.skip,button,.action,#mode-row,#path-note,.action~p{display:none!important}
+ .wrap{width:100%}body{background:white;color:black}
+ li,.plan,.balance{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#workbench">검사기로 이동</a>
+<header><div class="wrap">
+<a class="brand" href="index.html" lang="en">Lazyest <b>QA</b></a>
+<nav aria-label="다른 화면">
+<a href="index.html#files">파일 실습</a>
+<a href="zip-names-en.html" hreflang="en" id="language" lang="en" title="Start with an empty list in English">English</a>
+</nav>
+</div></header>
+<main class="wrap" id="workbench">
+ <div class="heading">
+  <div><h1>ZIP을 풀기 전 한글 파일 이름 충돌 확인</h1><p>같아 보이는 이름 두 개가 한 경로를 가리킬 수 있습니다. 압축을 풀지 않고 이름부터 비교하세요.</p></div>
+ </div>
+ <noscript><p>이 브라우저에서 이름을 확인하려면 자바스크립트를 켜세요. 아래 설명과 예시는 바로 읽을 수 있습니다.</p></noscript>
+ <div id="interact" class="onlyjs">
+  <div class="in-row">
+   <section class="local" aria-label="기기에 있는 ZIP 선택">
+    <label class="upload">
+     <span id="pick">기기에 있는 ZIP 선택</span>
+     <input type="file" id="choose" accept=".zip,application/zip" aria-labelledby="pick" aria-describedby="limits help privacy" autocomplete="off">
+    </label>
+    <p id="limits">ZIP 1개 · 최대 32 MiB · 512개 항목 · UTF-8 표시 또는 ASCII</p>
+    <p id="help">이 기기에서만 확인합니다. 클라우드 파일을 선택하면 운영체제가 내려받을 수 있습니다.</p>
+   </section>
+   <section class="demos" aria-labelledby="demo">
+    <h2 id="demo">예시 ZIP으로 확인</h2>
+    <div class="row"><button type="button" id="ex-hangul" aria-pressed="false">같아 보이는 한글</button><button type="button" id="ex-folder" aria-pressed="false">서로 다른 폴더</button><button type="button" id="ex-mixed" aria-pressed="false">중복과 대소문자</button><button type="button" id="ex-distinct" aria-pressed="false">다른 이름</button></div>
+    <p>예시나 다른 파일을 고르면 이전 결과를 지웁니다.</p>
+   </section>
+  </div>
+  <p id="privacy" class="muted">파일은 전송하지 않습니다. 고른 ZIP의 이름도 표시하지 않습니다. 공유 중인 화면에서는 예시로 먼저 확인하세요.</p>
+  <div class="busy" id="busy" hidden>
+   <p id="progress-note"></p>
+   <progress id="work" aria-label="이름을 확인하고 있습니다."></progress>
+   <button id="cancel" type="button">검사 중지</button>
+  </div>
+  <p role="status" id="status" aria-atomic="true" class="instructions"></p>
+  <div id="read-error" role="alert" hidden>
+   <p id="error-detail"></p>
+   <p>일부 결과를 표시하지 않습니다. 원본을 변경하지 않았습니다.</p>
+  </div>
+  <section id="report" hidden aria-labelledby="headline">
+   <div class="balance">
+    <div class="summary">
+     <p id="where"></p>
+     <h2 id="headline"></h2>
+     <strong id="summary"></strong>
+     <p id="marked" class="ord"></p>
+    </div>
+    <div class="counts">
+     <dl>
+      <div><dt>ZIP의 항목</dt><dd id="stored"></dd></div>
+      <div><dt>원래 경로</dt><dd id="paths-raw"></dd></div>
+      <div><dt>NFC 경로</dt><dd id="paths-nfc"></dd></div>
+     </dl>
+     <p id="files" class="muted"></p>
+    </div>
+   </div>
+   <div id="mode-row">
+    <label for="flat" class="toggle"><input type="checkbox" aria-describedby="modeText" autocomplete="off" id="flat"><span>같은 폴더에 전부 모을 때도 확인</span></label>
+    <p id="modeText" class="muted">폴더를 무시하고 마지막 이름만 한 번 더 비교합니다.</p>
+   </div>
+   <div id="flags">
+    <h3>겹칠 수 있는 이유</h3>
+    <ul id="why"></ul>
+   </div>
+   <div class="plan">
+    <h3 id="step-title">두 판본 모두 남기려면</h3>
+    <p id="cta"></p>
+    <p id="keep">도구가 같은 이름의 항목을 번호로 구분할 때만 각각 다른 빈 폴더에 보관하세요. 구분할 수 없으면 중단하세요.</p>
+   </div>
+   <p class="caution">이름만 비교했습니다. 내용이 같은지, 정상 압축인지, 안전하게 열 수 있는지는 판정하지 않습니다.</p>
+   <div class="row action">
+    <button id="mask" aria-expanded="false" aria-controls="specific" type="button">경로·코드 보기</button>
+    <button id="save" class="primary" type="button">번호만 저장 · TXT</button>
+    <button id="clear" class="plain" type="button">결과 지우기</button>
+   </div>
+   <p id="path-note" class="muted">실제 이름은 가렸습니다. 항목 번호는 ZIP 목록에 기록된 순서입니다.</p>
+   <p class="muted">경로와 파일 이름을 뺀 점검표입니다. ZIP에 기록된 순서와 화면의 정렬 순서는 다를 수 있습니다.</p>
+   <p id="save-error" hidden role="alert">파일을 만들 수 없습니다. 화면에서 항목 번호를 확인하세요.</p>
+   <div id="specific" hidden>
+    <h3>항목 순서와 이름</h3><ul id="paths"></ul>
+   </div>
+  </section>
+ </div>
+ <div class="lesson">
+  <div class="demo-text">
+   <h2>한글.txt가 두 개인 이유</h2>
+   <p>완성된 두 글자로 쓴 한글과 자모 여섯 개로 쓴 한글은 화면에서 같아 보입니다. NFC로 맞추면 같은 이름입니다.</p>
+   <p>예시는 이 두 경로와 참고.txt까지 총 3개입니다. NFC 경로는 2개입니다. 저장 장치와 압축 도구에 따라 충돌 처리 방식은 달라집니다.</p>
+  </div>
+  <div class="comparison">
+   <div><span class="sample-name">한글.txt</span> <span>NFC</span></div>
+   <code>U+D55C U+AE00</code>
+   <div><span class="sample-name">한글.txt</span> <span>NFD</span></div>
+   <code>U+1112 U+1161 U+11AB U+1100 U+1173 U+11AF</code>
+  </div>
+ </div>
+ <details class="rules">
+  <summary>검사 범위와 지원 형식</summary>
+  <p>NFC는 유니코드에서 같은 것으로 정한 표현을 한 형태로 맞춥니다. 호환 문자를 합치거나 영문 A–Z 밖의 대소문자, 모든 OS의 이름 규칙, 눈에 비슷한 글자까지 검사하지는 않습니다.</p><p>ZIP 끝에서 최대 65,557바이트와 디렉터리·헤더를 읽습니다. 저장 또는 Deflate 방식, 단일 ZIP, 경로당 1,024바이트와 32단계, 중앙 목록 1 MiB, 추가 필드 4 KiB, 총 읽기 3 MiB까지입니다.</p><p>암호화, ZIP64, 분할 압축, 링크로 표시된 항목, 인코딩을 알 수 없는 이름과 일부 추가 정보는 지원하지 않습니다. 자동 복구나 추출은 하지 않습니다.</p>
+  <nav class="links" aria-label="출처">
+   <a href="https://www.unicode.org/reports/tr15/" rel="noreferrer noopener" hreflang="en">Unicode NFC</a>
+   <a href="https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/APFS_Guide/FAQ/FAQ.html" rel="noreferrer noopener" hreflang="en">Apple APFS</a>
+   <a href="https://pkware.cachefly.net/webdocs/casestudies/APPNOTE.TXT" rel="noreferrer noopener" hreflang="en">ZIP APPNOTE · TXT</a>
+  </nav>
+ </details>
+ <nav class="links related" aria-label="관련 도구와 자료">
+  <a href="file-groups.html" rel="noreferrer noopener">꺼낸 뒤 실제 내용 비교</a>
+  <a href="file-receipt.html" rel="noreferrer noopener">전달 전후 파일 비교</a>
+  <a href="https://pick.lazyest.com/ko/articles/hangul-zip-normalization-collision-real-test-2027/" rel="noreferrer noopener" hreflang="ko">Pick의 한글 ZIP 실험</a>
+ </nav>
+</main>
+<script>'use strict';
+(()=>{
+const language="ko",labels={"title":"ZIP을 풀기 전 한글 파일 이름 충돌 확인","seo":"한글 ZIP 이름 충돌 검사기 · NFC와 중복 경로","desc":"한글 이름이 같은 파일이 사라질 수 있는지 확인하세요. ZIP을 풀지 않고 NFC, 같은 경로와 영문 대소문자를 비교합니다. 파일 전송 없이 이 기기에서 실행됩니다.","intro":"같아 보이는 이름 두 개가 한 경로를 가리킬 수 있습니다. 압축을 풀지 않고 이름부터 비교하세요.","skip":"검사기로 이동","pick":"기기에 있는 ZIP 선택","help":"이 기기에서만 확인합니다. 클라우드 파일을 선택하면 운영체제가 내려받을 수 있습니다.","limits":"ZIP 1개 · 최대 32 MiB · 512개 항목 · UTF-8 표시 또는 ASCII","privacy":"파일은 전송하지 않습니다. 고른 ZIP의 이름도 표시하지 않습니다. 공유 중인 화면에서는 예시로 먼저 확인하세요.","demo":"예시 ZIP으로 확인","hangul":"같아 보이는 한글","folder":"서로 다른 폴더","mixed":"중복과 대소문자","distinct":"다른 이름","tip":"예시나 다른 파일을 고르면 이전 결과를 지웁니다.","start":"검사 결과","mode":"같은 폴더에 전부 모을 때도 확인","modeText":"폴더를 무시하고 마지막 이름만 한 번 더 비교합니다.","reveal":"경로·코드 보기","hide":"경로 가리기","hidden":"실제 이름은 가렸습니다. 항목 번호는 ZIP 목록에 기록된 순서입니다.","shown":"아래에 경로가 표시됩니다. 다른 창으로 이동하면 다시 가립니다.","erase":"결과 지우기","again":"다른 ZIP 검사","stopBtn":"검사 중지","sample":"예시 ZIP","actual":"선택한 ZIP","wait":"이름을 확인하고 있습니다.","progress":"항목 {n} / {total}","waiting":"ZIP을 선택하거나 예시를 사용하세요.","stopped":"중지했습니다. 남은 결과가 없습니다.","erased":"결과와 파일 선택을 지웠습니다.","checked":"{n}개 항목을 확인했습니다.","found":"확인이 필요한 항목 {n}개","none":"검사한 조건에서 겹침이 없습니다.","readCaution":"이름만 비교했습니다. 내용이 같은지, 정상 압축인지, 안전하게 열 수 있는지는 판정하지 않습니다.","stored":"ZIP의 항목","normalized":"NFC 경로","unique":"원래 경로","explain":"파일 {files}개와 명시된 폴더 {dirs}개를 셌습니다. 경로 수는 대소문자를 유지하고 끝의 /를 빼고 계산합니다.","howTo":"두 판본 모두 남기려면","advice":"원본 ZIP을 보관하세요. 보낸 사람에게 항목 번호와 서로 다른 이름을 요청하세요. 덮어쓰기나 모두 건너뛰기를 선택하면 확인할 기회를 잃을 수 있습니다.","advice2":"도구가 같은 이름의 항목을 번호로 구분할 때만 각각 다른 빈 폴더에 보관하세요. 구분할 수 없으면 중단하세요.","ok":"복사본을 따로 두고, 받기로 한 파일 수와 실제로 받은 항목을 확인하세요.","risks":"겹칠 수 있는 이유","nfc":"NFC로 맞추면 같은 경로","same":"똑같은 경로가 여러 번 기록됨","letter":"영문 대소문자를 구분하지 않으면 같음","branch":"한 이름을 파일과 폴더가 함께 사용","parent":"표기가 다른 상위 폴더가 합쳐질 수 있음","flat":"한 폴더에 모을 때 마지막 이름이 같음","file":"파일","dir":"폴더","list":"항목 순서와 이름","code":"코드 포인트 {n}개","base":"NFC와 동일","changed":"NFC로 바뀜","many":"첫 32개만 표시","index":"확인할 번호","save":"번호만 저장 · TXT","aboutSave":"경로와 파일 이름을 뺀 점검표입니다. ZIP에 기록된 순서와 화면의 정렬 순서는 다를 수 있습니다.","badSave":"파일을 만들 수 없습니다. 화면에서 항목 번호를 확인하세요.","fail":"검사를 마치지 못했습니다.","size":"크기를 확인하세요. 22바이트 이상, 32 MiB 이하의 ZIP만 확인합니다.","count":"목록이 512개 항목 한도를 넘습니다.","empty":"검사할 항목이 없는 ZIP입니다.","charset":"이름을 한 가지 표기로 확정할 수 없습니다. 보낸 사람에게 UTF-8 표시가 있는 ZIP을 요청하세요.","feature":"지원하지 않는 ZIP 형식이나 항목이 있습니다. 일반 ZIP으로 다시 받아 보세요.","path":"경로의 문자나 폴더 구조를 처리할 수 없습니다. 보낸 사람에게 경로 확인을 요청하세요.","header":"항목 정보나 ZIP 구조가 맞지 않습니다. 원본을 다시 확인하세요.","meta":"이름이나 목록 정보가 검사 한도를 넘습니다.","read":"선택한 ZIP을 읽지 못했습니다. 기기에 있는 파일인지 확인하세요.","partial":"일부 결과를 표시하지 않습니다. 원본을 변경하지 않았습니다.","lesson":"한글.txt가 두 개인 이유","ex1":"완성된 두 글자로 쓴 한글과 자모 여섯 개로 쓴 한글은 화면에서 같아 보입니다. NFC로 맞추면 같은 이름입니다.","ex2":"예시는 이 두 경로와 참고.txt까지 총 3개입니다. NFC 경로는 2개입니다. 저장 장치와 압축 도구에 따라 충돌 처리 방식은 달라집니다.","rules":"검사 범위와 지원 형식","spec":"ZIP 끝에서 최대 65,557바이트와 디렉터리·헤더를 읽습니다. 저장 또는 Deflate 방식, 단일 ZIP, 경로당 1,024바이트와 32단계, 중앙 목록 1 MiB, 추가 필드 4 KiB, 총 읽기 3 MiB까지입니다.","skipType":"암호화, ZIP64, 분할 압축, 링크로 표시된 항목, 인코딩을 알 수 없는 이름과 일부 추가 정보는 지원하지 않습니다. 자동 복구나 추출은 하지 않습니다.","rulesText":"NFC는 유니코드에서 같은 것으로 정한 표현을 한 형태로 맞춥니다. 호환 문자를 합치거나 영문 A–Z 밖의 대소문자, 모든 OS의 이름 규칙, 눈에 비슷한 글자까지 검사하지는 않습니다.","together":"관련 도구와 자료","receipt":"전달 전후 파일 비교","copies":"꺼낸 뒤 실제 내용 비교","linkTest":"Pick의 한글 ZIP 실험","flattened":"검사 기준에 한 폴더 모으기 포함","kept":"원래 폴더 유지","redirect":"출처","noscript":"이 브라우저에서 이름을 확인하려면 자바스크립트를 켜세요. 아래 설명과 예시는 바로 읽을 수 있습니다."},sample={"hangul":"UEsDBBQAAAgAAAAwIV6YzBFeBwAAAAcAAAAKAAAA7ZWc6riALnR4dEVudHJ5LTFQSwMEFAAACAAAADAhXiKdGMcHAAAABwAAABYAAADhhJLhhaHhhqvhhIDhhbPhhq8udHh0RW50cnktMlBLAwQUAAAIAAAAMCFetK0fsAcAAAAHAAAACgAAAOywuOqzoC50eHRFbnRyeS0zUEsBAhQDFAAACAAAADAhXpjMEV4HAAAABwAAAAoAAAAAAAAAAAAAAKSBAAAAAO2VnOq4gC50eHRQSwECFAMUAAAIAAAAMCFeIp0YxwcAAAAHAAAAFgAAAAAAAAAAAAAApIEvAAAA4YSS4YWh4Yar4YSA4YWz4YavLnR4dFBLAQIUAxQAAAgAAAAwIV60rR+wBwAAAAcAAAAKAAAAAAAAAAAAAACkgWoAAADssLjqs6AudHh0UEsFBgAAAAADAAMAtAAAAJkAAAAAAA==","folder":"UEsDBBQAAAgAAAAwIV6YzBFeBwAAAAcAAAAUAAAA7ISc7Jq4L+uztOqzoOyEnC5wZGZFbnRyeS0xUEsDBBQAAAgAAAAwIV4inRjHBwAAAAcAAAAUAAAA67aA7IKwL+uztOqzoOyEnC5wZGZFbnRyeS0yUEsDBBQAAAgAAAAwIV4AAAAAAAAAAAAAAAAMAAAA7J6Q66OMLzIwMjcvUEsDBBQAAAgAAAAwIV4XOHsuBwAAAAcAAAAWAAAA7J6Q66OMLzIwMjcv7JmE66OMLnR4dEVudHJ5LTRQSwECFAMUAAAIAAAAMCFemMwRXgcAAAAHAAAAFAAAAAAAAAAAAAAApIEAAAAA7ISc7Jq4L+uztOqzoOyEnC5wZGZQSwECFAMUAAAIAAAAMCFeIp0YxwcAAAAHAAAAFAAAAAAAAAAAAAAApIE5AAAA67aA7IKwL+uztOqzoOyEnC5wZGZQSwECFAMUAAAIAAAAMCFeAAAAAAAAAAAAAAAADAAAAAAAAAAAABAA7UFyAAAA7J6Q66OMLzIwMjcvUEsBAhQDFAAACAAAADAhXhc4ey4HAAAABwAAABYAAAAAAAAAAAAAAKSBnAAAAOyekOujjC8yMDI3L+yZhOujjC50eHRQSwUGAAAAAAQABAACAQAA1wAAAAAA","mixed":"UEsDBBQAAAAAAAAwIV6YzBFeBwAAAAcAAAANAAAAQXJ0L05vdGVzLnR4dEVudHJ5LTFQSwMEFAAAAAAAADAhXiKdGMcHAAAABwAAAA0AAABBcnQvbm90ZXMudHh0RW50cnktMlBLAwQUAAAAAAAAMCFetK0fsAcAAAAHAAAADQAAAEFydC9Ob3Rlcy50eHRFbnRyeS0zUEsDBBQAAAAAAAAwIV4XOHsuBwAAAAcAAAAFAAAAYS50eHRFbnRyeS00UEsDBBQAAAAAAAAwIV6BCHxZBwAAAAcAAAAFAAAAYS50eHRFbnRyeS01UEsDBBQAAAgAAAAwIV47WXXABwAAAAcAAAAMAAAAw6ljb2xlLzEucGRmRW50cnktNlBLAwQUAAAIAAAAMCFerWlytwcAAAAHAAAADQAAAGXMgWNvbGUvMi5wZGZFbnRyeS03UEsDBBQAAAgAAAAwIV48dM0nBwAAAAcAAAAGAAAA66mU66qoRW50cnktOFBLAwQUAAAIAAAAMCFeqkTKUAcAAAAHAAAADgAAAOuplOuqqC/quIAudHh0RW50cnktOVBLAwQUAAAAAAAAMCFeAAAAAAAAAAAAAAAAAgAAAGQvUEsDBBQAAAAAAAAwIV4N5VZ9CAAAAAgAAAADAAAAZC96RW50cnktMTFQSwECFAMUAAAAAAAAMCFemMwRXgcAAAAHAAAADQAAAAAAAAAAAAAApIEAAAAAQXJ0L05vdGVzLnR4dFBLAQIUAxQAAAAAAAAwIV4inRjHBwAAAAcAAAANAAAAAAAAAAAAAACkgTIAAABBcnQvbm90ZXMudHh0UEsBAhQDFAAAAAAAADAhXrStH7AHAAAABwAAAA0AAAAAAAAAAAAAAKSBZAAAAEFydC9Ob3Rlcy50eHRQSwECFAMUAAAAAAAAMCFeFzh7LgcAAAAHAAAABQAAAAAAAAAAAAAApIGWAAAAYS50eHRQSwECFAMUAAAAAAAAMCFegQh8WQcAAAAHAAAABQAAAAAAAAAAAAAApIHAAAAAYS50eHRQSwECFAMUAAAIAAAAMCFeO1l1wAcAAAAHAAAADAAAAAAAAAAAAAAApIHqAAAAw6ljb2xlLzEucGRmUEsBAhQDFAAACAAAADAhXq1pcrcHAAAABwAAAA0AAAAAAAAAAAAAAKSBGwEAAGXMgWNvbGUvMi5wZGZQSwECFAMUAAAIAAAAMCFePHTNJwcAAAAHAAAABgAAAAAAAAAAAAAApIFNAQAA66mU66qoUEsBAhQDFAAACAAAADAhXqpEylAHAAAABwAAAA4AAAAAAAAAAAAAAKSBeAEAAOuplOuqqC/quIAudHh0UEsBAhQDFAAAAAAAADAhXgAAAAAAAAAAAAAAAAIAAAAAAAAAAAAQAO1BqwEAAGQvUEsBAhQDFAAAAAAAADAhXg3lVn0IAAAACAAAAAMAAAAAAAAAAAAAAKSBywEAAGQvelBLBQYAAAAACwALAF0CAAD0AQAAAAA=","distinct":"UEsDBBQAAAgAAAAwIV6YzBFeBwAAAAcAAAARAAAA7ISc7Jq4L+yYiOyCsC5jc3ZFbnRyeS0xUEsDBBQAAAgAAAAwIV4inRjHBwAAAAcAAAARAAAA7ISc7Jq4L+2ajOydmC50eHRFbnRyeS0yUEsDBBQAAAAAAAAwIV60rR+wBwAAAAcAAAAOAAAAQnVzYW4vQ2FyZC50eHRFbnRyeS0zUEsBAhQDFAAACAAAADAhXpjMEV4HAAAABwAAABEAAAAAAAAAAAAAAKSBAAAAAOyEnOyauC/smIjsgrAuY3N2UEsBAhQDFAAACAAAADAhXiKdGMcHAAAABwAAABEAAAAAAAAAAAAAAKSBNgAAAOyEnOyauC/tmozsnZgudHh0UEsBAhQDFAAAAAAAADAhXrStH7AHAAAABwAAAA4AAAAAAAAAAAAAAKSBbAAAAEJ1c2FuL0NhcmQudHh0UEsFBgAAAAADAAMAugAAAJ8AAAAAAA=="},root="https://lazyest-hyun.github.io/lazyest-qa/zip-names.html";
+// Bounded directory and header reader. No file content extraction.
+const bounds=Object.freeze({file:32*1024*1024,entries:512,dir:1048576,name:1024,extra:4096,depth:32,total:3145728});
+const kinds=new Set(['size','count','header','charset','feature','path','cancel','read','meta','empty']);
+function stop(code){throw new Error(kinds.has(code)?code:'header');}
+const ensure=(condition,reason='header')=>{if(!condition)stop(reason);};
+const read16=(p,k)=>p.getUint16(k,true);
+const read32=(p,k)=>p.getUint32(k,true);
+const bytes=view=>new Uint8Array(view.buffer,view.byteOffset,view.byteLength);
+const part=(p,off,n)=>new DataView(p.buffer,p.byteOffset+off,n);
+const alike=(a,b)=>a.byteLength===b.byteLength&&bytes(a).every((c,i)=>b.getUint8(i)===c);
+const decode=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true});
+const lowerEnglish=s=>s.replace(/[A-Z]/g,c=>c.toLowerCase());
+function folderString(name){
+ const dir=name.endsWith('/');
+ const path=dir?name.slice(0,-1):name;
+ ensure(path&&!/[\u0000-\u001f\u007f-\u009f\u00ad\u061c\u200b\u200e\u200f\u2028-\u202e\u2060-\u206f\ufeff\\:*?"<>|]/u.test(path),'path');
+ const tree=path.split('/');
+ ensure(tree.length<=bounds.depth&&tree.every(v=>v&&v!=='.'&&v!=='..'&&!/[ .]$/u.test(v)&&!/^(?:con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(v)),'path');
+ return {dir,path,tree};
+}
+function parseName(view,flags){
+ const raw=bytes(view);
+ ensure(!!(flags&2048)||raw.every(n=>n<128),'charset');
+ let v;
+ try{v=decode.decode(raw);}catch{stop('charset');}
+ return folderString(v);
+}
+function noAliases(ex){
+ let a=0;
+ while(a<ex.byteLength){
+  ensure(a+4<=ex.byteLength);
+  const kind=read16(ex,a),n=read16(ex,a+2);
+  ensure(a+4+n<=ex.byteLength);
+  ensure(kind!==0x7075&&kind!==0x6375&&kind!==0x0008,'charset');
+  // Accept common extra fields for timestamps, NTFS metadata and Unix IDs only.
+  ensure([0x000a,0x000d,0x5455,0x5855,0x7855,0x7875].includes(kind),'feature');
+  a+=4+n;
+ }
+}
+async function inspectZIP(file,active=()=>true,progress=()=>{}){
+ ensure(file&&Number.isSafeInteger(file.size)&&file.size>=22&&file.size<=bounds.file,'size');
+ let used=0;
+ const check=()=>{if(!active())stop('cancel');};
+ const chunk=async(offset,amount)=>{
+  check();
+  ensure(Number.isSafeInteger(offset)&&Number.isSafeInteger(amount)&&offset>=0&&amount>=0&&offset+amount<=file.size);
+  used+=amount;ensure(used<=bounds.total,'meta');
+  let data;
+  try{data=await file.slice(offset,offset+amount).arrayBuffer();}catch{stop('read');}
+  check();ensure(data.byteLength===amount,'read');return new DataView(data);
+ };
+ const start=Math.max(0,file.size-65557),tail=await chunk(start,file.size-start);
+ let e=-1;
+ for(let k=tail.byteLength-22;k>=0;k--){
+  if(read32(tail,k)!==0x06054b50||k+22+read16(tail,k+20)!==tail.byteLength)continue;
+  ensure(e===-1);e=k;
+ }
+ ensure(e>=0);
+ ensure(read16(tail,e+4)===0&&read16(tail,e+6)===0,'feature');
+ const count=read16(tail,e+10),length=read32(tail,e+12),offset=read32(tail,e+16);
+ ensure(count===read16(tail,e+8)&&count!==65535&&offset!==0xffffffff&&length!==0xffffffff,'feature');
+ ensure(count>0,'empty');ensure(count<=bounds.entries,'count');
+ ensure(length<=bounds.dir,'meta');
+ ensure(count*46<=length&&offset+length===start+e);
+ const block=offset>=start?part(tail,offset-start,length):await chunk(offset,length);
+ const entries=[];
+ let j=0;
+ for(let i=0;i<count;i++){
+  ensure(j+46<=length&&read32(block,j)===0x02014b50);
+  const made=read16(block,j+4)>>>8,needed=read16(block,j+6),flags=read16(block,j+8),method=read16(block,j+10);
+  const checkValue=read32(block,j+16),packed=read32(block,j+20),size=read32(block,j+24);
+  const n=read16(block,j+28),extra=read16(block,j+30),comment=read16(block,j+32);
+  const attributes=read32(block,j+38),local=read32(block,j+42);
+  ensure([0,3,10,19].includes(made)&&needed<=20&&(flags&~0x080e)===0&&[0,8].includes(method),'feature');
+  ensure(method!==0||(!(flags&6)&&packed===size));
+  ensure(read16(block,j+34)===0&&[size,packed,local].every(v=>v!==0xffffffff),'feature');
+  ensure(n>=1&&n<=bounds.name&&extra<=bounds.extra,'meta');
+  const end=j+46+n+extra+comment;
+  ensure(end<=length&&local+30+n+packed<=offset);
+  const original=part(block,j+46,n);
+  const name=parseName(original,flags);
+  noAliases(part(block,j+46+n,extra));
+  ensure(!(attributes&8),'feature');
+  const type=(attributes>>>16)&0xf000;
+  ensure(type===0||type===(name.dir?0x4000:0x8000),'feature');
+  ensure(!(attributes&16)||name.dir,'path');
+  ensure(!name.dir||size===0,'feature');
+  entries.push({order:i+1,...name,raw:original,flags,method,packed,size,checkValue,local,needed});
+  j=end;
+ }
+ ensure(j===length);
+ const physical=entries.slice().sort((a,b)=>a.local-b.local);
+ ensure(physical[0].local===0,'feature');
+ for(const [i,r]of physical.entries()){
+  const end=physical[i+1]?.local??offset;
+  ensure(end>=r.local+30);
+  const fixed=await chunk(r.local,30);
+  ensure(read32(fixed,0)===0x04034b50);
+  ensure(read16(fixed,4)===r.needed&&read16(fixed,6)===r.flags&&read16(fixed,8)===r.method);
+  const n=read16(fixed,26),extra=read16(fixed,28);
+  ensure(n===r.raw.byteLength&&extra<=bounds.extra);
+  const dataStart=r.local+30+n+extra,dataEnd=dataStart+r.packed;
+  ensure(dataEnd<=end);
+  const local=await chunk(r.local+30,n+extra);
+  ensure(alike(part(local,0,n),r.raw));noAliases(part(local,n,extra));
+  const descriptor=!!(r.flags&8);
+  for(const [index,v]of [r.checkValue,r.packed,r.size].entries()){
+   const actual=read32(fixed,14+4*index);
+   ensure(actual===v||(descriptor&&actual===0));
+  }
+  if(!descriptor)ensure(dataEnd===end);
+  else{
+   const len=end-dataEnd;ensure(len===12||len===16);
+   const post=await chunk(dataEnd,len),at=len-12;
+   ensure(!at||read32(post,0)===0x08074b50);
+   ensure(read32(post,at)===r.checkValue&&read32(post,at+4)===r.packed&&read32(post,at+8)===r.size);
+  }
+  if(i%16===0||i===count-1)progress(i+1,count);
+  if(i>0&&i%32===0){await new Promise(y=>setTimeout(y,0));check();}
+ }
+ check();
+ return compareNames(entries.map(({order,path,dir})=>({order,path,dir})));
+}
+
+function compareNames(rows){
+ ensure(Array.isArray(rows)&&rows.length&&rows.length<=bounds.entries,'count');
+ const groups=()=>new Map();
+ const full=groups(),caseMap=groups(),prefixes=groups(),flat=groups(),files=groups(),warnings=[];
+ const add=(map,k,item)=>{
+  if(!map.has(k))map.set(k,[]);
+  map.get(k).push(item);
+ };
+ const problem=(reason,set)=>{
+  const numbers=[...new Set(set.map(x=>x.order))].sort((a,b)=>a-b);
+  if(numbers.length>1)warnings.push({reason,numbers});
+ };
+ const clean=rows.map(({order,dir,path},i)=>{
+  ensure(order===i+1&&typeof path==='string'&&typeof dir==='boolean');
+  const value=path.normalize('NFC'),fold=lowerEnglish(value);
+  const split=path.split('/'),parent=split.slice(0,-1);
+  const leaf=lowerEnglish(split.at(-1).normalize('NFC'));
+  const record={order,dir,path,value,fold,leaf};
+  add(full,value,record);add(caseMap,fold,record);
+  if(!dir){add(flat,leaf,record);add(files,fold,record);}
+  if(dir)parent.push(split.at(-1));
+  for(let i=0;i<parent.length;i++){
+   const raw=parent.slice(0,i+1).join('/');
+   add(prefixes,lowerEnglish(raw.normalize('NFC')),{order,raw});
+  }
+  return record;
+ });
+ const categories=(a,k)=>new Set(a.map(v=>v[k])).size;
+ for(const set of full.values()){
+  if(set.length<2)continue;
+  if(categories(set,'path')>1)problem('nfc',set);
+  const names=groups();
+  for(const r of set)add(names,r.path+(r.dir?'/':''),r);
+  for(const one of names.values())if(one.length>1)problem('same',one);
+ }
+ for(const set of caseMap.values())if(categories(set,'value')>1)problem('letter',set);
+ // A file might occupy a directory path, even when no explicit directory entry was written.
+ const seen=new Set();
+ for(const [key,set]of prefixes){
+  if(files.has(key))problem('branch',[...files.get(key),...set]);
+  if(categories(set,'raw')>1){
+   const unique=[...new Set(set.map(v=>v.order))].sort((a,b)=>a-b);
+   const exact=caseMap.get(key)||[];
+   const marker=unique.join(',');
+   if(!seen.has(marker)&&exact.length<unique.length){
+    seen.add(marker);problem('parent',set);
+   }
+  }
+ }
+ const flattened=[];
+ for(const set of flat.values())if(categories(set,'fold')>1)flattened.push({reason:'flat',numbers:set.map(e=>e.order)});
+ return {rows:clean,paths:full.size,raw:categories(clean,'path'),files:clean.filter(x=>!x.dir).length,warnings,flattened};
+}
+function pickRisks(report,flat){
+ const problems=[...report.warnings,...(flat?report.flattened:[])];
+ const marked=[...new Set(problems.flatMap(x=>x.numbers))].sort((a,b)=>a-b);
+ return {marked,problems};
+}
+
+const el=k=>document.getElementById(k);
+const put=(k,v)=>{el(k).textContent=v;};
+const make=(k,text='',css='')=>{
+ const dom=document.createElement(k);dom.textContent=text;
+ if(css)dom.className=css;
+ return dom;
+};
+const setVisible=(id,on)=>{el(id).hidden=!on;};
+const say=(key,data={})=>labels[key].replace(/\{(\w+)\}/g,(_,field)=>data[field]);
+const bind=(k,fn)=>el(k).addEventListener('click',fn);
+const nums=ids=>ids.map(i=>'#'+i).join(', ');
+const srcKeys=Object.keys(sample);
+let serial=0,current=null;
+function hidePaths(){
+ el('paths').replaceChildren();
+ setVisible('specific',false);
+ el('mask').setAttribute('aria-expanded','false');
+ put('mask',labels.reveal);put('path-note',labels.hidden);
+}
+function reset(note='waiting'){
+ serial++;
+ current=null;
+ el('choose').value='';
+ for(const k of ['read-error','report','busy','save-error'])setVisible(k,false);
+ el('flat').checked=false;
+ el('why').replaceChildren();
+ el('mode-row').hidden=false;
+ for(const k of ['status','marked','where','files','stored','paths-raw','paths-nfc','headline','cta','summary','progress-note'])put(k,'');
+ for(const key of srcKeys)el('ex-'+key).setAttribute('aria-pressed','false');
+ hidePaths();
+ put('status',labels[note]);
+}
+function showPaths(){
+ if(!current)return;
+ const {rows}=current.out,mark=new Set(pickRisks(current.out,el('flat').checked).marked);
+ const lines=rows.map(r=>{
+  const li=make('li');
+  const top=make('div','','row');
+  top.append(make('strong','#'+r.order+' · '+labels[r.dir?'dir':'file']),make('span',r.path===r.value?labels.base:labels.changed,'shape'));
+  const name=make('bdi',r.path+(r.dir?'/':''),'real');
+  name.dir='auto';
+  const points=[...r.path];
+  const preview=points.slice(0,32).map(v=>'U+'+v.codePointAt(0).toString(16).toUpperCase().padStart(4,'0')).join(' ');
+  const code=make('code',preview);
+  code.dir='ltr';
+  li.dataset.flag=String(mark.has(r.order));
+  li.append(top,name,make('p',say('code',{n:points.length})+(points.length>32?' · '+labels.many:''),'muted'),code);
+  return li;
+ });
+ el('paths').replaceChildren(...lines);
+ setVisible('specific',true);
+ el('mask').setAttribute('aria-expanded','true');
+ put('mask',labels.hide);put('path-note',labels.shown);
+}
+function summaryFile(out,flat,isDemo){
+ const {marked,problems}=pickRisks(out,flat);
+ const text=[labels.seo,isDemo?labels.sample:labels.actual,flat?labels.flattened:labels.kept,'',
+   labels.stored+'    '+out.rows.length,labels.unique+'    '+out.raw,labels.normalized+'    '+out.paths,
+   say('explain',{files:out.files,dirs:out.rows.length-out.files}),'',
+   marked.length?say('found',{n:marked.length}):labels.none];
+ if(marked.length)text.push(labels.index+'    '+nums(marked),'',labels.risks,
+   ...problems.map(v=>labels[v.reason]+'    '+nums(v.numbers)),'',labels.advice,labels.advice2);
+ else text.push('',labels.ok);
+ text.push('',labels.aboutSave,labels.readCaution,labels.rulesText,'',root,'');
+ return text.join('\r\n');
+}
+function saveSummary(){
+ if(!current)return;
+ setVisible('save-error',false);
+ const text=summaryFile(current.out,el('flat').checked,!!current.example);
+ const link=make('a');let url;
+ try{
+  url=URL.createObjectURL(new Blob(['\uFEFF'+text],{type:'text/plain;charset=utf-8'}));
+  link.href=url;link.hidden=true;link.download='Lazyest-ZIP-'+language+'.txt';
+  document.body.append(link);link.click();
+ }catch{setVisible('save-error',true);}
+ finally{link.remove();if(url)setTimeout(()=>URL.revokeObjectURL(url),30000);}
+}
+function render(){
+ if(!current)return;
+ const {out,example}=current;
+ const {marked,problems}=pickRisks(out,el('flat').checked);
+ const review=!!marked.length;
+ const h=review?say('found',{n:marked.length}):labels.none;
+ hidePaths();
+ put('where',example?labels.sample+' · '+labels[example]:labels.actual);
+ put('stored',String(out.rows.length));put('paths-raw',String(out.raw));put('paths-nfc',String(out.paths));
+ put('files',say('explain',{files:out.files,dirs:out.rows.length-out.files}));
+ put('headline',h);put('summary',review?labels.index:'');put('marked',nums(marked));
+ el('report').dataset.warn=String(review);
+ for(const x of ['flags','keep','summary','marked','step-title'])setVisible(x,review);
+ put('cta',review?labels.advice:labels.ok);
+ el('why').replaceChildren(...problems.map(r=>{
+  const li=make('li');
+  li.append(make('strong',labels[r.reason]),make('span',nums(r.numbers),'ord'));
+  return li;
+ }));
+ setVisible('report',true);
+ setVisible('save-error',false);
+ put('status',say('checked',{n:out.rows.length})+' '+h);
+}
+async function check(file,example=''){
+ reset('wait');
+ const token=serial;
+ setVisible('busy',true);
+ el('work').removeAttribute('value');
+ if(example)el('ex-'+example).setAttribute('aria-pressed','true');
+ try{
+  if(example){
+   const b=Uint8Array.from(atob(sample[example]),v=>v.charCodeAt(0));
+   file=new Blob([b],{type:'application/zip'});
+  }
+  const out=await inspectZIP(file,()=>serial===token,(n,total)=>{
+   if(serial!==token)return;
+   el('work').max=total;el('work').value=n;put('progress-note',say('progress',{n,total}));
+  });
+  if(serial!==token)return;
+  current={example,out};render();
+ }catch(err){
+  if(token!==serial)return;
+  reset('fail');
+  const kind=kinds.has(err?.message)&&err.message!=='cancel'?err.message:'read';
+  put('error-detail',labels[kind]);setVisible('read-error',true);
+ }finally{
+  if(token===serial)setVisible('busy',false);
+ }
+}
+for(const k of srcKeys)bind('ex-'+k,()=>check(null,k));
+el('choose').addEventListener('change',event=>{
+ const picked=event.currentTarget.files;
+ if(picked&&picked.length===1)check(picked[0]);
+ else reset();
+});
+el('flat').addEventListener('change',render);
+bind('cancel',()=>{reset('stopped');el('choose').focus();});
+bind('clear',()=>{reset('erased');el('choose').focus();});
+bind('save',saveSummary);
+bind('mask',()=>{if(!current)return;if(el('specific').hidden)showPaths();else hidePaths();});
+window.addEventListener('pagehide',()=>reset());
+document.addEventListener('visibilitychange',()=>{if(document.hidden)hidePaths();});
+window.addEventListener('beforeprint',hidePaths);
+document.documentElement.classList.add('ready');
+reset();
+if(location.hash==='#hangul')check(null,'hangul');
+
+})();
+</script>
+</body></html>
