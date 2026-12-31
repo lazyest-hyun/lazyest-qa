@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-NvTak5x27Kj7fZoDdrM+hkFWJzHToII7uasVgXeOA0s='; style-src 'sha256-9ZZLP4dexoENWlj8ptk6fRwHKjyo8mYWsp01DwOtOdo='; img-src data:; connect-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Find duplicate files by content, even after renaming · Lazyest QA</title>
+<meta name="description" content="Select files in one or more batches. Find exact matches and flag files that share a name but have different bytes. Files stay in your browser.">
+<link rel="canonical" href="https://lazyest-hyun.github.io/lazyest-qa/file-groups-en.html">
+<link rel="alternate" hreflang="ko" href="https://lazyest-hyun.github.io/lazyest-qa/file-groups.html">
+<link rel="alternate" hreflang="en" href="https://lazyest-hyun.github.io/lazyest-qa/file-groups-en.html">
+<link rel="alternate" hreflang="x-default" href="https://lazyest-hyun.github.io/lazyest-qa/file-groups-en.html">
+<meta property="og:title" content="Find duplicate files by content, even after renaming · Lazyest QA"><meta property="og:description" content="Select files in one or more batches. Find exact matches and flag files that share a name but have different bytes. Files stay in your browser.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://lazyest-hyun.github.io/lazyest-qa/file-groups-en.html"><meta property="og:site_name" content="Lazyest QA">
+<link rel="icon" href="data:,">
+<style>*{box-sizing:border-box}
+:root{font:106.25%/1.58 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;--navy:#122c44;--ink:#152e43;--muted:#445f71;--rule:#ced6da;--accent:#074eb9;--pale:#e9f2ff;--gold:#ffdc77;--good:#096147;--bad:#913212}
+body{margin:0;color:var(--ink);background:#f5f6f4;overflow-wrap:anywhere;word-break:keep-all}
+body:lang(en){word-break:normal}
+[hidden]{display:none!important}
+html:not(.ready) .onlyjs{display:none}
+@media screen{html:not(.ready) .choices{display:none}}
+h1,h2,h3,p,ol,ul,figure{margin:0}
+.wrap{width:min(66rem,calc(100% - 2rem));margin-inline:auto}
+header{color:white;background:var(--navy)}
+header .wrap,header nav,.holder,.tools,.shareline,.browse,.footerlinks,.finline,.endnav,.numbers{display:flex;align-items:center;flex-wrap:wrap;gap:.75rem}
+header .wrap{justify-content:space-between;min-height:4.2rem;padding:.46rem 0;gap:.3rem}
+.brand{font-size:1.24rem;font-weight:830;letter-spacing:-.04em}
+.brand b{color:var(--gold);font-family:ui-monospace,monospace}
+header nav{gap:.72rem}
+a,button,summary{font:inherit;color:var(--accent);cursor:pointer;min-height:2.75rem;min-width:2.75rem;letter-spacing:-.014em;text-underline-offset:.21rem}
+a{display:inline-flex;align-items:center;max-width:100%;font-weight:620;line-height:1.4;padding:.38rem .12rem}
+button{border:0;color:inherit;padding:.52rem .92rem;border-radius:.32rem;background:white;font-weight:680;max-width:100%;line-height:1.4}
+a:hover,summary:hover{color:#08336b;background:#e6efff}
+:focus-visible{outline:.2rem solid #c54e14;outline-offset:.18rem}
+header a,header button{background:transparent;color:#fff;font-size:.94rem;padding:.43rem .28rem;font-weight:600;text-decoration:none}
+header a:hover,header button:hover{background:#324d66;color:white;text-decoration:underline}
+header :focus-visible{outline-color:var(--gold)}
+.skip{position:absolute;top:-100%;left:1rem;z-index:5;background:white;padding:.48rem}
+.skip:focus{top:.3rem}
+main{padding-block:clamp(1.15rem,3.9vw,2.8rem) 1.3rem}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:.5rem;flex-wrap:wrap;margin-bottom:1.3rem}
+h1{font-size:clamp(1.6rem,4vw,2.12rem);line-height:1.22;letter-spacing:-.046em;text-wrap:balance}
+.heading p{color:var(--muted);margin-top:.4rem;font-size:.95rem}
+.wrap,.wrap *{min-inline-size:0}
+:lang(ko){word-break:keep-all;overflow-wrap:break-word;overflow-wrap:anywhere}
+:lang(en){word-break:normal;overflow-wrap:break-word;overflow-wrap:anywhere}
+:lang(ko) :lang(en){word-break:normal}
+:lang(en) :lang(ko){word-break:keep-all}
+:focus-visible{outline:3px solid #9d380b;outline-offset:3px}
+p{text-wrap:pretty}
+p,.label,.name,bdi,.subtle{overflow-wrap:anywhere}
+h2,h3,h4{letter-spacing:-.026em;line-height:1.35;margin:0;text-wrap:balance}
+h2{font-size:1.26rem}
+h3{font-size:1.12rem}
+h4{font-size:1rem}
+button,a,.upload{min-height:46px;min-width:min(46px,100%);max-width:100%}
+button,.upload{display:inline-flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;color:var(--accent);background:white;border:1px solid var(--rule);font-weight:700;padding:.55rem .85rem;line-height:1.3;border-radius:.4rem}
+button:not(:disabled):hover,.upload:hover{border-color:var(--accent);background:var(--pale)}
+button:disabled{opacity:.64;cursor:default}
+header nav{flex-wrap:wrap}
+header a{font-size:.91rem}
+header .brand{color:white;text-decoration:none;padding:0;font-weight:800;gap:.3em}
+header a:focus-visible{outline-color:var(--gold)}
+.heading{margin-bottom:1.15rem}
+.heading p{max-width:49rem;color:var(--ink);font-size:1.01rem}
+#picker{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:.6rem;background:white}
+#inputBlock,#introCases,.outcome,.box{padding:clamp(.98rem,2.5vw,1.5rem)}
+#picker.has-files{display:block}
+html:not(.ready) #inputBlock{display:none}
+html:not(.ready) #picker{display:block}
+#inputBlock{display:flex;flex-direction:column;justify-content:center}
+#introCases{background:#e9eef2;border-radius:0 .6rem .6rem 0}
+#introCases figcaption{font-weight:740;font-size:1.08rem;margin:0 0 .72rem}
+.listcase{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.18rem .6rem;border-top:1px solid #a9bccb;padding:.48rem 0}
+.listcase:last-of-type{border-bottom:1px solid #a9bccb}
+.listcase code,.code,.size,#count{font-variant-numeric:tabular-nums}
+.listcase code{font-family:ui-monospace,monospace;font-size:.89rem;overflow-wrap:anywhere;white-space:normal}
+.listcase code b{font-weight:850;background:#ffdc77;color:#582313;padding:0 .09em;border-radius:2px}
+#introCases .subtle{margin-top:.72rem}
+#introCases .subtle code{font:inherit}
+.switches,.buttons,.counts,.bar,.links{display:flex;align-items:center;gap:.62rem;flex-wrap:wrap}
+.buttons{margin:.9rem 0 .75rem}
+.has-files .buttons{margin-top:.32rem}
+.upload{position:relative;isolation:isolate}
+.upload input{margin:0;box-sizing:border-box;position:absolute;inset:0;width:100%;height:100%;min-width:0;border:0;opacity:0;font-size:16px;cursor:pointer}
+.upload:focus-within{outline:3px solid #9d380b;outline-offset:3px}
+.upload:has(input:disabled){opacity:.6;cursor:default}
+#start,.upload,#start:not(:disabled):hover,.upload:hover{background:var(--accent);color:white;border-color:var(--accent)}
+.has-files .upload{background:white;color:var(--accent);border-color:var(--rule)}
+.has-files .upload:hover{background:var(--pale)}
+#start:not(:disabled):hover,.upload:hover{background:#063f96}
+#start:disabled{background:#d1dce6;color:#31495e;border-color:#b8c8d7;opacity:1}
+#cancel{color:var(--bad);border-color:var(--bad)}
+#switch[aria-pressed=true]{background:var(--pale);border-color:var(--accent)}
+#count{font-size:1.03rem;font-weight:750}
+.subtle,.label,.size,#guide,.safety,.note{font-size:.91rem;color:var(--muted)}
+.counts,.bar{justify-content:space-between}
+#statusBox{padding-block:.85rem}
+progress{display:block;width:100%;height:1.05rem;accent-color:var(--accent)}
+#read{font-size:.9rem;color:var(--muted)}
+#note:not(:empty){margin-top:.55rem;color:var(--good);font-weight:620}
+#note[data-state=bad]{color:var(--bad)}
+details{margin:.88rem 0}
+summary{display:list-item;padding:.55rem .12rem;font-weight:700;line-height:1.45;color:var(--accent);min-height:46px}
+details:not([open])>*:not(summary){display:none}
+#chosen,.members{list-style:none;margin:0;padding:0}
+#chosen{max-height:22rem;overflow-y:auto;padding:.45rem;scroll-padding:.48rem;background:white;border:1px solid var(--rule);border-radius:.45rem}
+.chosen{display:flex;gap:.8rem;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:.38rem .45rem}
+.chosen+.chosen,.member+.member{border-top:1px solid var(--rule)}
+.chosen .label{display:flex;align-items:baseline;flex:1 1 12rem;gap:.25rem .9rem;flex-wrap:wrap}
+.chosen .size{font-size:.9rem}
+.chosen .remove{padding:.38rem .65rem}
+.member .name,.chosen .name{color:var(--ink);font-weight:580;unicode-bidi:isolate;white-space:pre-wrap;word-break:normal;letter-spacing:0}
+.code{font-weight:680;font-size:.91rem;color:var(--muted)}
+#report{margin:.96rem 0 1.2rem}
+#total{font-size:1rem;scroll-margin:.7rem}
+.outcome{background:var(--navy);color:white;border-radius:.6rem}
+.outcome a{color:var(--gold);font-size:.95rem}
+.outcome a:hover{background:#334e63;color:white}
+.outcome :focus-visible,.outcome :focus{outline-color:var(--gold)}
+.outcome .subtle{color:#d3e0eb}
+.outcome .bar{gap:.14rem .9rem;margin-top:.72rem;padding-top:.48rem;border-top:1px solid #7193ad}
+.attach{display:inline-flex;align-items:center;gap:.48rem;min-height:46px;max-width:100%;font-size:.92rem;cursor:pointer}
+.attach input{flex:none;margin:0;width:1.2rem;height:1.2rem;accent-color:var(--gold)}
+.attach:focus-within{outline:2px solid var(--gold);outline-offset:3px}
+#total{margin-bottom:.52rem}
+#verdict{font-size:clamp(1.23rem,2.8vw,1.64rem);font-weight:720;line-height:1.32;letter-spacing:-.025em}
+#stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem;margin:1rem 0 .75rem}
+#stats div{border-inline-start:1px solid #7091ac;padding-inline-start:.9rem;font-variant-numeric:tabular-nums}
+#stats dt{font-size:.93rem}
+#stats dd{margin:0;color:var(--gold);line-height:1.2;font-weight:740;font-size:1.57rem}
+#extra,.outcome .subtle{margin-top:.36rem}
+#demoNote{padding:.75rem 0;max-width:62rem}
+.blocks{display:flex;align-items:flex-start;gap:.9rem;flex-wrap:wrap;margin-top:.93rem}
+.box{flex:1 1 23rem;border-radius:.55rem;border:1px solid var(--rule);background:white}
+.box p{font-size:.93rem;margin:.35rem 0}
+#risk{color:var(--bad)}
+#same h3{color:var(--good)}
+#same{border-top:4px solid var(--good)}
+#warnings{border-top:4px solid #a83e1b}
+.group,.collision{padding-top:1rem}
+.group+.group,.collision+.collision{border-top:2px solid var(--rule);margin-top:.72rem}
+.members{margin-top:.4rem}
+.member{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .7rem;padding:.48rem 0}
+#others h4{margin-block:1.08rem .44rem}
+#others .members{padding:.12rem .95rem;background:white;border:1px solid var(--rule);border-radius:.4rem}
+#guide{margin:.8rem 0}
+.safety{border-block-start:1px solid var(--rule);padding:.98rem 0 .3rem;max-width:58rem}
+.safety p+p{margin-top:.44rem}
+#limits{margin-top:.54rem}
+#help{padding-top:.55rem}
+#help p{margin:.6rem 0;max-width:56rem}
+.links{margin-top:1.25rem;border-block-start:1px solid var(--rule);padding-top:.7rem;justify-content:space-between;font-size:.94rem}
+@media(max-width:49rem){
+ #picker{grid-template-columns:1fr}
+ #introCases{border-radius:0 0 .6rem .6rem}
+ #stats div{padding-inline-start:.58rem}
+}
+@media(max-width:33rem){
+ header .brand{font-size:1.09rem}
+ header nav,header .wrap{gap:.22rem .52rem}
+ .wrap{width:calc(100% - 1.46rem)}
+ main{padding-block:1.16rem}
+ h1{font-size:1.61rem}
+ .buttons>*{flex:1 1 7.55rem;padding-inline:.42rem}
+ .buttons{gap:.56rem}
+ #stats dt{font-size:.87rem}
+ #statusBox,.bar{align-items:flex-start}
+ .links{gap:.16rem .55rem}
+}
+@media(max-width:22rem){
+ #stats{display:block}
+ #stats div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:.34rem 0}
+ #stats dd{font-size:1.26rem}
+ .chosen .label{flex-basis:9rem}
+}
+@media(forced-colors:active){button,.upload,.outcome{border:1px solid ButtonText}}
+@media print{
+ header,.buttons,#save,.attach,#chosenBox,.name,.links,#help,#introCases,#guide,#note,#demoNote,.skip{display:none!important}
+ .wrap{width:100%}
+ #picker{display:none}
+ .outcome,.box{border:none;padding:.5rem 0;background:none}
+ .outcome,.outcome .subtle,#stats dd{color:black}
+ .group,.collision,.member{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#workbench">Skip to comparison</a>
+<header><div class="wrap">
+<a class="brand" href="en.html" lang="en">Lazyest <b>QA</b></a>
+<nav aria-label="Navigation">
+<a href="en.html#files">File exercise</a>
+<a href="file-groups.html" hreflang="ko" id="language" lang="ko" title="빈 목록으로 한국어판 시작">한국어</a>
+</nav>
+</div></header>
+<main class="wrap" id="workbench">
+<div class="heading"><div>
+<h1>Find identical files</h1>
+<p>Group identical copies and spot files that share a name but have different content.</p>
+</div></div>
+<noscript><p>JavaScript is required to compare files. In the example, the first digit of the amount differs.</p></noscript>
+<section id="picker" aria-label="Select files">
+<div id="inputBlock" class="onlyjs">
+<h2 id="chooseCaption">Files stay on this device.</h2>
+<div class="buttons">
+<label class="upload"><span id="chooseLabel">Choose files</span><input id="choose" type="file" multiple aria-labelledby="chooseLabel" aria-describedby="limits privacy" autocomplete="off"></label>
+<button type="button" id="demo">Try 6 examples</button>
+<button type="button" id="start" hidden disabled>Compare files</button>
+<button type="button" id="cancel" hidden>Stop</button>
+<button type="button" id="switch" hidden aria-pressed="false">Show names</button>
+<button type="button" id="reset" hidden>Clear list</button>
+</div>
+<div id="statusBox" hidden>
+<progress id="work" max="100" value="0" aria-label="Comparison progress"></progress>
+<p id="read"></p>
+</div>
+<p id="count"></p>
+<p id="note" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="subtle" id="limits">Choose 2–80 files up to 256 MiB total. Add files from other folders in batches. Selecting a file twice counts it twice.</p>
+</div>
+<figure id="introCases">
+<figcaption>Same name, same size. What changed?</figcaption>
+<div class="listcase" lang="en"><code>A / budget.txt</code><code>approved=<b>1</b>0000</code></div>
+<div class="listcase" lang="en"><code>B / budget.txt</code><code>approved=<b>9</b>0000</code></div>
+<p class="subtle">Both examples are 15 bytes including a line break. The first digit of the amount differs at byte 10.</p>
+</figure>
+</section>
+<p id="demoNote" hidden><strong>This is a fictional example.</strong> A–D stand for sample folders. Choosing files replaces the example.</p>
+<details id="chosenBox" hidden>
+<summary>Review or remove selected items</summary>
+<p class="subtle" id="labels" hidden>Some control characters appear as �. Names are compared as selected.</p>
+<ul id="chosen" aria-label="Selected files"></ul>
+</details>
+<section id="report" hidden aria-labelledby="total">
+<div class="outcome">
+<h2 id="total" tabindex="-1"></h2>
+<p id="verdict"></p><dl id="stats"></dl>
+<p id="extra"></p>
+<p class="subtle" id="compare"></p>
+<div class="bar"><label class="attach"><input type="checkbox" id="withAddress" autocomplete="off">Include the public tool link in the summary</label>
+<a id="save" download hidden>Save counts only · TXT</a></div>
+<p id="summaryError" role="alert" hidden>Could not prepare a download. The results are still available here.</p>
+</div>
+<div class="blocks">
+<section class="box" id="warnings" hidden><h3 id="risk"></h3>
+<p>Check the versions before overwriting. These items also appear under matches, unmatched files or empty files.</p>
+<div id="review"></div></section>
+<section class="box" id="same" hidden><h3>Matching groups</h3>
+<p>Order within a group does not identify the original.</p>
+<div id="matching"></div></section>
+</div>
+<details id="rest" hidden><summary>Review unmatched and empty files</summary>
+<div id="others"></div></details>
+<p id="guide">Unmatched means no identical content was found in this list. Clear the list and select the files again after any change.</p>
+</section>
+<div class="safety" id="privacy">
+<p><strong>No uploads or deletions.</strong> Names are hidden by default. Labels show the batch and item number. Folder paths are not compared.</p>
+<p>Switching languages or leaving this page clears the list. Hide names or save counts only before sharing.</p>
+</div>
+<details id="help"><summary>What does this comparison cover?</summary>
+<p>Different sizes rule out a match. For equal sizes, the tool compares small slices and separates items when bytes differ. Files in a matching group agree from the first byte to the last. Empty files are excluded.</p>
+<p>Names are compared exactly as supplied by the browser, including case and spaces. Different files can look alike. The tool does not check modification times, backup status, which copy came first or disk usage.</p>
+<p>If reading fails, no partial result is shown. Choose local files. Your operating system may download cloud files when they are read.</p>
+</details>
+<nav class="links" aria-label="Related tools">
+<a href="file-receipt.html" rel="noreferrer noopener">Check a file handoff</a>
+<a href="en.html#files">Try the file exercise</a>
+<a href="https://pick.lazyest.com/ko/articles/file-content-duplicate-sha256-real-test-2026/" rel="noreferrer noopener" hreflang="ko">Read the original test in Korean · Lazyest Pick</a>
+</nav>
+</main>
+<script>'use strict';
+(()=>{
+// Read only the selected files. A size difference separates items without reading contents.
+const maximum=80, capacity=256*1024*1024, windowLimit=4*1024*1024;
+function invalid(code){throw new RangeError(code)}
+function checkSizes(files){
+ if(files.length>maximum)invalid('count');
+ let total=0;
+ for(const item of files){
+  if(!Number.isSafeInteger(item.size)||item.size<0||typeof item.name!=='string'||item.name.length>4096||!item.name)invalid('file');
+  if(item.size>capacity-total)invalid('size');
+  total+=item.size;
+ }
+ return total;
+}
+function buckets(ids,key){
+ const keys=new Map();
+ for(const id of ids){
+  const k=key(id);
+  if(!keys.has(k))keys.set(k,[]);
+  keys.get(k).push(id);
+ }
+ return Array.from(keys.values());
+}
+function comparePart(left,right){
+ if(left.byteLength!==right.byteLength)invalid('read');
+ for(let k=0;k<left.length;k++)if(left[k]!==right[k])return left[k]-right[k];
+ return 0;
+}
+function firstMismatch(a,b){
+ const length=Math.min(a.length,b.length);
+ for(let i=0;i<length;i++)if(a[i]!==b[i])return i;
+ return length;
+}
+async function classify(files,io){
+ const bytes=checkSizes(files);
+ if(files.length<2)invalid('few');
+ const ids=files.map((_,i)=>i);
+ const size=i=>files[i].size, name=i=>files[i].name;
+ const zero=ids.filter(x=>!size(x));
+ const known=[],deltas=new Map();
+ const onlyPair=ids.length===2&&size(0)===size(1)&&!!size(0);
+ let examined=0,processed=0;
+ const on=()=>{if(!io.active())invalid('stopped')};
+ const progress=()=>{on();io.progress(processed,bytes,examined)};
+ progress();
+ for(const group of buckets(ids.filter(size),size)){
+  const n=size(group[0]);
+  let pending=[group];
+  for(let off=0;off<n&&pending.length;){
+   on();
+   const end=Math.min(n,off+Math.min(512*1024,Math.floor(windowLimit/group.length)));
+   const width=end-off,next=[];
+   for(const same of pending){
+    if(same.length===1){
+     known.push(same);processed+=n-off;continue;
+    }
+    const slices=new Map();
+    for(const id of same){
+     on();
+     const buffer=await io.read(files[id],off,end,id);
+     on();
+     if(Object.prototype.toString.call(buffer)!=='[object ArrayBuffer]'||buffer.byteLength!==width)invalid('read');
+     slices.set(id,new Uint8Array(buffer));examined+=width;processed+=width;
+    }
+    // Entries stayed together only after every byte of each preceding slice matched.
+    const order=same.slice().sort((a,b)=>comparePart(slices.get(a),slices.get(b)));
+    const parts=[];
+    for(const id of order){
+     const part=parts[parts.length-1];
+     if(part&&comparePart(slices.get(id),slices.get(part[0]))===0)part.push(id);
+     else parts.push([id]);
+    }
+    if(parts.length>1){
+     const candidates=onlyPair?[same]:buckets(same,name);
+     for(const family of candidates){
+      if(family.length<2)continue;
+      const key=onlyPair?0:name(family[0]);
+      if(deltas.has(key))continue;
+      const a=family[0];
+      let at=width,b=null;
+      for(const id of family.slice(1)){
+       const i=firstMismatch(slices.get(a),slices.get(id));
+       if(i<at){b=id;at=i}
+      }
+      if(b!==null)deltas.set(key,{a,b,byte:off+at+1});
+     }
+    }
+    slices.clear();
+    for(const part of parts){
+     if(end===n||part.length===1){known.push(part);processed+=(n-end)*part.length}
+     else next.push(part);
+    }
+   }
+   progress();off=end;pending=next;
+  }
+ }
+ on();
+ if(processed!==bytes||examined>bytes)invalid('read');
+ for(const family of known)family.sort((a,b)=>a-b);
+ known.sort((a,b)=>a[0]-b[0]);
+ const equal=known.filter(v=>v.length>1),single=known.filter(v=>v.length===1).map(v=>v[0]);
+ const classOf=new Map();
+ known.forEach((group,index)=>group.forEach(id=>classOf.set(id,index)));
+ for(const id of zero)classOf.set(id,-1);
+ if(classOf.size!==files.length)invalid('read');
+ const collisions=[];
+ for(const family of buckets(ids,name)){
+  if(new Set(family.map(x=>classOf.get(x))).size<2)continue;
+  const sameSize=family.every(x=>size(x)===size(family[0]));
+  const change=sameSize?deltas.get(onlyPair?0:name(family[0])):undefined;
+  if(sameSize&&!change)invalid('read');
+  collisions.push({items:family,sameSize,change});
+ }
+ const extraCount=equal.reduce((s,x)=>s+x.length-1,0);
+ const extraBytes=equal.reduce((s,x)=>s+size(x[0])*(x.length-1),0);
+ return {count:ids.length,bytes,examined,equal,single,zero,collisions,extraCount,extraBytes,pair:onlyPair?deltas.get(0):undefined};
+}
+const $=k=>document.getElementById(k);
+const ko=document.documentElement.lang==='ko';
+const t=(a,b)=>ko?a:b;
+const n=x=>x.toLocaleString('en-US');
+const bytes=x=>n(x)+t('바이트',x===1?' byte':' bytes');
+const unit=x=>x<1048576?bytes(x):n(x)+t('바이트',' bytes')+' · '+(x/1048576).toLocaleString('en-US',{maximumFractionDigits:2})+' MiB';
+const seq=i=>String(i).padStart(2,'0');
+const el=(tag,cls,txt)=>{
+ const a=document.createElement(tag);a.className=cls;
+ if(txt!==undefined)a.textContent=txt;
+ return a;
+};
+let selected=[],latest=null,stamp=0,activeReader=null,working=false,sample=false,reveal=false,serial=0,batches=0;
+let download=null;
+const eraseDownload=()=>{
+ if(download!==null){URL.revokeObjectURL(download);download=null}
+ $('save').removeAttribute('href');$('save').hidden=true;
+};
+function stopReader(){
+ stamp++;working=false;
+ if(activeReader){
+  const f=activeReader;activeReader=null;
+  try{f.abort()}catch{}
+ }
+}
+function chunk(f,off,end){
+ return new Promise((resolve,reject)=>{
+  const r=new FileReader();
+  let settled=false;
+  const finish=value=>{
+   if(settled)return;
+   settled=true;clearTimeout(timer);
+   if(activeReader===r)activeReader=null;
+   r.onload=r.onabort=r.onerror=null;
+   value?resolve(value):reject(new Error('read'));
+  };
+  const timer=setTimeout(()=>{finish();try{r.abort()}catch{}},30000);
+  activeReader=r;
+  r.onload=()=>finish(r.result);
+  r.onabort=r.onerror=()=>finish();
+  try{r.readAsArrayBuffer(f.slice(off,end))}catch{finish()}
+ });
+}
+function tell(message,error=false){
+ $('note').textContent=message;$('note').dataset.state=error?'bad':'ok';
+}
+function fail(msg){
+ const tips={
+  count:t('추가하지 않았습니다. 목록은 80개까지 담을 수 있습니다.','No files were added. Keep the list at 80 files or fewer.'),
+  size:t('추가하지 않았습니다. 합계가 256 MiB를 넘습니다.','No files were added. The total exceeds 256 MiB.'),
+  few:t('비교할 파일을 두 개 이상 고르세요.','Choose two or more files to compare.'),
+  file:t('이 파일은 비교할 수 없습니다. 파일을 다시 선택해 주세요.','Choose the files again. One or more items are unsupported.'),
+  read:t('끝까지 읽지 못해 결과를 표시하지 않습니다. 파일을 기기에 내려받은 뒤 다시 고르세요.','A file could not be read completely. Download it to this device and select the files again. No result was kept.'),
+  api:t('여기서는 파일을 읽을 수 없습니다. 파일 읽기를 지원하는 브라우저를 사용하세요.','File reading is unavailable in this browser.'),
+  demo:t('이 브라우저에서 예제를 만들 수 없습니다.','This browser could not prepare the example.')
+ };
+ tell((Object.hasOwn(tips,msg)?tips[msg]:tips.read),true)
+}
+const visibleName=s=>s.replace(/[\u0000-\u001F\u007F-\u009F\u061C\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/gu,'�');
+function identity(i){
+ const row=selected[i];
+ return (sample?t('예제 ','Demo ')+row.letter:t('선택 ','Batch ')+row.batch)+' · '+seq(row.number);
+}
+function names(items){
+ const body=el('ul','members');
+ for(const i of items){
+  const it=el('li','member');
+  it.append(el('span','code',identity(i)));
+  if(reveal||sample){
+   const label=el('bdi','name',visibleName(selected[i].file.name));
+   label.dir='auto';it.append(label)
+  }
+  body.append(it)
+ }
+ return body;
+}
+function drawList(){
+ const out=$('chosen');
+ out.replaceChildren();
+ selected.forEach((row,i)=>{
+  const li=el('li','chosen');
+  const info=el('div','label');
+  info.append(el('strong','code',identity(i)));
+  if(reveal||sample){
+   const label=el('bdi','name',visibleName(row.file.name));
+   label.dir='auto';info.append(label)
+  }
+  info.append(el('span','size',bytes(row.file.size)));
+  li.append(info);
+  if(!sample){
+   const btn=el('button','remove',t('빼기','Remove'));
+   btn.type='button';
+   btn.setAttribute('aria-label',identity(i)+t(' 목록에서 빼기',' · Remove from list'));
+   btn.addEventListener('click',()=>removeFile(row,i));li.append(btn);
+  }
+  out.append(li)
+ });
+ $('labels').hidden=!(reveal&&!sample&&selected.some(s=>visibleName(s.file.name)!==s.file.name))
+}
+function showState(){
+ const any=selected.length>0;
+ $('start').disabled=working||selected.length<2||sample||!!latest;
+ $('start').hidden=sample||!!latest||working||!any;
+ $('choose').disabled=working;
+ $('demo').disabled=working;
+ $('demo').hidden=sample||any;
+ $('switch').hidden=sample||!any;
+ $('switch').setAttribute('aria-pressed',String(reveal));
+ $('switch').textContent=reveal?t('이름 가리기','Hide names'):t('이름 보기','Show names');
+ $('cancel').hidden=!working;
+ $('reset').hidden=!any;
+ $('statusBox').hidden=!working;
+ $('chosenBox').hidden=!any;
+ $('demoNote').hidden=!sample;
+ $('introCases').hidden=any;
+ $('chooseCaption').hidden=any;
+ $('picker').classList.toggle('has-files',any);
+ $('count').textContent=any?(sample?t('예제 · ','Example · '):'')+n(selected.length)+t('개',selected.length===1?' file':' files')+' · '+unit(checkSizes(selected.map(x=>x.file))):t('고른 파일이 없습니다.','No files selected.');
+ $('chooseLabel').textContent=sample?t('내 파일 고르기','Choose my files'):any?t('파일 더하기','Add more files'):t('파일 고르기','Choose files');
+ $('statusBox').setAttribute('aria-busy',String(working));
+ for(const b of $('chosen').querySelectorAll('button'))b.disabled=working;
+}
+function clearReport(){
+ latest=null;eraseDownload();
+ $('withAddress').checked=false;$('summaryError').hidden=true;
+ $('report').hidden=true;
+ for(const id of ['matching','review','others','total','stats','verdict'])$(id).replaceChildren();
+ $('compare').textContent='';$('extra').textContent='';$('risk').textContent='';
+}
+function empty(notice=true){
+ stopReader();clearReport();
+ selected=[];batches=serial=0;sample=reveal=false;
+ $('choose').value='';$('chosenBox').open=false;
+ $('work').value=0;$('read').textContent='';
+ drawList();showState();
+ if(notice){tell(t('비교 목록을 비웠습니다. 파일은 그대로입니다.','The list is clear. Files are unchanged.'));$('choose').focus()}
+ else tell('')
+}
+function removeFile(row,position){
+ if(working||sample||selected[position]!==row)return;
+ clearReport();
+ selected.splice(position,1);
+ if(!selected.length){empty();return}
+ drawList();showState();
+ tell(t('선택 목록에서 뺐습니다. 비교 결과를 새로 확인하세요.','Removed from the list. Compare the new selection.'));
+ const buttons=$('chosen').querySelectorAll('button');
+ buttons[Math.min(position,buttons.length-1)].focus()
+}
+function add(items){
+ if(working||!items.length)return;
+ try{checkSizes([...(sample?[]:selected.map(r=>r.file)),...items])}
+ catch(e){
+  if(!sample){clearReport();showState()}
+  fail(e.message);return
+ }
+ if(sample)empty(false);
+ clearReport();
+ batches++;
+ for(const file of items)selected.push({number:++serial,batch:batches,file});
+ drawList();showState();
+ $('chosenBox').open=selected.length<5;
+ if(selected.length<2)tell(t('파일을 하나 더 고르세요. 다른 폴더에서도 추가할 수 있습니다.','Add another file. You can pick from another folder.'));
+ else tell(t('파일을 더하거나 비교를 시작하세요.','Add files or start the comparison.'));
+}
+function saveSummary(out){
+ const same=out.equal.reduce((n,x)=>n+x.length,0);
+ const counts=[
+  t('Lazyest QA · 파일 비교','Lazyest QA · File comparison'),
+  sample?t('예제 데이터','Example only'):t('직접 선택한 항목','Selected items'),
+  t('선택한 항목 '+out.count+'개','Selected items '+out.count),
+  t('내용이 같은 묶음 '+out.equal.length+'개','Groups of identical content '+out.equal.length),
+  t('묶음에 포함된 항목 '+same+'개','Items in matching groups '+same),
+  t('일치하는 파일이 없는 항목 '+out.single.length+'개','Unmatched '+out.single.length),
+  t('빈 파일 '+out.zero.length+'개','Empty '+out.zero.length),
+  t('같은 이름에 다른 내용 '+out.collisions.length+'건','Names associated with different content '+out.collisions.length),
+  t('원본과 저장공간은 확인하지 않았습니다.','Originals and disk savings were not determined.')
+ ];
+ if($('withAddress').checked){
+  counts.push('',t('이 도구 열기','Open this tool'),'https://lazyest-hyun.github.io/lazyest-qa/'+t('file-groups.html','file-groups-en.html'));
+ }
+ const report=counts.join('\n')+'\n';
+ eraseDownload();
+ $('save').textContent=$('withAddress').checked?t('개수와 도구 주소 저장 · TXT','Save counts and link · TXT'):t('개수만 저장 · TXT','Save counts only · TXT');
+ $('summaryError').hidden=true;
+ try{
+  download=URL.createObjectURL(new Blob(['\ufeff',report],{type:'text/plain;charset=utf-8'}));
+  $('save').href=download;$('save').download='lazyest-file-counts'+(sample?'-demo':'')+'.txt';$('save').hidden=false;
+ }catch{eraseDownload();$('summaryError').hidden=false}
+}
+
+function showReport(){
+ if(!latest)return;
+ const m=latest,twins=m.equal.flat().length;
+ const namesCount=m.collisions.length;
+ for(const id of ['matching','review','others','stats'])$(id).replaceChildren();
+ const pair=m.count===2;
+ const label=sample?t('예제 결과','Example result'):t('비교 결과','Results');
+ $('total').textContent=label;
+ let verdict=m.equal.length?t(twins+'개가 '+m.equal.length+'개 묶음에서 일치합니다.',twins+' items match in '+m.equal.length+(m.equal.length===1?' group.':' groups.')):t('내용이 같은 묶음이 없습니다.','No matching groups.');
+ if(pair&&!m.zero.length)verdict=m.equal.length?t('두 파일의 내용이 같습니다.','The two files have the same bytes.'):t('두 파일의 내용이 다릅니다.','The two files have different bytes.');
+ if(m.zero.length>=m.count-1)verdict=t('내용을 비교할 파일이 두 개 미만입니다.','Fewer than two files have content to compare.');
+ $('verdict').textContent=verdict;
+ const stats=[
+  [t('같은 내용','Matching'),twins],
+  [t('단독','Unmatched'),m.single.length],
+  [t('빈 파일','Empty'),m.zero.length]
+ ];
+ for(const [title,num] of stats){
+  const x=el('div','num');
+  x.append(el('dt','',title),el('dd','',n(num)));$('stats').append(x);
+ }
+ const changeText=rec=>t(identity(rec.a)+'와 '+identity(rec.b)+'는 '+n(rec.byte)+'번째 바이트부터 다릅니다.',identity(rec.a)+' and '+identity(rec.b)+' first differ at byte '+n(rec.byte)+'.');
+ let insight='';
+ if(pair&&m.pair&&!namesCount)insight=changeText(m.pair);
+ else if(pair&&!m.zero.length&&!twins&&!m.pair)insight=t('두 파일은 크기부터 다릅니다.','Their sizes differ.');
+ else if(m.extraCount)insight=t('묶음마다 한 항목만 센다면 나머지 '+m.extraCount+'개의 크기 합은 '+bytes(m.extraBytes)+'입니다. 실제 절약 공간은 알 수 없습니다.','Counting one item per group leaves '+m.extraCount+(m.extraCount===1?' item':' items')+' totaling '+bytes(m.extraBytes)+'. This does not measure disk savings.');
+ else if(m.zero.length)insight=t('빈 파일은 따로 세고 일치 판정에서 뺐습니다.','Empty files are counted separately and excluded from matching.');
+ $('extra').textContent=insight;$('extra').hidden=!insight;
+ $('compare').textContent=t('선택한 '+bytes(m.bytes)+' 중 '+bytes(m.examined)+'를 읽었습니다.','Read '+bytes(m.examined)+' of '+bytes(m.bytes)+' selected.');
+ const list=$('matching');
+ $('same').hidden=!m.equal.length;
+ let groupNo=1;
+ for(const set of m.equal){
+  const a=el('section','group');
+  a.append(el('h4','',t('묶음 ','Group ')+(groupNo++)+' · '+set.length+t('개',' files')));
+  const each=bytes(selected[set[0]].file.size);
+  a.append(el('p','subtle',t('각 '+each+' · 모든 바이트 일치',each+' each · every byte matches')));
+  a.append(names(set));list.append(a)
+ }
+ $('warnings').hidden=!namesCount;
+ $('risk').textContent=t('같은 이름, 다른 내용 · '+namesCount+'건','Same name, different content · '+namesCount);
+ for(const block of m.collisions){
+  const a=el('section','collision');
+  a.append(el('h4','',block.sameSize?t('크기도 같습니다.','Even the sizes match.'):t('크기가 서로 다른 항목이 있습니다.','Some entries differ in size.')));
+  if(block.change)a.append(el('p','difference',changeText(block.change)));
+  a.append(names(block.items));$('review').append(a)
+ }
+ $('rest').hidden=!m.single.length&&!m.zero.length;
+ if(m.single.length)$('others').append(el('h4','',t('선택한 항목 중 일치하는 파일 없음','No match in this selection')),names(m.single));
+ if(m.zero.length)$('others').append(el('h4','',t('빈 파일 · 비교에서 제외','Empty · not compared')),names(m.zero));
+ $('report').hidden=false;
+}
+async function compare(){
+ if(working||selected.length<2||latest)return;
+ if(typeof FileReader!=='function'){fail('api');return}
+ const token=++stamp;
+ working=true;clearReport();showState();
+ $('work').value=0;
+ tell(t('크기를 나누고 같은 크기의 파일을 읽고 있습니다.','Grouping by size and comparing equal-sized files.'));
+ const active=()=>token===stamp;
+ const progress=(done,total,read)=>{
+  if(!active())return;
+  const ratio=total?Math.floor(100*done/total):100;
+  $('work').value=ratio;$('read').textContent=ratio+'% · '+t('읽은 크기 ','Read ')+bytes(read);
+ };
+ let err='';
+ try{
+  const out=await classify(selected.map(x=>x.file),{read:chunk,progress,active});
+  if(!active())return;
+  latest=out;showReport();saveSummary(out);
+ }catch(e){
+  if(!active())return;
+  clearReport();
+  err=e?.message||'read';
+ }finally{
+  if(active()){
+   working=false;showState();
+   if(err)fail(err);
+   else{
+    tell(sample?t('예제 비교를 마쳤습니다.','Example complete.'):t('비교를 마쳤습니다.','Comparison complete.'));
+    $('total').focus();
+   }
+  }
+ }
+}
+async function example(){
+ if(working||selected.length)return;
+ try{
+  const rows=[['A','budget.txt',1],['B','budget.txt',9],['B','budget-final.txt',1],['C','backup.txt',1],['D','budget.txt',1],['D','note.txt',0]];
+  const items=rows.map(([letter,name,value],i)=>({
+    letter,number:i+1,batch:1,file:new File([value?'approved='+value+'0000\n':'meeting note\n'],name,{type:'text/plain'})
+  }));
+  selected=items;sample=true;
+  drawList();showState();
+ }catch{empty(false);fail('demo');return}
+ await compare()
+}
+$('choose').addEventListener('change',()=>{
+ const input=$('choose'),tooMany=input.files?.length>maximum;
+ const files=tooMany?[]:Array.from(input.files||[]);
+ input.value='';
+ if(working)return;
+ if(tooMany){if(!sample){clearReport();showState()}fail('count');return}
+ add(files);
+});
+$('demo').addEventListener('click',example);
+$('withAddress').addEventListener('change',()=>{if(latest)saveSummary(latest)});
+$('start').addEventListener('click',compare);
+$('reset').addEventListener('click',()=>empty(true));
+$('cancel').addEventListener('click',()=>{
+ if(!working)return;
+ stopReader();clearReport();
+ if(sample)empty(false);
+ showState();tell(t('비교를 중단했습니다. 결과는 남지 않습니다.','Comparison stopped. No result was kept.'));
+ (selected.length?$('start'):$('choose')).focus()
+});
+$('switch').addEventListener('click',()=>{
+ if(sample||!selected.length)return;
+ reveal=!reveal;drawList();showState();showReport()
+});
+for(const e of ['dragover','drop'])document.addEventListener(e,ev=>{
+ ev.preventDefault();
+ if(e==='drop'&&!working)tell(t('파일 고르기에서 비교할 파일만 선택하세요.','Use the file picker to select the files you want to compare.'));
+});
+window.addEventListener('pagehide',()=>empty(false));
+empty(false);
+document.documentElement.classList.add('ready');
+})();
+</script>
+</body></html>
